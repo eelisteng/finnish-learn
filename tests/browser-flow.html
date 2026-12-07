@@ -775,6 +775,75 @@
       afterGames.games['paradigm:verb'].best === 100)
     ok('games: group progress is never touched',
       JSON.stringify(afterGames.groups) === groupsBeforeGames)
+
+    /* ── mistake book: one shared review loop ────────────────── */
+    click('[data-act="home"]')
+    click('[data-act="mistakes"]')
+    ok('mistakes: hub opens from the home stat', Boolean($('.mistake-list')))
+    const rowCount = $$('.mistake-row').length
+    ok('mistakes: rows render from the shared book', rowCount > 0)
+    click('[data-act="mistake-pick-five"]')
+    const picked = Math.min(FI.GROUP_SIZE, rowCount)
+    ok('mistakes: first rows are selected', $$('.mistake-row.selected').length === picked,
+      `rows=${rowCount} selected=${$$('.mistake-row.selected').length}`)
+    ok('mistakes: review button is enabled', !$('[data-act="mistake-review"]').disabled)
+    const reviewIds = $$('.mistake-row.selected input').map((i) => i.dataset.id)
+    const beforeReview = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('mistakes: every selected id exists in the shared book',
+      reviewIds.every((id) => Boolean(beforeReview.mistakes[id])))
+    click('[data-act="mistake-review"]')
+    const reviewSession = FI.Store.load().session
+    ok('mistakes: review uses a virtual group',
+      reviewSession?.review === true && reviewSession.groupId === 'MISTAKE-REVIEW')
+    ok('mistakes: review keeps the fixed pipeline',
+      reviewSession.pipeline.join(',') === ['memorize', ...FI.DEFAULT_MODES, 'complete'].join(','))
+    ok('mistakes: review carries the selected items', reviewSession.itemIds.length === picked,
+      `expected=${picked} actual=${reviewSession.itemIds?.length}`)
+
+    let guard = 0
+    while (guard++ < 80) {
+      const s = FI.Store.load().session
+      if (!s || s.phase === 'complete') break
+      if (s.phase === 'result') { click('[data-act="result-continue"]'); await wait(TICK); continue }
+      if (s.phase === 'memorize') {
+        for (let i = 0; i < s.scopeIds.length; i++) { click('[data-act="mem-next"]'); await wait(TICK) }
+        await wait(TICK * 2)
+        continue
+      }
+      if (['choice', 'listen', 'findImage'].includes(s.phase)) {
+        const q = s.round.questions[s.round.index]
+        const at = q.options.findIndex((o) => o.id === q.itemId)
+        click(`[data-act="pick"][data-idx="${at}"]`)
+        await wait(TICK * 2)
+        continue
+      }
+      if (s.phase === 'match') {
+        for (const p of s.round.pairs.left) {
+          click(`[data-act="match-left"][data-id="${p.id}"]`)
+          click(`[data-act="match-right"][data-id="${p.id}"]`)
+          await wait(TICK)
+        }
+        await wait(TICK * 2)
+        continue
+      }
+      if (['cloze', 'dictation'].includes(s.phase)) {
+        const q = s.round.questions[s.round.index]
+        for (let i = 0; i < q.letters.length; i++) {
+          if (!q.reveal[i]) click(`[data-act="slot-letter"][data-letter="${q.letters[i]}"]`)
+        }
+        await wait(TICK * 2)
+        continue
+      }
+      break
+    }
+    ok('mistakes: review finishes', Boolean($('.complete-grid')) && headIs('错词复习完成'))
+    const afterReview = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('mistakes: mastered entries leave the book',
+      reviewIds.every((id) => !afterReview.mistakes[id]),
+      JSON.stringify(reviewIds.filter((id) => afterReview.mistakes[id])))
+    ok('mistakes: review writes no group progress', !afterReview.groups['MISTAKE-REVIEW'])
+    ok('mistakes: mastery is recorded as an event',
+      afterReview.eventLog.some((e) => e.type === 'mistake_resolved'))
   } catch (err) {
     out.push('FAIL exception :: ' + (err && err.stack ? err.stack : String(err)))
   }

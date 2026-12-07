@@ -28,6 +28,7 @@ python3 -m http.server 8000
 | Example coverage | All 980 words have an example: 20 from the source workbook, 182 reused from the sentence bank where the word actually occurs, and 778 deterministic template sentences marked "Template sentence · needs review" in the UI. Rows with `example_source=manual` in `words.csv` survive every rebuild |
 | Practice flow | **The stage order is fixed and rises in difficulty**: Memorise → Choose → Listen → Find pic → Match → Blanks → Dictation → Done. Modes are never shuffled (recognise a meaning → recognise the sound → recall the word → pair → spell part → write from dictation). Unchecking a mode in Settings only skips it; the rest keep this order. Only the **five items inside a round are shuffled**, and their order stays fixed inside a group (including after a pause, resume or retry), guaranteed by `session.seed`. Sentence groups skip the word-only modes. Paused sessions saved by the old shuffled build are re-ordered into the fixed sequence on load without losing the current round |
 | Learning view | Once a group starts, the full stage-label strip collapses into one compact "Step n of 7" pill in the title row (hover for the whole order); the progress bar stays, the stage heading still names the current mode, and phones hide the duplicated item counter so the content sits higher |
+| Mistake book | The home-screen mistake count is tappable. It lists every item missed in practice and games, filterable by words/sentences and CEFR level and sorted by error count. Select up to five items to launch a **virtual review session** through the very same fixed pipeline, without writing group progress. Items answered correctly throughout leave the book; still-missed items stay and gain another error. Single removals and a two-step clear are supported, and every change travels with the progress JSON |
 | Review games | A separate "Review games" entry on the home screen — it never joins or reorders the fixed seven-stage flow. Four games, five rounds each, four answers per question: **Memory match** (word ↔ picture or word ↔ meaning, ten cards / five pairs, move counter), **Sound & picture** (auto-read once, pick one of four WebP pictures, replay button), **Sentence puzzle** (only the 151 curated sentences, tap chunks into order, undo supported), and **Paradigm wheel** (noun cases or verb forms, four choices). Wrong answers feed the same mistake book; best scores live in `state.games` and travel with the progress file. Group progress is never touched |
 | Choice / listen | 4 options; a correct pick turns green, a wrong one turns red and highlights the right option — no text status label; a retry covers only the missed items |
 | Find picture | The prompt shows ONE meaning and no picture; four plain word options. A correct pick flips that card over to reveal the word's illustration and plays its pronunciation once; a wrong pick only turns red and highlights the right option — no flip, no sound. All four cards share **one 1:1 square on desktop and phones alike**, matching the square Word Atlas artwork; the reveal fills the whole card and the box never changes on the flip |
@@ -131,7 +132,7 @@ node scripts/test-flow.mjs                     # domain and practice-behavior te
 node scripts/import-atlas-images.mjs --check # 980 WebP: uniqueness / files / byte drift
 node scripts/build-examples.mjs --check       # 980 examples: source / target token / determinism
 node scripts/test-mobile.mjs                   # find-image on phones (needs Node 22+ / local Chrome)
-node scripts/test-webkit.mjs                   # all 6 modes + 6 game variants in real WebKit (needs macOS + swiftc)
+node scripts/test-webkit.mjs                   # all 6 modes + 6 game variants + the mistake book in real WebKit (needs macOS + swiftc)
 ```
 
 Reproducibility check: rerun `export-sheets.mjs -> build-en-glosses.mjs -> import-a1-b1.mjs -> import-atlas-images.mjs -> build-examples.mjs -> build-content.mjs -> build-groups.mjs`; `git diff` should be empty because no generated file contains a timestamp. Any diff means an input snapshot or derivation rule changed and needs review.
@@ -178,7 +179,7 @@ scripts/                      other build, validation, CSV bridge and domain tes
 tests/browser-flow.html       full browser regression
 tests/mobile-find-image.html  find-image deep assertions (viewport / long words / real touch)
 tests/mobile-all-modes.html   layout / interaction / theme assertions for all 6 modes
-tests/game-layout.html        layout assertions for all 6 game variants
+tests/game-layout.html        layout assertions for all 6 game variants and the mistake book
 tests/webkit-find-image.swift WKWebView geometry probe (compiled by test-webkit.mjs)
 ```
 

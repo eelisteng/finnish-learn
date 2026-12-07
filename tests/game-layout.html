@@ -20,6 +20,16 @@
    the requested viewport, and exposes window.__WEBKIT_PROBE(). */
 window.FI_FAST_TEST = true
 window.FI_TEST_FIXED_ITEMS = true
+localStorage.removeItem('finnish-learn:v1')
+if (new URLSearchParams(location.search).get('mode') === 'mistakes') {
+  localStorage.setItem('finnish-learn:v1', JSON.stringify({
+    schema: 1, anonId: 'webkit-probe', clientSeq: 0,
+    mistakes: {
+      talo: { count: 3, lastWrongAt: new Date().toISOString(), groupId: 'A1-W-01' },
+      kauppa: { count: 2, lastWrongAt: new Date().toISOString(), groupId: 'memory:pic' },
+    },
+  }))
+}
 try {
   Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true,
     value: class { constructor(text) { this.text = text; this.lang = ''; this.rate = 1; this.pitch = 1 } } })
@@ -53,9 +63,44 @@ window.Audio = class {
   const sameW = (els) => els.length > 1 && els.every((e) => Math.abs(box(e).w - box(els[0]).w) < 1)
   const lines = (el) => box(el).h / (parseFloat(getComputedStyle(el).lineHeight) || 20)
 
-  localStorage.removeItem('finnish-learn:v1')
   document.documentElement.dataset.theme = DARK ? 'dark' : 'light'
   const click = (s) => { const el = $(s); if (!el) { ok(`missing ${s}`, false); return false } el.click(); return true }
+
+  if (MODE === 'mistakes') {
+    click('[data-act="mistakes"]')
+    const rows = $$('.mistake-row')
+    ok('mistakes: seeded rows render', rows.length === 2, `got ${rows.length}`)
+    ok('mistakes: no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1,
+      `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)
+    ok('mistakes: every row is inside the viewport', rows.every(inView))
+    ok('mistakes: checkboxes are tappable', rows.every((r) => {
+      const b = box(r.querySelector('input[type=checkbox]'))
+      return b.w >= 18 && b.h >= 18
+    }))
+    ok('mistakes: review control is visible',
+      Boolean($('[data-act="mistake-review"]')) && inView($('[data-act="mistake-review"]')))
+    const thumbs = $$('.mistake-thumb')
+    ok('mistakes: artwork is a WebP thumbnail', thumbs.length === 2 && thumbs.every((i) =>
+      /\.webp$/i.test(i.getAttribute('src') ?? '') && Math.abs(box(i).w - box(i).h) <= 2),
+      JSON.stringify(thumbs.map((i) => i.getAttribute('src'))))
+    const srcs = thumbs.map((i) => i.getAttribute('src') ?? '')
+    window.__WEBKIT_PROBE = function () {
+      return JSON.stringify({
+        mode: MODE, dark: DARK, long: false,
+        innerWidth: window.innerWidth, phone: window.innerWidth <= 640,
+        theme: document.documentElement.dataset.theme,
+        scrollWidth: document.documentElement.scrollWidth,
+        geometry: { imgSrcs: srcs }, checks,
+        pass: checks.filter((c) => c.pass).length,
+        fail: checks.filter((c) => !c.pass).length,
+      })
+    }
+    document.getElementById('out').textContent = checks
+      .map((c) => `${c.pass ? 'PASS' : 'FAIL'} ${c.name}${c.pass ? '' : ' :: ' + c.detail}`).join('\n') +
+      `\n\nTOTAL ${checks.filter((c) => c.pass).length} passed, ${checks.filter((c) => !c.pass).length} failed\nWAITING_FOR_PROBE`
+    return
+  }
+
   click('[data-act="games"]')
   ok('hub: four game cards', $$('.game-card').length === 4)
   ok('hub: no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1,

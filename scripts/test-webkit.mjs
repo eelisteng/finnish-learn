@@ -247,8 +247,8 @@ const badThemePaths = modeResults.flatMap((r) => srcsOf(r)
 if (badThemePaths.length === 0) totalPass++; else totalFail++
 console.log(`${badThemePaths.length === 0 ? 'PASS' : 'FAIL'} coverage: every illustration path is a theme-neutral WebP :: ${JSON.stringify(badThemePaths.slice(0, 5))}`)
 
-/* ── review games: six playable variants at three phone widths ── */
-const GAME_MODES = ['memory', 'memoryMeaning', 'soundPic', 'sentencePuzzle', 'paradigmCase', 'paradigmVerb']
+/* ── review games and the mistake book at three phone widths ── */
+const GAME_MODES = ['memory', 'memoryMeaning', 'soundPic', 'sentencePuzzle', 'paradigmCase', 'paradigmVerb', 'mistakes']
 const gameResults = []
 console.log('\n── review games in WKWebView ──')
 for (const mode of GAME_MODES) {

@@ -509,5 +509,36 @@ ok('progress merge keeps game scores', gameFresh.games['memory:pic']?.best === 8
 FI.Store.overwrite(gameFresh, gameExport.file)
 ok('progress overwrite keeps game scores', gameFresh.games['memory:pic']?.best === 80)
 
+/* ── mistake-book review loop ──────────────────────────────── */
+const reviewState = FI.Store.load()
+reviewState.mistakes = {
+  talo: { count: 2, lastWrongAt: null, groupId: 'A1-W-01' },
+  koti: { count: 2, lastWrongAt: null, groupId: 'memory:pic' },
+}
+const reviewSession = {
+  groupId: 'MISTAKE-REVIEW', kind: 'word', review: true,
+  itemIds: ['talo', 'koti'], attempt: 1, results: {},
+}
+FI.Store.recordRound(reviewState, reviewSession, {
+  mode: 'choice', total: 2, correct: 1, wrongIds: ['koti'], percent: 50, fullRound: true,
+})
+ok('review round writes no group progress', !reviewState.groups['MISTAKE-REVIEW'])
+ok('review wrong answers still increment the shared book',
+  reviewState.mistakes.koti.count === 3 && reviewState.mistakes.talo.count === 2)
+FI.Store.recordComplete(reviewState, reviewSession)
+ok('review completion writes no group status', !reviewState.groups['MISTAKE-REVIEW'])
+const removed = FI.Store.resolveMistakes(reviewState, ['talo', 'koti'], 'review')
+ok('mastered entries leave the book',
+  removed.length === 2 && !reviewState.mistakes.talo && !reviewState.mistakes.koti)
+ok('mastery emits a mistake_resolved event',
+  reviewState.eventLog.at(-1).type === 'mistake_resolved' &&
+  reviewState.eventLog.at(-1).payload.ids.join(',') === 'talo,koti')
+const clearState = FI.Store.load()
+clearState.mistakes = { talo: { count: 1 }, koti: { count: 1 } }
+FI.Store.clearMistakes(clearState)
+ok('clear empties the book and logs the removal',
+  Object.keys(clearState.mistakes).length === 0 &&
+  clearState.eventLog.at(-1).type === 'mistake_cleared')
+
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exitCode = 1

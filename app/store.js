@@ -134,13 +134,17 @@
       const m = state.mistakes[id] ?? { count: 0, lastWrongAt: null, groupId: session.groupId }
       state.mistakes[id] = { ...m, count: m.count + 1, lastWrongAt: new Date().toISOString(), groupId: session.groupId }
     }
-    const prev = state.groups[session.groupId] ?? {}
-    touchGroup(state, session.groupId, {
-      status: 'in-progress',
-      attempts: (prev.attempts ?? 0) + 1,
-      bestScore: r.fullRound ? Math.max(prev.bestScore ?? 0, r.percent) : (prev.bestScore ?? 0),
-      wrongIds: r.wrongIds,
-    })
+    // Mistake-review sessions use a virtual group id. They feed the shared
+    // mistake book and event log, but must never create group progress.
+    if (!session.review) {
+      const prev = state.groups[session.groupId] ?? {}
+      touchGroup(state, session.groupId, {
+        status: 'in-progress',
+        attempts: (prev.attempts ?? 0) + 1,
+        bestScore: r.fullRound ? Math.max(prev.bestScore ?? 0, r.percent) : (prev.bestScore ?? 0),
+        wrongIds: r.wrongIds,
+      })
+    }
     event(state, `${r.mode}_round`, {
       groupId: session.groupId,
       attempt: session.attempt,
@@ -191,23 +195,46 @@
     return state.games[key]
   }
 
+  /** Entries answered correctly in every stage of a review session are
+      mastered: remove them from the shared mistake book. */
+  function resolveMistakes(state, ids, source = 'review') {
+    const removed = []
+    for (const id of ids ?? []) {
+      if (Object.prototype.hasOwnProperty.call(state.mistakes, id)) {
+        delete state.mistakes[id]
+        removed.push(id)
+      }
+    }
+    if (removed.length) event(state, 'mistake_resolved', { source, ids: removed })
+    return removed
+  }
+
+  function clearMistakes(state) {
+    const ids = Object.keys(state.mistakes)
+    state.mistakes = {}
+    if (ids.length) event(state, 'mistake_cleared', { ids })
+    return ids
+  }
+
   function recordComplete(state, session) {
-    const choiceBest = state.groups[session.groupId]?.bestScore ?? 0
-    const perMode = session.results ?? {}
-    const percents = Object.values(perMode).map((r) => Number(r.percent ?? 0))
-    touchGroup(state, session.groupId, {
-      status: 'completed',
-      completedAt: new Date().toISOString(),
-      bestScore: Math.max(choiceBest, session.clozePercent ?? 0, ...percents),
-      wrongIds: session.lastWrongIds ?? [],
-    })
-    event(state, 'group_completed', {
-      groupId: session.groupId,
-      choicePercent: perMode.choice?.percent ?? session.choicePercent ?? 0,
-      clozePercent: perMode.cloze?.percent ?? session.clozePercent ?? 0,
-      retries: session.retryCount ?? 0,
-      modes: Object.fromEntries(Object.entries(perMode).map(([k, v]) => [k, v.percent])),
-    })
+    if (!session.review) {
+      const choiceBest = state.groups[session.groupId]?.bestScore ?? 0
+      const perMode = session.results ?? {}
+      const percents = Object.values(perMode).map((r) => Number(r.percent ?? 0))
+      touchGroup(state, session.groupId, {
+        status: 'completed',
+        completedAt: new Date().toISOString(),
+        bestScore: Math.max(choiceBest, session.clozePercent ?? 0, ...percents),
+        wrongIds: session.lastWrongIds ?? [],
+      })
+      event(state, 'group_completed', {
+        groupId: session.groupId,
+        choicePercent: perMode.choice?.percent ?? session.choicePercent ?? 0,
+        clozePercent: perMode.cloze?.percent ?? session.clozePercent ?? 0,
+        retries: session.retryCount ?? 0,
+        modes: Object.fromEntries(Object.entries(perMode).map(([k, v]) => [k, v.percent])),
+      })
+    }
     state.session = null
     state.paused = false
     return state
@@ -346,5 +373,5 @@
     return state
   }
 
-  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, recordComplete, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
+  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, resolveMistakes, clearMistakes, recordComplete, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
 })()

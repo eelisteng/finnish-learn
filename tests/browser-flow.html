@@ -40,6 +40,7 @@
 <script src="../app/data.js"></script>
 <script src="../app/grouping.js"></script>
 <script src="../app/i18n.js"></script>
+<script src="../app/games.js"></script>
 <script src="../app/store.js"></script>
 <script src="../app/bgm.js"></script>
 <script src="../app/main.js"></script>
@@ -675,6 +676,105 @@
       const x = window.FI_DATA.groups.groups.find((g) => g.id === 'A1-W-04')
       return x && x.titleEn && x.title.includes('家庭') && x.titleEn.includes('Family')
     })())
+
+    /* ── review games: separate layer, four playable games ────── */
+    // The practice walkthrough deliberately cleared this hook to exercise
+    // real shuffling. Games use the same hook, so restore it for deterministic
+    // answer lookups below.
+    window.FI_TEST_FIXED_ITEMS = true
+    const gameLevel = JSON.parse(localStorage.getItem('finnish-learn:v1')).preferences.targetLevel
+    const gameBuild = (game, variant) => FI.buildGame(game, {
+      level: gameLevel, seed: 0, variant: variant ?? null, pack: window.FI_DATA.pack,
+    })
+    const groupsBeforeGames = JSON.stringify(JSON.parse(localStorage.getItem('finnish-learn:v1')).groups)
+    ok('games: home entry is present', Boolean($('[data-act="games"]')))
+    click('[data-act="games"]')
+    ok('games: hub lists all four games', $$('.game-card').length === 4)
+
+    click('[data-act="start-game"][data-game="memory"][data-variant="pic"]')
+    ok('games/memory: ten face-down cards', $$('.memory-grid .mcard').length === 10 &&
+      $$('.mcard.up').length === 0)
+    const memIds = [...new Set($$('.mcard').map((b) => b.dataset.id))]
+    for (const id of memIds) {
+      const first = $$('.mcard').find((b) => b.dataset.id === id && !b.classList.contains('up'))
+      if (!first) continue
+      first.click()
+      const second = $$('.mcard').find((b) => b.dataset.id === id && !b.classList.contains('up'))
+      if (!second) continue
+      second.click()
+      await wait(TICK)
+    }
+    await wait(TICK * 2)
+    ok('games/memory: perfect clear after five pairs', headIs('记忆翻牌') &&
+      $('.score-ring i')?.textContent === '100%', $('.score-ring i')?.textContent)
+    click('[data-act="game-result-back"]')
+
+    const speaksBefore = window.__ttsCalls.length
+    click('[data-act="start-game"][data-game="soundPic"]')
+    ok('games/soundPic: four picture options', $$('.optcards .optcard').length === 4,
+      'n=' + $$('.optcards .optcard').length)
+    ok('games/soundPic: prompt auto-plays on entry', window.__ttsCalls.length > speaksBefore)
+    const soundQs = gameBuild('soundPic').questions
+    const firstWrong = soundQs[0].options.findIndex((o) => o.id !== soundQs[0].itemId)
+    $$('.optcards .optcard')[firstWrong].click()
+    ok('games/soundPic: wrong pick reveals the right card',
+      $$('.optcard.wrong').length === 1 && $$('.optcard.correct').length === 1,
+      `wrong=${$$('.optcard.wrong').length} correct=${$$('.optcard.correct').length}`)
+    await wait(TICK * 2)
+    for (let round = 1; round < 5; round++) {
+      const q = soundQs[round]
+      const correct = q.options.findIndex((o) => o.id === q.itemId)
+      $$('.optcards .optcard')[correct].click()
+      await wait(TICK * 2)
+    }
+    ok('games/soundPic: 4/5 result', $('.score-ring i')?.textContent === '80%',
+      $('.score-ring i')?.textContent)
+    ok('games/soundPic: wrong item enters the mistake book',
+      Boolean(JSON.parse(localStorage.getItem('finnish-learn:v1')).mistakes[soundQs[0].itemId]))
+    click('[data-act="game-result-back"]')
+
+    click('[data-act="start-game"][data-game="sentencePuzzle"]')
+    ok('games/puzzle: shuffled chunk bank renders', $$('.puzzle-bank .opt').length >= 3)
+    const puzzleQs = gameBuild('sentencePuzzle').questions
+    for (let round = 0; round < 5; round++) {
+      const ats = puzzleQs[round].chunks.map((c) => c.at).sort((a, b) => a - b)
+      for (const at of ats) {
+        const chip = $$('.puzzle-chip').find((b) => Number(b.dataset.at) === at)
+        if (chip) chip.click()
+      }
+      click('[data-act="puzzle-check"]')
+      ok(`games/puzzle: round ${round + 1} graded as correct`, $('.feedback.ok') !== null)
+      await wait(TICK * 2)
+    }
+    ok('games/puzzle: perfect clear', $('.score-ring i')?.textContent === '100%',
+      $('.score-ring i')?.textContent)
+    click('[data-act="game-result-back"]')
+
+    for (const variant of ['case', 'verb']) {
+      click(`[data-act="start-game"][data-game="paradigm"][data-variant="${variant}"]`)
+      ok(`games/paradigm/${variant}: four labelled options`,
+        $$('.opts .opt[data-correct]').length === 4 &&
+        $$('.opts .opt[data-correct="1"]').length === 1)
+      for (let round = 0; round < 5; round++) {
+        const correct = $('.opts .opt[data-correct="1"]')
+        if (!correct) break
+        correct.click()
+        await wait(TICK * 2)
+      }
+      ok(`games/paradigm/${variant}: perfect clear`, $('.score-ring i')?.textContent === '100%',
+        $('.score-ring i')?.textContent)
+      click('[data-act="game-result-back"]')
+    }
+
+    const afterGames = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('games: best scores persist in the progress file',
+      afterGames.games['memory:pic'].best === 100 &&
+      afterGames.games['soundPic:main'].best === 80 &&
+      afterGames.games['sentencePuzzle:main'].best === 100 &&
+      afterGames.games['paradigm:case'].best === 100 &&
+      afterGames.games['paradigm:verb'].best === 100)
+    ok('games: group progress is never touched',
+      JSON.stringify(afterGames.groups) === groupsBeforeGames)
   } catch (err) {
     out.push('FAIL exception :: ' + (err && err.stack ? err.stack : String(err)))
   }

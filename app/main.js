@@ -48,6 +48,9 @@
 
   let state = FI.Store.load()
   let session = null
+  // Review games live in their own layer: they never replace the paused
+  // practice session and never reorder the fixed seven-stage pipeline.
+  let gameSession = null
   let ui = { view: 'home', level: state.preferences.targetLevel ?? 'A1', timer: null, token: 0, transition: false, modal: false }
   let pendingImport = null
   let lastSlot = null
@@ -474,6 +477,7 @@
   function goHome(msg) {
     stopTimers()
     ui.transition = false
+    gameSession = null
     if (session && session.phase !== 'complete') {
       state.session = session
       state.paused = true
@@ -659,6 +663,313 @@
     }
   }
 
+  /* ── review games ──────────────────────────────────────────
+     A separate five-round layer. It reads the same pack, preferences and
+     mistake book, but writes no group progress and cannot change the order
+     of the practice pipeline.                                            */
+  const gameTotal = (s) => s.game === 'memory' ? 5 : s.data.questions.length
+  const gameKeyFor = (s) => FI.gameKey(s.game, s.variant)
+  const gameRecord = (game, variant) => state.games[FI.gameKey(game, variant)] ?? { best: 0, plays: 0 }
+
+  function startGame(game, variant) {
+    stopTimers()
+    ui.transition = false
+    const seed = fixedItems() ? 0 : newSeed()
+    gameSession = {
+      game,
+      variant: variant ?? null,
+      seed,
+      level: ui.level,
+      data: FI.buildGame(game, { level: ui.level, seed, variant, pack }),
+      index: 0,
+      answers: [],
+      feedback: null,
+      flips: [],
+      matched: [],
+      flipLock: false,
+      moves: 0,
+      missIds: [],
+      chunks: [],
+      startedAt: Date.now(),
+      result: null,
+      _spoken: null,
+    }
+    ui.view = 'gameplay'
+    render()
+    autoPlayGame()
+  }
+
+  function exitGame(msg) {
+    gameSession = null
+    ui.view = 'games'
+    render()
+    if (msg) toast(msg)
+  }
+
+  function autoPlayGame() {
+    const s = gameSession
+    if (!AUTOPLAY || !s || s.game !== 'soundPic' || ui.transition) return
+    const q = s.data.questions[s.index]
+    if (!q?.audioText) return
+    const key = `soundPic:${s.seed}:${s.index}`
+    if (s._spoken === key) return
+    s._spoken = key
+    speak(q.audioText, 'normal', q.audioFile)
+  }
+
+  function gameNext() {
+    const s = gameSession
+    if (!s) return
+    if (s.index < gameTotal(s) - 1) {
+      s.index++
+      s.feedback = null
+      s.chunks = []
+      render()
+      autoPlayGame()
+    } else finishGame()
+  }
+
+  function finishGame() {
+    const s = gameSession
+    if (!s) return
+    stopTimers()
+    const total = gameTotal(s)
+    const correct = s.answers.filter((a) => a.correct).length
+    const percent = total ? Math.round((correct / total) * 100) : 0
+    const wrongIds = [...new Set([
+      ...s.answers.filter((a) => !a.correct).map((a) => a.itemId),
+      ...s.missIds,
+    ])]
+    const prevBest = gameRecord(s.game, s.variant).best ?? 0
+    const best = FI.Store.recordGame(state, s.game, s.variant, { total, correct, percent, wrongIds })
+    s.result = {
+      total, correct, percent, wrongIds, best: best.best,
+      newBest: percent > prevBest, moves: s.moves,
+    }
+    persist()
+    render()
+  }
+
+  function gamePick(idx) {
+    const s = gameSession
+    if (!s || s.feedback || !['soundPic', 'paradigm'].includes(s.game)) return
+    const q = s.data.questions[s.index]
+    const opt = q.options[idx]
+    if (!opt) return
+    const correct = s.game === 'soundPic' ? opt.id === q.itemId : opt.correct === true
+    const correctIdx = q.options.findIndex((o) => s.game === 'soundPic' ? o.id === q.itemId : o.correct === true)
+    s.answers.push({ itemId: q.itemId, correct })
+    s.feedback = { idx, correct, correctIdx }
+    if (s.game === 'soundPic') speak(q.audioText, 'normal', q.audioFile)
+    render()
+    later(gameNext, DELAY.feedback)
+  }
+
+  function memoryFlip(i) {
+    const s = gameSession
+    if (!s || s.game !== 'memory' || s.feedback || s.flipLock) return
+    const card = s.data.cards[i]
+    if (!card || s.flips.includes(i) || s.matched.includes(card.id)) return
+    s.flips.push(i)
+    if (s.flips.length < 2) { render(); return }
+    s.moves++
+    const [a, b] = s.flips
+    const ca = s.data.cards[a], cb = s.data.cards[b]
+    if (ca.id === cb.id && ca.side !== cb.side) {
+      s.matched.push(ca.id)
+      s.answers.push({ itemId: ca.id, correct: true })
+      s.flips = []
+      render()
+      toast(t('game.toast.match'))
+      if (s.matched.length === 5) later(finishGame, DELAY.matchClear)
+    } else {
+      s.feedback = { miss: [a, b] }
+      s.flipLock = true
+      s.missIds.push(ca.id, cb.id)
+      render()
+      later(() => {
+        s.flips = []
+        s.feedback = null
+        s.flipLock = false
+        render()
+      }, DELAY.matchWrong)
+    }
+  }
+
+  function puzzlePick(at) {
+    const s = gameSession
+    if (!s || s.game !== 'sentencePuzzle' || s.feedback || s.chunks.includes(at)) return
+    s.chunks.push(at)
+    render()
+  }
+  function puzzleUndo() {
+    const s = gameSession
+    if (!s || s.game !== 'sentencePuzzle' || s.feedback) return
+    s.chunks.pop()
+    render()
+  }
+  function puzzleCheck() {
+    const s = gameSession
+    if (!s || s.game !== 'sentencePuzzle' || s.feedback) return
+    const q = s.data.questions[s.index]
+    if (s.chunks.length !== q.chunks.length) { toast(t('game.toast.needAll')); return }
+    const built = s.chunks.map((i) => q.chunks[i].text).join(' ')
+    const fold = (x) => String(x).replace(/\s+/g, ' ').trim().toLocaleLowerCase('fi')
+    const correct = fold(built) === fold(q.text)
+    s.answers.push({ itemId: q.itemId, correct })
+    s.feedback = { correct, built, answer: q.text }
+    render()
+    later(gameNext, DELAY.feedback)
+  }
+
+  function renderGames() {
+    const cards = FI.GAMES.map((game) => {
+      const variants = FI.gameVariants(game)
+      const best = variants.length
+        ? Math.max(0, ...variants.map((v) => gameRecord(game, v).best ?? 0))
+        : (gameRecord(game, null).best ?? 0)
+      const plays = variants.length
+        ? variants.reduce((n, v) => n + (gameRecord(game, v).plays ?? 0), 0)
+        : (gameRecord(game, null).plays ?? 0)
+      const buttons = variants.length
+        ? variants.map((v) => `<button class="btn sm primary" data-act="start-game" data-game="${game}" data-variant="${v}">${th('game.start')} · ${esc(FI.gameVariantName(game, v, uiLang()))}</button>`).join('')
+        : `<button class="btn sm primary" data-act="start-game" data-game="${game}">${th('game.start')}</button>`
+      return `<div class="gcard game-card">
+        <h4>${esc(FI.gameName(game, uiLang()))}</h4>
+        <p>${esc(FI.gameDesc(game, uiLang()))}</p>
+        <div class="gcard-foot"><small>${best ? th('game.hub.best', { n: best }) : ''}${plays ? ' · ' + th('game.hub.played', { n: plays }) : ''}</small></div>
+        <div class="actions">${buttons}</div>
+      </div>`
+    }).join('')
+    app.innerHTML = `<div class="wrap">
+      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>
+        <button class="btn sm" data-act="home">${th('game.hub.back')}</button></div>
+      <div class="hero"><h2>${th('game.hub.title')}</h2><p>${th('game.hub.desc')}</p></div>
+      <div class="group-grid">${cards}</div>
+    </div>`
+  }
+
+  function gameFace(card, seed) {
+    if (card.side === 'picture') return picture(card.image, seed, 'memory-pic', card.label)
+    if (card.side === 'meaning') return `<div class="memory-meaning">${meaningLines(card.zh, card.en)}</div>`
+    return `<b class="memory-word">${esc(card.label)}</b><small>${esc(card.sub ?? '')}</small>`
+  }
+
+  function renderMemory(s) {
+    const cards = s.data.cards.map((c, i) => {
+      const up = s.flips.includes(i) || s.matched.includes(c.id)
+      const miss = s.feedback?.miss?.includes(i) ? ' miss' : ''
+      return `<button class="mcard ${up ? 'up' : ''}${miss}" data-act="memory-flip" data-i="${i}" data-id="${esc(c.id)}" data-side="${c.side}" ${miss ? 'disabled' : ''}>
+        ${up ? gameFace(c, `${s.seed}:${i}`) : '<span class="mback">?</span>'}
+      </button>`
+    }).join('')
+    return `<div class="game-memory">
+      <p class="tip">${th('game.memory.hint', { partner: th(`game.memory.partner.${s.variant}`) })}</p>
+      <div class="memory-meta"><span class="pill">${th('game.round', { pos: Math.min(s.matched.length + 1, 5), total: 5 })}</span><span class="tip">${th('game.memory.moves', { n: s.moves })}</span></div>
+      <div class="memory-grid">${cards}</div>
+    </div>`
+  }
+
+  function renderSoundPic(s) {
+    const q = s.data.questions[s.index]
+    const fb = s.feedback
+    const opts = q.options.map((o, i) => {
+      const cls = fb ? (fb.correctIdx === i ? ' correct reveal' : fb.idx === i ? ' wrong' : '') : ''
+      return `<button class="optcard${cls}" data-act="game-pick" data-i="${i}" data-id="${esc(o.id)}">
+        <span class="num">${i + 1}</span>
+        ${picture(o.image, `${s.seed}:${s.index}:${i}`, 'optcard-pic')}
+        ${meaningOption(o.zh, o.en)}
+        ${fb && fb.correctIdx === i ? `<b class="optcard-label">${esc(q.options[fb.correctIdx].id)}</b>` : ''}
+      </button>`
+    }).join('')
+    return `<div class="game-quiz">
+      <div class="listen-hero"><p class="tip">${th('game.sound.hint')}</p>
+        <div class="audio-row"><button class="btn primary" data-act="speak" data-text="${esc(q.audioText)}" data-audio="${esc(q.audioFile ?? '')}" title="${th('audio.pronounceTitle')}">🔊 ${th('game.sound.replay')}</button></div>
+        ${voiceHint(q.audioFile)}
+      </div>
+      <div class="optcards with-meaning">${opts}</div>
+    </div>`
+  }
+
+  function renderParadigm(s) {
+    const q = s.data.questions[s.index]
+    const fb = s.feedback
+    const opts = q.options.map((o, i) => {
+      const cls = fb ? (fb.correctIdx === i ? ' correct' : fb.idx === i ? ' wrong' : '') : ''
+      return `<button class="opt${cls}" data-act="game-pick" data-i="${i}" data-correct="${o.correct ? '1' : '0'}"><span class="num">${i + 1}</span>${esc(o.text)}</button>`
+    }).join('')
+    return `<div class="game-quiz">
+      <div class="quiz-prompt"><h4 class="fi">${esc(q.label)}</h4>
+        <div class="gloss-box">${meaningLines(q.meaning.zh, q.meaning.en)}</div>
+        <p class="pill amber">${esc(uiLang() === 'en' ? q.prompt.en : q.prompt.zh)}</p>
+        <p class="tip">${th('game.paradigm.hint')}</p>
+      </div>
+      <div class="opts">${opts}</div>
+    </div>`
+  }
+
+  function renderPuzzle(s) {
+    const q = s.data.questions[s.index]
+    const fb = s.feedback
+    const built = s.chunks.map((i) => q.chunks[i].text).join(' ')
+    const left = q.chunks.map((c, i) => {
+      const used = s.chunks.includes(i)
+      return `<button class="opt puzzle-chip${used ? ' used' : ''}" data-act="puzzle-pick" data-i="${i}" data-at="${c.at}" ${used || fb ? 'disabled' : ''}>${esc(c.text)}</button>`
+    }).join('')
+    return `<div class="game-quiz puzzle">
+      <div class="quiz-prompt"><div class="gloss-box">${meaningLines(q.zh, q.en)}</div><p class="tip">${th('game.puzzle.hint')}</p></div>
+      <div class="puzzle-built"><span class="tip">${th('game.puzzle.built')}</span><div class="fi">${esc(built || '—')}</div></div>
+      ${fb ? `<div class="feedback ${fb.correct ? 'ok' : 'no'}">${th(fb.correct ? 'game.toast.correct' : 'game.toast.wrong')} · ${th('game.answer.label')}：<b class="fi">${esc(fb.answer)}</b></div>` : ''}
+      <div class="opts puzzle-bank">${left}</div>
+      <div class="actions"><button class="btn" data-act="puzzle-undo" ${!s.chunks.length || fb ? 'disabled' : ''}>${th('game.puzzle.undo')}</button>
+        <button class="btn primary" data-act="puzzle-check" ${fb ? 'disabled' : ''}>${th('game.puzzle.check')}</button></div>
+    </div>`
+  }
+
+  function gameWrongList(ids) {
+    return ids.map((id) => {
+      const kind = maps.words.has(id) ? 'word' : 'sentence'
+      const item = source(kind).get(id)
+      if (!item) return ''
+      const m = FI.itemMeaning(item, kind)
+      return `<div class="wrong-item"><b>${esc(FI.itemLabel(item, kind))}</b><span>${meaningInline(m.zh, m.en)}</span></div>`
+    }).join('')
+  }
+
+  function renderGameResult(s) {
+    const r = s.result
+    const name = FI.gameName(s.game, uiLang())
+    return `<div class="stage">
+      <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="pill ${r.percent === 100 ? 'teal' : 'amber'}">${r.newBest ? th('game.result.newBest') : th('game.result.best', { n: r.best })}</span></div>
+      <div class="score"><div class="score-ring" style="--pct:${r.percent}%"><i>${r.percent}%</i></div>
+        <div class="score-txt"><h4>${th('game.result.score', { correct: r.correct, total: r.total, percent: r.percent })}</h4>
+        <p>${s.game === 'memory' ? th('game.memory.moves', { n: r.moves }) : ''}</p></div></div>
+      ${r.wrongIds.length ? `<p class="tip">${th('game.result.wrong')}</p><div class="wrong-list">${gameWrongList(r.wrongIds)}</div>` : ''}
+      <div class="actions"><button class="btn primary" data-act="game-retry">${th('game.retry')}</button>
+        <button class="btn" data-act="game-result-back">${th('game.result.back')}</button></div>
+    </div>`
+  }
+
+  function renderGameplay() {
+    const s = gameSession
+    if (!s) { ui.view = 'games'; renderGames(); return }
+    let stage
+    if (s.result) stage = renderGameResult(s)
+    else {
+      const name = FI.gameName(s.game, uiLang())
+      const variant = s.variant ? ` · ${FI.gameVariantName(s.game, s.variant, uiLang())}` : ''
+      let body
+      if (s.game === 'memory') body = renderMemory(s)
+      else if (s.game === 'soundPic') body = renderSoundPic(s)
+      else if (s.game === 'paradigm') body = renderParadigm(s)
+      else body = renderPuzzle(s)
+      const round = s.game === 'memory' ? '' : th('game.round', { pos: s.index + 1, total: gameTotal(s) })
+      stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
+        <div class="stage-foot"><button class="btn ghost sm" data-act="game-exit">${th('game.exit')}</button></div></div>`
+    }
+    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div></div>${stage}</div>`
+  }
+
   /* ── home view ────────────────────────────────────────────── */
   function renderHome() {
     const completed = Object.values(state.groups).filter((g) => g.status === 'completed').length
@@ -723,6 +1034,7 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
+        <button class="btn sm" data-act="games">${th('game.entry')}</button>
         <button class="btn sm icon" data-act="ui-toggle" title="${th('ui.toggle.title')}">${th('ui.toggle')}</button>
         <button class="btn sm icon" data-act="theme-toggle" title="${th('home.theme.title')}">${th(document.documentElement.dataset.theme === 'dark' ? 'home.theme.dark' : 'home.theme.light')}</button>
         <button class="btn sm icon ${pref().bgm ? 'on' : ''}" data-act="bgm-toggle" title="${th('home.music.title', { track: bgmName(pref().bgmTrack) })}">${th('home.music', { state: t(pref().bgm ? 'home.music.on' : 'home.music.off') })}</button>
@@ -1140,7 +1452,12 @@
     autoPlayDictation()
   }
 
-  function render() { ui.view === 'home' ? renderHome() : renderLearn() }
+  function render() {
+    if (ui.view === 'home') renderHome()
+    else if (ui.view === 'games') renderGames()
+    else if (ui.view === 'gameplay') renderGameplay()
+    else renderLearn()
+  }
 
   /* ── import / export / modal ──────────────────────────────── */
   async function doExport() {
@@ -1289,6 +1606,17 @@
     switch (act) {
       case 'level': ui.level = el.dataset.level; persist(); render(); break
       case 'start-group': startGroup(el.dataset.id); break
+      case 'games': gameSession = null; ui.view = 'games'; render(); break
+      case 'home': gameSession = null; ui.view = 'home'; render(); break
+      case 'start-game': startGame(el.dataset.game, el.dataset.variant || (FI.gameVariants(el.dataset.game)[0] ?? null)); break
+      case 'game-exit': exitGame(); break
+      case 'game-retry': if (gameSession) startGame(gameSession.game, gameSession.variant); break
+      case 'game-result-back': gameSession = null; ui.view = 'games'; render(); break
+      case 'memory-flip': memoryFlip(Number(el.dataset.i)); break
+      case 'game-pick': gamePick(Number(el.dataset.i)); break
+      case 'puzzle-pick': puzzlePick(Number(el.dataset.i)); break
+      case 'puzzle-undo': puzzleUndo(); break
+      case 'puzzle-check': puzzleCheck(); break
       case 'settings': showSettings(); break
       case 'resume': {
         if (!state.session) break
@@ -1446,6 +1774,13 @@
   })
   document.addEventListener('keydown', (e) => {
     if (ui.modal) { if (e.key === 'Escape') closeModal(); return }
+    if (ui.view === 'gameplay' && gameSession) {
+      if (e.key === 'Escape') { exitGame(); return }
+      if (/^[1-4]$/.test(e.key) && ['soundPic', 'paradigm'].includes(gameSession.game)) {
+        gamePick(Number(e.key) - 1)
+      }
+      return
+    }
     if (ui.view !== 'learn' || !session) return
     if (e.key === 'Escape') { goHome(t('toast.paused')); return }
     if (SELECT_MODES.includes(session.phase) && /^[1-9]$/.test(e.key)) { pick(Number(e.key) - 1); return }

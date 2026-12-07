@@ -17,7 +17,7 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000/
 ```
 
-`preview.html` 是词卡原型页，`tests/browser-flow.html` 是浏览器端回归页。
+`preview.html` 是词卡原型页，`tests/browser-flow.html` 是浏览器端回归页，`tests/game-layout.html` 是游戏在手机/WebKit 上的布局回归页。
 
 ## 功能
 
@@ -28,6 +28,7 @@ python3 -m http.server 8000
 | 例句覆盖 | 980/980 个词都有例句：20 条来自用户工作簿，182 条复用句库中确实含该词的句子，其余 778 条按词性与词形生成模板句，并在界面标注「模板例句 · 待人工校对」。`words.csv` 中 `example_source=manual` 的行不会被重建覆盖 |
 | 练习流程 | **模式顺序固定、按难度递进**：背词 → 选词 → 听选 → 找图 → 匹配 → 填空 → 听写 → 完成，绝不随机打乱（从「看释义认词」逐级到「听音写词」）；设置里取消勾选只会跳过该模式，其余仍保持原顺序。只有**每组 5 条题目在每轮内随机出现**（同组内顺序稳定，暂停 / 继续、重来都不变），由 `session.seed` 保证。句子组自动跳过仅适用于单词的找图与听写。旧版乱序的暂停会话在读取时会自动重排为固定顺序并保留当前轮次 |
 | 学习界面 | 开始学习后收起整条步骤标签，标题行只保留「流程 n / 7」小徽标（悬停可见完整顺序）与进度条；当前模式由阶段标题显示，手机端再隐藏重复的题目计数，让内容区更靠上、更聚焦 |
+| 游戏复习 | 首页「游戏复习」是独立入口，**不插入也不改变固定七步练习链**。四个游戏各 5 关、每题 4 个选项：①记忆翻牌（词↔图 / 词↔释义，10 张卡配成 5 对，记录翻牌次数）；②听音寻图（自动朗读一次，四张 WebP 图选一，可反复听）；③句子拼图（只用 151 条人工句库例句，词块点选重排，可撤销）；④变格转盘（名词格 / 动词变位各四选一）。答错的词句照常进错词本，最佳成绩存在 `state.games`，随进度 JSON 导出导入；游戏不改变分组进度 |
 | 选词 / 听选 | 4 个选项；答对只把该选项变绿、答错变红并高亮正确项，不再显示任何文字提示；重来只针对答错的词 |
 | 找图 | 题干只给一条单词释义、**不显示配图**；4 个纯文字单词选项。选对 → 该卡片翻面显示这个词的配图，并自动朗读一次；选错 → 只变红并高亮正确项，不翻面、不发音。四张卡片在电脑和手机上都是**同一个 1:1 方形**（与 Word Atlas 方形插画一致），选对后图片铺满整张卡，翻面前后的尺寸完全一致 |
 | 听写 | 进入即自动朗读一次题干（正常语速，慢速按钮仍可手动点）；正常 1.0× 与慢速 0.5×；无预录音频时按音节断开朗读；重来包含用过提示的词。字母槽不再出现 š / ž，每题提供 14 个可点击的芬兰语字母（两排各 7 个），包含全部待填字母 |
@@ -130,7 +131,7 @@ node scripts/test-flow.mjs                     # 领域流程与练习行为测�
 node scripts/import-atlas-images.mjs --check # 980 张 WebP 的唯一性 / 文件存在 / 字节漂移
 node scripts/build-examples.mjs --check       # 980 条例句的来源 / 目标词 / 确定性
 node scripts/test-mobile.mjs                   # 找图模式手机适配（需 Node 22+ / 本地 Chrome）
-node scripts/test-webkit.mjs                   # 全 6 种练习模式真实 WebKit 回归（需 macOS + swiftc）
+node scripts/test-webkit.mjs                   # 全 6 种练习模式 + 6 个游戏变体真实 WebKit 回归（需 macOS + swiftc）
 ```
 
 可复现性自检：依次重跑 `export-sheets.mjs → build-en-glosses.mjs → import-a1-b1.mjs → import-atlas-images.mjs → build-examples.mjs → build-content.mjs → build-groups.mjs`，`git diff` 应为空（生成文件不含时间戳）。若出现差异，说明输入快照或推导规则被改过，需要复核。
@@ -139,10 +140,11 @@ node scripts/test-webkit.mjs                   # 全 6 种练习模式真实 Web
 
 `test-mobile.mjs` 通过 DevTools 协议把视口真正模拟成 1280（桌面基准）/ 641（4 列断点）/ 390 / 360 / 320px 并派发**真实 touch 事件**（headless Chrome 的 `--window-size` 最小 500px，模拟不了手机），断言找图模式为 2 列栅格、长芬兰语单词不逐字竖排、点击后图片可见，并把每个手机视口下四张卡片与翻面后的 1:1 方形比例逐一和桌面基准比对。缺少 Node 22 的 `WebSocket` 或本地 Chrome 时会 `SKIP` 并返回 0，不影响其它环境。
 
-`test-webkit.mjs` 补的是 Chrome 测不到的引擎差异：它会编译 `tests/webkit-find-image.swift`，在 **WKWebView**（iOS Safari、微信内置浏览器的同一排版引擎）里跑两套断言页。WebKit 会在每个 `<button>` 内部保留一个匿名弹性盒并继承 `align-items`，所以块级按钮里的子元素会收缩到内容宽度：找图模式曾因此让四个不同长度的词得到四种卡宽（进而四种不同高度），选词与匹配按钮也曾比栅格列窄 4px；Blink 会忽略块级按钮上的 `align-items`，纯 Chrome 回归一直全绿。
+`test-webkit.mjs` 补的是 Chrome 测不到的引擎差异：它会编译 `tests/webkit-find-image.swift`，在 **WKWebView**（iOS Safari、微信内置浏览器的同一排版引擎）里跑三套断言页。WebKit 会在每个 `<button>` 内部保留一个匿名弹性盒并继承 `align-items`，所以块级按钮里的子元素会收缩到内容宽度：找图模式曾因此让四个不同长度的词得到四种卡宽（进而四种不同高度），选词与匹配按钮也曾比栅格列窄 4px；Blink 会忽略块级按钮上的 `align-items`，纯 Chrome 回归一直全绿。
 
 - **深度套件**：`tests/mobile-find-image.html` 在 1280 / 641 / 390 / 360 / 320px 量四张 face 与翻面后的盒子、听选栅格列宽，并与桌面 1:1 基准比对。
 - **全模式套件**：`tests/mobile-all-modes.html` 把暂停中的会话直接落到指定模式，覆盖选词 / 听选 / 找图 / 匹配 / 填空 / 听写，在 390 / 360 / 320px 检查横向溢出、逐字竖排、卡片与栅格列对齐、可用点击区域，并**真的点一次**（答题反馈 / 选中 tile / 提示展开），避免「画出来了但点不动」蒙混过关。另有 3 个暗色用例验证 `<img>` 加载的是与浅色主题相同的 `.webp` 路径，而不是变体文件或占位图。
+- **游戏套件**：`tests/game-layout.html` 通过真实 UI 进入 6 个游戏变体（翻牌的图卡/释义卡、听音寻图、句子拼图、格变化、动词变位），在 390 / 360 / 320px 检查卡片对齐、方形比例、图片路径与按钮可点击区域。
 
 非 macOS 或缺 `swiftc` 时 `SKIP` 并返回 0，不影响其它环境。
 
@@ -153,7 +155,8 @@ index.html / preview.html     入口页与词卡原型
 app/data.js                   内嵌词包（window.FI_DATA）
 app/grouping.js               分组、题目生成、判分等纯领域逻辑；5 首音轨的合成配方
 app/i18n.js                   中英文界面文案、模式/分组/词性/格名映射
-app/store.js                  本地进度、导入导出、偏好
+app/games.js                  四个复习游戏的确定性出题器（不碰 DOM）
+app/store.js                  本地进度、导入导出、偏好、游戏成绩
 app/main.js                   界面与流程控制
 app/styles.css                浅色 / 深色主题
 app/bgm.js                    背景音乐：5 首氛围音轨的实时合成与试听/切换
@@ -176,6 +179,7 @@ scripts/                      其余构建、校验、CSV 桥接、领域测试
 tests/browser-flow.html       全模式浏览器回归
 tests/mobile-find-image.html  找图深度断言页（视口 / 长单词 / 真实 touch）
 tests/mobile-all-modes.html   6 种练习模式的布局 / 交互 / 主题断言页
+tests/game-layout.html        6 个游戏变体的布局断言页
 tests/webkit-find-image.swift WKWebView 几何探针（由 test-webkit.mjs 编译）
 ```
 

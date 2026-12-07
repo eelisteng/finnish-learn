@@ -17,7 +17,7 @@ python3 -m http.server 8000
 # open http://localhost:8000/
 ```
 
-`preview.html` is the word-card prototype; `tests/browser-flow.html` is the browser regression page.
+`preview.html` is the word-card prototype; `tests/browser-flow.html` is the browser regression page; `tests/game-layout.html` checks game layouts on phones / WebKit.
 
 ## Features
 
@@ -28,6 +28,7 @@ python3 -m http.server 8000
 | Example coverage | All 980 words have an example: 20 from the source workbook, 182 reused from the sentence bank where the word actually occurs, and 778 deterministic template sentences marked "Template sentence · needs review" in the UI. Rows with `example_source=manual` in `words.csv` survive every rebuild |
 | Practice flow | **The stage order is fixed and rises in difficulty**: Memorise → Choose → Listen → Find pic → Match → Blanks → Dictation → Done. Modes are never shuffled (recognise a meaning → recognise the sound → recall the word → pair → spell part → write from dictation). Unchecking a mode in Settings only skips it; the rest keep this order. Only the **five items inside a round are shuffled**, and their order stays fixed inside a group (including after a pause, resume or retry), guaranteed by `session.seed`. Sentence groups skip the word-only modes. Paused sessions saved by the old shuffled build are re-ordered into the fixed sequence on load without losing the current round |
 | Learning view | Once a group starts, the full stage-label strip collapses into one compact "Step n of 7" pill in the title row (hover for the whole order); the progress bar stays, the stage heading still names the current mode, and phones hide the duplicated item counter so the content sits higher |
+| Review games | A separate "Review games" entry on the home screen — it never joins or reorders the fixed seven-stage flow. Four games, five rounds each, four answers per question: **Memory match** (word ↔ picture or word ↔ meaning, ten cards / five pairs, move counter), **Sound & picture** (auto-read once, pick one of four WebP pictures, replay button), **Sentence puzzle** (only the 151 curated sentences, tap chunks into order, undo supported), and **Paradigm wheel** (noun cases or verb forms, four choices). Wrong answers feed the same mistake book; best scores live in `state.games` and travel with the progress file. Group progress is never touched |
 | Choice / listen | 4 options; a correct pick turns green, a wrong one turns red and highlights the right option — no text status label; a retry covers only the missed items |
 | Find picture | The prompt shows ONE meaning and no picture; four plain word options. A correct pick flips that card over to reveal the word's illustration and plays its pronunciation once; a wrong pick only turns red and highlights the right option — no flip, no sound. All four cards share **one 1:1 square on desktop and phones alike**, matching the square Word Atlas artwork; the reveal fills the whole card and the box never changes on the flip |
 | Dictation | The prompt is read aloud automatically once on entry (normal speed; the slow button stays opt-in); normal 1.0x and slow 0.5x playback; falls back to syllable-separated speech when no clip exists; a retry also includes items solved with a hint. No š / ž in the slots: every question offers 14 clickable Finnish letters in two rows of seven, including all letters still needed |
@@ -130,7 +131,7 @@ node scripts/test-flow.mjs                     # domain and practice-behavior te
 node scripts/import-atlas-images.mjs --check # 980 WebP: uniqueness / files / byte drift
 node scripts/build-examples.mjs --check       # 980 examples: source / target token / determinism
 node scripts/test-mobile.mjs                   # find-image on phones (needs Node 22+ / local Chrome)
-node scripts/test-webkit.mjs                   # all 6 modes in real WebKit (needs macOS + swiftc)
+node scripts/test-webkit.mjs                   # all 6 modes + 6 game variants in real WebKit (needs macOS + swiftc)
 ```
 
 Reproducibility check: rerun `export-sheets.mjs -> build-en-glosses.mjs -> import-a1-b1.mjs -> import-atlas-images.mjs -> build-examples.mjs -> build-content.mjs -> build-groups.mjs`; `git diff` should be empty because no generated file contains a timestamp. Any diff means an input snapshot or derivation rule changed and needs review.
@@ -139,7 +140,7 @@ For the browser end-to-end regression, open `tests/browser-flow.html` in headles
 
 `test-mobile.mjs` uses the DevTools Protocol to emulate genuine 1280 (desktop reference) / 641 (4-column breakpoint) / 390 / 360 / 320px viewports and dispatch **real touch events** (plain `--window-size` has a 500px floor in headless Chrome, so it cannot reproduce a phone). It asserts the 2-column grid, that long Finnish lemmas never stack one glyph per line, that the illustration is visible after a tap, and that every card's 1:1 square ratio — before AND after the flip — matches the desktop reference at each phone width. It prints `SKIP` and exits 0 when Node 22's `WebSocket` or a local Chrome is unavailable, so other environments stay green.
 
-`test-webkit.mjs` covers the engine difference Chrome cannot see: it compiles `tests/webkit-find-image.swift` and runs two assertion pages inside a **WKWebView** (the layout engine behind iOS Safari and WeChat in-app browsers). WebKit keeps an anonymous flex box inside every `<button>` and inherits `align-items`, so children of a block button shrink-wrap to their content: the find-image faces once got four different widths (and four different heights), and the choice / match buttons were ~4px narrower than their grid column. Blink ignores `align-items` on a block button, which is why a Chrome-only suite stayed green.
+`test-webkit.mjs` covers the engine difference Chrome cannot see: it compiles `tests/webkit-find-image.swift` and runs three assertion pages inside a **WKWebView** (the layout engine behind iOS Safari and WeChat in-app browsers). WebKit keeps an anonymous flex box inside every `<button>` and inherits `align-items`, so children of a block button shrink-wrap to their content: the find-image faces once got four different widths (and four different heights), and the choice / match buttons were ~4px narrower than their grid column. Blink ignores `align-items` on a block button, which is why a Chrome-only suite stayed green.
 
 - **Deep suite**: `tests/mobile-find-image.html` measures the four faces and the flipped box at 1280 / 641 / 390 / 360 / 320px, checks the listen grid column, and compares every phone ratio with the desktop 1:1 reference.
 - **All-modes suite**: `tests/mobile-all-modes.html` seeds a paused session directly in one mode and covers choice / listen / findImage / match / cloze / dictation at 390 / 360 / 320px — horizontal overflow, one-glyph-per-line wrapping, alignment to the grid column, usable tap targets — and performs a **real interaction** (answer feedback / tile selection / hint reveal) so a painted-but-dead card cannot pass. Three dark-theme cases also assert that `<img>` keeps the same `.webp` path as the light theme rather than a variant or a placeholder fallback.
@@ -153,7 +154,8 @@ index.html / preview.html     app entry and word-card prototype
 app/data.js                   embedded content pack (window.FI_DATA)
 app/grouping.js               grouping, question generation, scoring; recipes for the five music tracks
 app/i18n.js                   zh/en UI strings and mode/group/POS/case name maps
-app/store.js                  local progress, import/export, preferences
+app/games.js                  deterministic question builders for the four review games (DOM-free)
+app/store.js                  local progress, import/export, preferences, game best scores
 app/main.js                   UI and flow controller
 app/styles.css                light / dark themes
 app/bgm.js                    live synthesis, preview and switching of the five ambient tracks
@@ -176,6 +178,7 @@ scripts/                      other build, validation, CSV bridge and domain tes
 tests/browser-flow.html       full browser regression
 tests/mobile-find-image.html  find-image deep assertions (viewport / long words / real touch)
 tests/mobile-all-modes.html   layout / interaction / theme assertions for all 6 modes
+tests/game-layout.html        layout assertions for all 6 game variants
 tests/webkit-find-image.swift WKWebView geometry probe (compiled by test-webkit.mjs)
 ```
 

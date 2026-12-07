@@ -383,6 +383,31 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .diff{background:var(--bg);border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.9;margin-bottom:14px}
 .hidden{display:none!important}
 
+/* ── review games ──────────────────────────────────────────── */
+.game-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.game-card .gcard-foot{margin-top:auto}
+.game-memory .memory-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mcard{display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:100%;min-width:0;height:auto;aspect-ratio:1 / 1;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;transition:.12s;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.mcard:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.mcard.up{border-color:var(--teal-line);background:var(--teal-soft)}
+.mcard.miss{border-color:var(--no-line);background:var(--no-bg)}
+.mcard:disabled{cursor:default}
+.mback{font-size:24px;font-weight:600;color:var(--muted);text-align:center}
+.memory-word{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(13px,2vw,18px);font-weight:600;text-align:center;word-break:break-word;overflow-wrap:anywhere}
+.mcard small{display:block;text-align:center;font-size:10px;color:var(--muted);margin-top:4px}
+.memory-pic{width:100%;height:100%;min-height:0;border-radius:8px;object-fit:cover;display:block;background:var(--pic-bg)}
+.memory-pic svg{width:100%;height:100%;display:block}
+.memory-meaning{display:flex;flex-direction:column;gap:4px;text-align:center;overflow-wrap:anywhere}
+.memory-meaning .zh{font-size:14px;font-weight:600}
+.memory-meaning .en{font-size:11px;color:var(--muted)}
+.memory-meaning .en.solo{font-size:13px;font-weight:600;color:var(--text)}
+.game-stage .stage-foot{margin-top:18px}
+.puzzle-built{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.puzzle-built .fi{font-size:16px;line-height:1.6;min-height:26px;margin-top:4px;word-break:break-word}
+.puzzle-bank .opt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+.puzzle-bank .opt.used{opacity:.35;cursor:default}
+
 @media(max-width:640px){
   .wrap{padding:16px 12px 56px}
   .learn-head .row{gap:8px}
@@ -409,6 +434,8 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   .optcard-meaning{padding:7px 1px 0}
   .find-prompt{min-height:84px}
   .match-row{grid-template-columns:repeat(2,1fr)}
+  .memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mcard{padding:6px;border-radius:10px}
   .slot{width:25px;height:36px;font-size:19px}
   .letter-keyboard{gap:5px}
   .letter-key{padding:6px 0;font-size:16px}

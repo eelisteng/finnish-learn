@@ -22,7 +22,7 @@ const sandbox = {
 }
 sandbox.window.window = sandbox.window
 vm.createContext(sandbox)
-for (const file of ['app/data.js', 'app/grouping.js', 'app/i18n.js', 'app/store.js']) {
+for (const file of ['app/data.js', 'app/grouping.js', 'app/i18n.js', 'app/games.js', 'app/store.js']) {
   vm.runInContext(readFileSync(join(root, file), 'utf8'), sandbox, { filename: file })
 }
 const FI = sandbox.window.FI
@@ -434,6 +434,80 @@ ok('round event uses the mode name', st3.eventLog.at(-1).type === 'dictation_rou
 ok('narrow retry does not lower best score', st3.groups['A1-W-01'].bestScore === 0)
 FI.Store.recordComplete(st3, roundSession)
 ok('completion event carries per-mode scores', st3.eventLog.at(-1).payload.modes.choice === 80 && st3.eventLog.at(-1).payload.modes.dictation === 60)
+
+console.log('Review games')
+ok('four review games registered', FI.GAMES.join(',') === 'memory,soundPic,sentencePuzzle,paradigm')
+const gameOpts = { level: 'A1', seed: 12345, pack }
+for (const game of FI.GAMES) {
+  const variant = FI.gameVariants(game)[0] ?? null
+  const data = FI.buildGame(game, { ...gameOpts, variant })
+  const again = FI.buildGame(game, { ...gameOpts, variant })
+  ok(`${game}: five rounds`, game === 'memory' ? data.cards.length === 10 : data.questions.length === 5)
+  ok(`${game}: deterministic for a seed`, JSON.stringify(data) === JSON.stringify(again))
+}
+const memGame = FI.buildMemoryGame({ ...gameOpts, variant: 'pic' })
+const memIds = memGame.cards.map((c) => c.id)
+ok('memory: five ids, two cards each', new Set(memIds).size === 5 && memIds.length === 10)
+ok('memory: word and picture sides are balanced',
+  memGame.cards.filter((c) => c.side === 'word').length === 5 &&
+  memGame.cards.filter((c) => c.side === 'picture').length === 5)
+ok('memory: picture variant carries a real WebP path',
+  memGame.cards.filter((c) => c.side === 'picture').every((c) => c.image?.path?.endsWith('.webp')))
+const memMean = FI.buildMemoryGame({ ...gameOpts, variant: 'meaning' })
+ok('memory: meaning variant carries zh + en',
+  memMean.cards.filter((c) => c.side === 'meaning').every((c) => c.zh && c.en))
+const soundGame = FI.buildSoundPicGame(gameOpts)
+ok('soundPic: exactly four options per question', soundGame.questions.every((q) => q.options.length === 4))
+ok('soundPic: one correct item and no duplicate options', soundGame.questions.every((q) =>
+  q.options.filter((o) => o.id === q.itemId).length === 1 &&
+  new Set(q.options.map((o) => o.id)).size === 4))
+ok('soundPic: every option has a picture', soundGame.questions.every((q) =>
+  q.options.every((o) => o.image?.path?.endsWith('.webp'))))
+const puzzleGame = FI.buildSentencePuzzleGame(gameOpts)
+ok('sentencePuzzle: chunks rebuild the original sentence', puzzleGame.questions.every((q) =>
+  q.chunks.slice().sort((a, b) => a.at - b.at).map((c) => c.text).join(' ') === q.text))
+ok('sentencePuzzle: chunks are shuffled', puzzleGame.questions.some((q) =>
+  q.chunks.map((c) => c.at).join(',') !== q.chunks.map((_, i) => i).join(',')))
+ok('sentencePuzzle: curated sentences carry zh + en', puzzleGame.questions.every((q) => q.zh && q.en))
+for (const variant of ['case', 'verb']) {
+  const para = FI.buildParadigmGame({ ...gameOpts, variant })
+  ok(`paradigm/${variant}: four options, one correct`, para.questions.every((q) =>
+    q.options.length === 4 && q.options.filter((o) => o.correct).length === 1 &&
+    new Set(q.options.map((o) => o.text.toLowerCase())).size === 4))
+  ok(`paradigm/${variant}: prompt is localised`, para.questions.every((q) => q.prompt.zh && q.prompt.en))
+}
+ok('paradigm: every seed yields four distinct options',
+  Array.from({ length: 40 }, (_, i) => i * 7919).every((seed) =>
+    ['case', 'verb'].every((variant) =>
+      FI.buildParadigmGame({ ...gameOpts, seed, variant }).questions.every((q) =>
+        q.options.length === 4 && q.options.filter((o) => o.correct).length === 1 &&
+        new Set(q.options.map((o) => o.text.toLowerCase())).size === 4))),
+  JSON.stringify(Array.from({ length: 40 }, (_, i) => i * 7919).flatMap((seed) =>
+    ['case', 'verb'].flatMap((variant) =>
+      FI.buildParadigmGame({ ...gameOpts, seed, variant }).questions
+        .filter((q) => q.options.length !== 4 || new Set(q.options.map((o) => o.text.toLowerCase())).size !== 4)
+        .map((q) => ({ seed, variant, itemId: q.itemId, options: q.options.map((o) => o.text) }))))).slice(0, 200))
+ok('games: bilingual names resolve',
+  FI.gameName('memory', 'en') === 'Memory match' && FI.gameName('memory', 'zh') === '记忆翻牌')
+
+const gameState = FI.Store.load()
+const gameBest = FI.Store.recordGame(gameState, 'memory', 'pic', {
+  total: 5, correct: 4, percent: 80, wrongIds: ['talo'],
+})
+ok('game record stores the best score', gameBest.best === 80 && gameState.games['memory:pic'].plays === 1)
+FI.Store.recordGame(gameState, 'memory', 'pic', { total: 5, correct: 2, percent: 40, wrongIds: [] })
+ok('a weaker game round never lowers the best',
+  gameState.games['memory:pic'].best === 80 && gameState.games['memory:pic'].plays === 2)
+ok('game mistakes enter the shared mistake book', gameState.mistakes['talo']?.groupId === 'memory:pic')
+ok('game round emits a game_round event',
+  gameState.eventLog.at(-1).type === 'game_round' && gameState.eventLog.at(-1).payload.game === 'memory')
+const gameExport = await FI.Store.buildExport(gameState)
+ok('game scores travel with the portable file', gameExport.file.data.games['memory:pic'].best === 80)
+const gameFresh = FI.Store.reset()
+FI.Store.merge(gameFresh, gameExport.file)
+ok('progress merge keeps game scores', gameFresh.games['memory:pic']?.best === 80)
+FI.Store.overwrite(gameFresh, gameExport.file)
+ok('progress overwrite keeps game scores', gameFresh.games['memory:pic']?.best === 80)
 
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exitCode = 1

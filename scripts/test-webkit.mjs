@@ -247,5 +247,60 @@ const badThemePaths = modeResults.flatMap((r) => srcsOf(r)
 if (badThemePaths.length === 0) totalPass++; else totalFail++
 console.log(`${badThemePaths.length === 0 ? 'PASS' : 'FAIL'} coverage: every illustration path is a theme-neutral WebP :: ${JSON.stringify(badThemePaths.slice(0, 5))}`)
 
+/* ── review games: six playable variants at three phone widths ── */
+const GAME_MODES = ['memory', 'memoryMeaning', 'soundPic', 'sentencePuzzle', 'paradigmCase', 'paradigmVerb']
+const gameResults = []
+console.log('\n── review games in WKWebView ──')
+for (const mode of GAME_MODES) {
+  for (const width of [390, 360, 320]) {
+    const label = `${mode} @ ${width}px`
+    let raw
+    try {
+      raw = execFileSync(bin, [String(width), '844',
+        '--page=tests/game-layout.html', `--query=mode=${mode}`], {
+        encoding: 'utf8', timeout: 90000, env: { ...process.env, FI_REPO: ROOT },
+      })
+    } catch (err) {
+      console.log(`FAIL ${label}: probe did not finish :: ${err.message}`)
+      totalFail++
+      continue
+    }
+    const line = raw.split('\n').find((l) => l.startsWith('RESULT '))
+    let data
+    try { data = JSON.parse(line.slice('RESULT '.length)) } catch {
+      console.log(`FAIL ${label}: malformed probe output :: ${raw.slice(0, 300)}`)
+      totalFail++
+      continue
+    }
+    const checks = Array.isArray(data.checks) ? data.checks : []
+    const pass = checks.filter((x) => x.pass).length
+    let fail = checks.filter((x) => !x.pass).length
+    for (const x of checks.filter((x) => !x.pass)) {
+      console.log(`  FAIL [${label}] ${x.name}${x.detail ? ' :: ' + x.detail : ''}`)
+    }
+    if (data.error || !checks.length) { fail++; console.log(`  FAIL [${label}] probe returned no checks`) }
+    if (data.mode !== mode) { fail++; console.log(`  FAIL [${label}] wrong mode :: ${data.mode}`) }
+    if (data.innerWidth !== width) { fail++; console.log(`  FAIL [${label}] wrong viewport :: ${data.innerWidth}`) }
+    totalPass += pass; totalFail += fail
+    gameResults.push({ mode, width, data })
+    console.log(`── ${label} : ${pass} passed, ${fail} failed ──`)
+  }
+}
+for (const mode of GAME_MODES) {
+  const own = gameResults.filter((r) => r.mode === mode)
+  const green = own.length === 3 && own.every((r) => r.data?.fail === 0 && r.data?.checks?.length > 0)
+  if (green) totalPass++; else totalFail++
+  console.log(`${green ? 'PASS' : 'FAIL'} coverage: ${mode} is green at 390 / 360 / 320px in WebKit`)
+}
+const gameWebp = gameResults.filter((r) => ['memory', 'soundPic'].includes(r.mode))
+  .flatMap((r) => r.data?.geometry?.imgSrcs ?? [])
+if (gameWebp.length > 0 && gameWebp.every((s) => /assets\/illustrations\/[^/]+\.webp$/.test(s))) {
+  totalPass++
+  console.log('PASS coverage: game artwork renders as theme-neutral WebP in WebKit')
+} else {
+  totalFail++
+  console.log(`FAIL coverage: game artwork paths :: ${JSON.stringify(gameWebp.slice(0, 5))}`)
+}
+
 console.log(`\nWebKit full-mode regression: ${totalPass} passed, ${totalFail} failed`)
 cleanup(totalFail ? 1 : 0)

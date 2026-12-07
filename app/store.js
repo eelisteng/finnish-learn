@@ -25,6 +25,7 @@
         bgmTrack: FI.DEFAULT_BGM_TRACK ?? 'mist',
       },
       groups: {},
+      games: {},
       mistakes: {},
       eventLog: [],
       clientSeq: 0,
@@ -43,6 +44,7 @@
     const base = defaults()
     state = { ...base, ...state, preferences: { ...base.preferences, ...(state.preferences ?? {}) } }
     state.groups = state.groups ?? {}
+    state.games = state.games ?? {}
     state.mistakes = state.mistakes ?? {}
     state.eventLog = Array.isArray(state.eventLog) ? state.eventLog : []
     if (!state.anonId) state.anonId = base.anonId
@@ -166,6 +168,29 @@
     return applyRound(state, session, result)
   }
 
+  /** Review games are a separate layer: they never touch group progress, but
+      their wrong answers still feed the same mistake book and event log. */
+  function recordGame(state, game, variant, result) {
+    state.games = state.games ?? {}
+    const key = FI.gameKey(game, variant)
+    const prev = state.games[key] ?? { best: 0, plays: 0, lastAt: null }
+    state.games[key] = {
+      best: Math.max(Number(prev.best ?? 0), Number(result.percent ?? 0)),
+      plays: Number(prev.plays ?? 0) + 1,
+      lastAt: new Date().toISOString(),
+    }
+    for (const id of result.wrongIds ?? []) {
+      const m = state.mistakes[id] ?? { count: 0, lastWrongAt: null, groupId: key }
+      state.mistakes[id] = { ...m, count: m.count + 1, lastWrongAt: new Date().toISOString(), groupId: key }
+    }
+    event(state, 'game_round', {
+      game, variant: variant ?? null,
+      total: result.total, correct: result.correct,
+      percent: result.percent, wrongIds: result.wrongIds ?? [],
+    })
+    return state.games[key]
+  }
+
   function recordComplete(state, session) {
     const choiceBest = state.groups[session.groupId]?.bestScore ?? 0
     const perMode = session.results ?? {}
@@ -193,6 +218,7 @@
     return {
       preferences: state.preferences,
       groups: state.groups,
+      games: state.games ?? {},
       mistakes: state.mistakes,
       eventLog: state.eventLog,
       clientSeq: state.clientSeq,
@@ -280,6 +306,14 @@
         wrongIds: [...new Set([...(local.wrongIds ?? []), ...(g.wrongIds ?? []), ...(other.wrongIds ?? [])])],
       }
     }
+    for (const [key, rec] of Object.entries(data.games ?? {})) {
+      const local = state.games[key]
+      state.games[key] = local
+        ? { best: Math.max(Number(local.best ?? 0), Number(rec.best ?? 0)),
+            plays: Math.max(Number(local.plays ?? 0), Number(rec.plays ?? 0)),
+            lastAt: [local.lastAt, rec.lastAt].filter(Boolean).sort().pop() ?? null }
+        : { ...rec }
+    }
     for (const [id, m] of Object.entries(data.mistakes ?? {})) {
       const local = state.mistakes[id]
       state.mistakes[id] = local
@@ -298,6 +332,7 @@
   function overwrite(state, file) {
     const data = file.data
     state.groups = JSON.parse(JSON.stringify(data.groups ?? {}))
+    state.games = JSON.parse(JSON.stringify(data.games ?? {}))
     state.mistakes = JSON.parse(JSON.stringify(data.mistakes ?? {}))
     state.eventLog = JSON.parse(JSON.stringify(Array.isArray(data.eventLog) ? data.eventLog : []))
     state.clientSeq = state.eventLog.reduce((m, e) => Math.max(m, Number(e.clientSeq ?? 0)), 0)
@@ -311,5 +346,5 @@
     return state
   }
 
-  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordComplete, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
+  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, recordComplete, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
 })()

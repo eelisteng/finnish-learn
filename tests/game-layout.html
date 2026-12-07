@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>游戏布局回归 · game layout regression</title>
+<link rel="stylesheet" href="app/styles.css">
+<style>
+  body{background:var(--bg);color:var(--text)}
+  #out{padding:12px;font:12px/1.5 monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal-root"></div><div id="toast" class="toast"></div>
+<pre id="out">RUNNING</pre>
+<script>
+/* Driven by scripts/test-webkit.mjs through tests/webkit-find-image.swift.
+   Navigates the real UI into one review game, measures the painted cards at
+   the requested viewport, and exposes window.__WEBKIT_PROBE(). */
+window.FI_FAST_TEST = true
+window.FI_TEST_FIXED_ITEMS = true
+try {
+  Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true,
+    value: class { constructor(text) { this.text = text; this.lang = ''; this.rate = 1; this.pitch = 1 } } })
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true,
+    value: { cancel() {}, speak() {}, getVoices() { return [] } } })
+} catch (e) { /* built-ins may be non-configurable */ }
+window.Audio = class {
+  constructor() { this._src = '' }
+  set src(v) { this._src = v } get src() { return this._src }
+  set currentTime(v) {} get currentTime() { return 0 }
+  pause() {} play() { return Promise.resolve() }
+}
+</script>
+<script src="app/data.js"></script>
+<script src="app/grouping.js"></script>
+<script src="app/i18n.js"></script>
+<script src="app/games.js"></script>
+<script src="app/store.js"></script>
+<script src="app/bgm.js"></script>
+<script src="app/main.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)]
+  const P = new URLSearchParams(location.search)
+  const MODE = P.get('mode') || 'memory'
+  const DARK = P.has('dark')
+  const checks = []
+  const ok = (name, cond, detail = '') => checks.push({ name, pass: Boolean(cond), detail: String(detail) })
+  const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom } }
+  const inView = (el) => { const b = box(el); return b.w > 0 && b.h > 0 && b.l >= -1 && b.r <= window.innerWidth + 1 && b.t >= -1 }
+  const sameW = (els) => els.length > 1 && els.every((e) => Math.abs(box(e).w - box(els[0]).w) < 1)
+  const lines = (el) => box(el).h / (parseFloat(getComputedStyle(el).lineHeight) || 20)
+
+  localStorage.removeItem('finnish-learn:v1')
+  document.documentElement.dataset.theme = DARK ? 'dark' : 'light'
+  const click = (s) => { const el = $(s); if (!el) { ok(`missing ${s}`, false); return false } el.click(); return true }
+  click('[data-act="games"]')
+  ok('hub: four game cards', $$('.game-card').length === 4)
+  ok('hub: no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1,
+    `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)
+
+  const GAMES = {
+    memory: { game: 'memory', variant: 'pic' },
+    memoryMeaning: { game: 'memory', variant: 'meaning' },
+    soundPic: { game: 'soundPic', variant: null },
+    sentencePuzzle: { game: 'sentencePuzzle', variant: null },
+    paradigmCase: { game: 'paradigm', variant: 'case' },
+    paradigmVerb: { game: 'paradigm', variant: 'verb' },
+  }
+  const spec = GAMES[MODE] ?? GAMES.memory
+  const selector = `[data-act="start-game"][data-game="${spec.game}"]${spec.variant ? `[data-variant="${spec.variant}"]` : ''}`
+  click(selector)
+  ok(`${MODE}: game stage is painted`, Boolean($('.game-stage')))
+  ok(`${MODE}: no horizontal overflow`, document.documentElement.scrollWidth <= window.innerWidth + 1,
+    `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)
+  ok(`${MODE}: exit control is visible`, Boolean($('[data-act="game-exit"]')))
+
+  if (spec.game === 'memory') {
+    const cards = $$('.memory-grid .mcard')
+    ok(`${MODE}: ten cards`, cards.length === 10, `got ${cards.length}`)
+    ok(`${MODE}: every card is inside the viewport`, cards.every(inView))
+    ok(`${MODE}: cards share the same width`, sameW(cards))
+    const square = cards.every((c) => { const b = box(c); return Math.abs(b.w - b.h) <= 4 })
+    ok(`${MODE}: cards are square`, square, JSON.stringify(cards.slice(0, 2).map(box)))
+    const cols = cards.length > 1 && Math.abs(box(cards[0]).t - box(cards[1]).t) < 1
+      ? (cards.length >= 5 && Math.abs(box(cards[0]).t - box(cards[4]).t) < 1 ? 5 : 2) : 1
+    ok(`${MODE}: grid columns follow the viewport`, cols === (window.innerWidth <= 640 ? 2 : 5), `cols=${cols}`)
+    if (spec.variant === 'pic') {
+      ok(`${MODE}: artwork stays hidden face-down`, $$('.game-stage img').length === 0)
+      const picCard = cards.find((c) => c.dataset.side === 'picture')
+      if (picCard) picCard.click()
+      const imgs = $$('.game-stage img')
+      ok(`${MODE}: flipped card reveals a WebP`, imgs.length === 1 && /\.webp$/i.test(imgs[0].getAttribute('src') ?? ''),
+        JSON.stringify(imgs.map((i) => i.getAttribute('src'))))
+      const flipped = $$('.memory-grid .mcard').find((c) => c.dataset.side === 'picture')
+      const fill = imgs.length === 1 && flipped ? box(imgs[0]).w / box(flipped).w : 0
+      ok(`${MODE}: revealed artwork fills the square card`, Boolean(flipped) && imgs.length === 1 &&
+        inView(imgs[0]) && fill >= 0.8 && fill <= 1.02, `fill=${fill.toFixed(2)}`)
+    }
+  } else if (spec.game === 'soundPic') {
+    const cards = $$('.optcards .optcard')
+    ok(`${MODE}: four options`, cards.length === 4, `got ${cards.length}`)
+    ok(`${MODE}: every option is inside the viewport`, cards.every(inView))
+    ok(`${MODE}: options share the same width`, sameW(cards))
+    const pics = $$('.optcard-pic')
+    ok(`${MODE}: pictures are square and WebP`, pics.length === 4 && pics.every((p) => {
+      const b = box(p); return Math.abs(b.w - b.h) <= 4 && /\.webp$/i.test(p.getAttribute('src') ?? '')
+    }), JSON.stringify(pics.slice(0, 2).map((p) => [box(p).w, box(p).h, p.getAttribute('src')])))
+    ok(`${MODE}: meanings stay legible`, $$('.optcard-meaning').every((m) => lines(m) <= 4),
+      JSON.stringify($$('.optcard-meaning').map(lines)))
+  } else if (spec.game === 'paradigm') {
+    const opts = $$('.opts .opt[data-correct]')
+    ok(`${MODE}: four options`, opts.length === 4, `got ${opts.length}`)
+    ok(`${MODE}: every option is inside the viewport`, opts.every(inView))
+    ok(`${MODE}: options share the same width`, sameW(opts))
+    ok(`${MODE}: option labels are not clipped`, opts.every((o) =>
+      o.scrollHeight <= o.clientHeight + 1 && box(o).h <= 96),
+      JSON.stringify(opts.map((o) => ({
+        text: o.textContent.trim(), h: +box(o).h.toFixed(1),
+        scroll: o.scrollHeight, client: o.clientHeight,
+      }))))
+  } else if (spec.game === 'sentencePuzzle') {
+    const chips = $$('.puzzle-bank .opt')
+    ok(`${MODE}: chunk bank renders`, chips.length >= 3, `got ${chips.length}`)
+    ok(`${MODE}: every chunk is inside the viewport`, chips.every(inView))
+    ok(`${MODE}: built-sentence area is visible`, Boolean($('.puzzle-built')) && inView($('.puzzle-built')))
+    ok(`${MODE}: check + undo controls are visible`,
+      Boolean($('[data-act="puzzle-check"]')) && Boolean($('[data-act="puzzle-undo"]')) &&
+      inView($('[data-act="puzzle-check"]')))
+  }
+
+  const imgSrcs = $$('.game-stage img').map((i) => i.getAttribute('src') ?? '')
+  window.__WEBKIT_PROBE = function () {
+    return JSON.stringify({
+      mode: MODE, dark: DARK, long: false,
+      innerWidth: window.innerWidth, phone: window.innerWidth <= 640,
+      theme: document.documentElement.dataset.theme,
+      scrollWidth: document.documentElement.scrollWidth,
+      geometry: { imgSrcs }, checks,
+      pass: checks.filter((c) => c.pass).length,
+      fail: checks.filter((c) => !c.pass).length,
+    })
+  }
+  document.getElementById('out').textContent = checks
+    .map((c) => `${c.pass ? 'PASS' : 'FAIL'} ${c.name}${c.pass ? '' : ' :: ' + c.detail}`).join('\n') +
+    `\n\nTOTAL ${checks.filter((c) => c.pass).length} passed, ${checks.filter((c) => !c.pass).length} failed\nWAITING_FOR_PROBE`
+})()
+</script>
+</body>
+</html>

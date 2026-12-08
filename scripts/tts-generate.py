@@ -20,15 +20,26 @@ Auth: the client library picks up Application Default Credentials. Either
     export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 or run `gcloud auth application-default login`.
 
-Voice: Finnish has no Neural2/Studio voice, so the best available quality is
-WaveNet. fi-FI-Wavenet-A is the default; --voice lists the alternatives.
+Voice: Finnish has no Neural2/Studio voice. The WaveNet tier offers only
+fi-FI-Wavenet-B (female); fi-FI-Wavenet-A does not exist and the API silently
+maps it onto Wavenet-B, so it is never a distinct voice. The Chirp3-HD tier is
+where the male and female alternatives live. --list-voices shows what is real.
+
+Pauses: long text (example sentences and standalone sentences) is wrapped in
+SSML with a leading/trailing buffer and punctuation breaks so the cadence
+sounds natural at a learner-friendly rate. Bare lemmas are sent as plain text
+because a <break> tag costs ~57 characters against a ~7-character word, which
+inflates the billed character count roughly fivefold for no audible gain.
+Pass --no-ssml to send everything as plain text.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -41,10 +52,21 @@ AUDIO_DIR = ROOT / "assets" / "audio"
 MANIFEST = AUDIO_DIR / "manifest.json"
 
 LANGUAGE_CODE = "fi-FI"
-DEFAULT_VOICE = "fi-FI-Wavenet-A"
+DEFAULT_VOICE = "fi-FI-Chirp3-HD-Leda"
+DEFAULT_RATE = 0.9
 AUDIO_LICENSE = "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)"
 AUDIO_SOURCE = "tts"
 REVIEW_STATUS = "pending"
+
+# Kinds whose text is long enough to benefit from punctuation pauses. A bare
+# lemma is excluded on purpose: the SSML wrapper costs far more characters than
+# the word itself, and a single word has no internal punctuation to pause on.
+SSML_KINDS = {"example", "sentence"}
+
+SSML_LEAD_BREAK = "200ms"
+SSML_TAIL_BREAK = "300ms"
+SSML_SENTENCE_BREAK = "500ms"
+SSML_CLAUSE_BREAK = "250ms"
 
 # Kind -> (sub-directory, CSV source, CSV text column)
 KINDS = {
@@ -61,6 +83,28 @@ COLUMN_PREFIX = {"word": "audio_", "example": "example_audio_", "sentence": "aud
 def read_rows(path: Path) -> list[dict]:
     with path.open(newline="", encoding="utf-8-sig") as fh:
         return list(csv.DictReader(fh))
+
+
+def build_ssml(text: str) -> str:
+    """Wrap long text in SSML with a buffer on both ends and pauses after
+    sentence/clause punctuation.
+
+    The text is escaped first so a literal & or < cannot break the XML, and the
+    breaks are injected after the punctuation rather than before it so the
+    punctuation still belongs to the preceding word.
+    """
+    body = html.escape(text)
+    body = re.sub(r"([.?!])\s+", rf'\1 <break time="{SSML_SENTENCE_BREAK}"/> ', body)
+    body = re.sub(r"(,)\s+", rf'\1 <break time="{SSML_CLAUSE_BREAK}"/> ', body)
+    return (f'<speak><break time="{SSML_LEAD_BREAK}"/>{body}'
+            f'<break time="{SSML_TAIL_BREAK}"/></speak>')
+
+
+def billed_chars(job: dict, use_ssml: bool) -> int:
+    """Characters this job sends to the API, which is what Google bills on.
+    SSML markup counts, so the wrapper is part of the cost."""
+    text = job["text"]
+    return len(build_ssml(text)) if use_ssml and job["kind"] in SSML_KINDS else len(text)
 
 
 def write_rows(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
@@ -107,49 +151,61 @@ def mp3_duration(path: Path) -> float | None:
     return None
 
 
-def build_jobs(kinds: list[str], levels: set[str] | None, limit: int | None) -> list[dict]:
+def build_jobs(kinds: list[str], levels: set[str] | None, limit: int | None,
+               out_dir: Path, ids: set[str] | None = None) -> list[dict]:
     jobs: list[dict] = []
     for kind in kinds:
         subdir, csv_path, text_col = KINDS[kind]
         for row in read_rows(csv_path):
             if levels and row.get("cefr") not in levels:
                 continue
+            if ids and row["id"] not in ids:
+                continue
             text = (row.get(text_col) or "").strip()
             if not text:
                 continue
-            rel = f"assets/audio/{subdir}/{row['id']}.mp3"
+            abs_path = out_dir / subdir / f"{row['id']}.mp3"
+            try:
+                rel = abs_path.relative_to(ROOT).as_posix()
+            except ValueError:  # --out-dir outside the repo (voice comparison runs)
+                rel = str(abs_path)
             jobs.append({
                 "kind": kind,
                 "id": row["id"],
                 "cefr": row.get("cefr", ""),
                 "text": text,
                 "path": rel,
-                "abs": ROOT / rel,
+                "abs": abs_path,
             })
     if limit is not None:
         jobs = jobs[:limit]
     return jobs
 
 
-def synthesize(client, job: dict, voice_name: str, speaking_rate: float, encoding) -> None:
+def synthesize(client, job: dict, voice_name: str, speaking_rate: float, encoding, use_ssml: bool) -> None:
     from google.cloud import texttospeech  # imported lazily so --dry-run needs no credentials
 
     job["abs"].parent.mkdir(parents=True, exist_ok=True)
+    if use_ssml and job["kind"] in SSML_KINDS:
+        synthesis_input = texttospeech.SynthesisInput(ssml=build_ssml(job["text"]))
+    else:
+        synthesis_input = texttospeech.SynthesisInput(text=job["text"])
     response = client.synthesize_speech(
-        input=texttospeech.SynthesisInput(text=job["text"]),
+        input=synthesis_input,
         voice=texttospeech.VoiceSelectionParams(language_code=LANGUAGE_CODE, name=voice_name),
         audio_config=texttospeech.AudioConfig(audio_encoding=encoding, speaking_rate=speaking_rate),
     )
     job["abs"].write_bytes(response.audio_content)
 
 
-def run_job(client, job: dict, voice_name: str, speaking_rate: float, encoding, force: bool, retries: int) -> dict:
+def run_job(client, job: dict, voice_name: str, speaking_rate: float, encoding, force: bool, retries: int,
+            use_ssml: bool) -> dict:
     if job["abs"].exists() and job["abs"].stat().st_size > 0 and not force:
         return {**job, "status": "skipped"}
     last_error = None
     for attempt in range(retries + 1):
         try:
-            synthesize(client, job, voice_name, speaking_rate, encoding)
+            synthesize(client, job, voice_name, speaking_rate, encoding, use_ssml)
             return {**job, "status": "created"}
         except Exception as exc:  # noqa: BLE001 - surfaced in the summary below
             last_error = exc
@@ -189,13 +245,14 @@ def apply_to_csv(results: list[dict]) -> None:
         print(f"  updated {csv_path.relative_to(ROOT)} ({touched} cells)")
 
 
-def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args) -> None:
+def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args, manifest_path: Path) -> None:
     """Manifest covers every clip that exists on disk, so a re-run refreshes
     durations (and re-lists clips) without re-synthesizing anything."""
     manifest = {
         "voice": args.voice,
         "languageCode": LANGUAGE_CODE,
         "speakingRate": args.rate,
+        "ssmlKinds": sorted(SSML_KINDS) if args.ssml else [],
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "clips": [
             {
@@ -203,6 +260,7 @@ def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args
                 "id": r["id"],
                 "cefr": r["cefr"],
                 "text": r["text"],
+                "ssml": bool(args.ssml and r["kind"] in SSML_KINDS),
                 "path": r["path"],
                 "durationSec": mp3_duration(r["abs"]),
                 "status": REVIEW_STATUS,
@@ -211,9 +269,9 @@ def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args
             if r.get("status") != "failed"
         ],
     }
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"manifest {MANIFEST.relative_to(ROOT)} ({len(manifest['clips'])} clips)")
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"manifest {manifest_path} ({len(manifest['clips'])} clips)")
 
 
 def main() -> int:
@@ -221,8 +279,15 @@ def main() -> int:
     parser.add_argument("--kind", action="append", choices=list(KINDS), help="repeatable; default all three")
     parser.add_argument("--level", action="append", help="repeatable CEFR filter, e.g. --level A1")
     parser.add_argument("--voice", default=DEFAULT_VOICE)
-    parser.add_argument("--rate", type=float, default=1.0, help="speaking rate, 1.0 = normal")
+    parser.add_argument("--rate", type=float, default=DEFAULT_RATE, help="speaking rate, 1.0 = normal")
     parser.add_argument("--limit", type=int, help="only process the first N jobs")
+    parser.add_argument("--id", action="append", help="repeatable item id filter, e.g. --id talo")
+    parser.add_argument("--out-dir", default="assets/audio",
+                        help="output directory; use a path outside the repo to compare voices "
+                             "without overwriting the canonical clips")
+    parser.add_argument("--no-ssml", dest="ssml", action="store_false",
+                        help="send every kind as plain text (no punctuation pauses)")
+    parser.set_defaults(ssml=True)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--force", action="store_true", help="re-synthesize clips that already exist")
@@ -240,12 +305,16 @@ def main() -> int:
 
     kinds = args.kind or list(KINDS)
     levels = set(args.level) if args.level else None
-    jobs = build_jobs(kinds, levels, args.limit)
-    chars = sum(len(j["text"]) for j in jobs)
+    out_dir = Path(args.out_dir).expanduser()
+    if not out_dir.is_absolute():
+        out_dir = ROOT / out_dir
+    manifest_path = out_dir / 'manifest.json'
+    jobs = build_jobs(kinds, levels, args.limit, out_dir, set(args.id) if args.id else None)
+    chars = sum(billed_chars(j, args.ssml) for j in jobs)
     todo = [j for j in jobs if args.force or not (j["abs"].exists() and j["abs"].stat().st_size > 0)]
 
-    print(f"voice {args.voice} · rate {args.rate}")
-    print(f"jobs {len(jobs)} ({chars} characters) · already on disk {len(jobs) - len(todo)} · to synthesize {len(todo)}")
+    print(f"voice {args.voice} · rate {args.rate} · ssml {'on for ' + ','.join(sorted(SSML_KINDS)) if args.ssml else 'off'}")
+    print(f"jobs {len(jobs)} ({chars} billed characters) · already on disk {len(jobs) - len(todo)} · to synthesize {len(todo)}")
     for kind in kinds:
         print(f"  {kind:9} {sum(1 for j in jobs if j['kind'] == kind)}")
 
@@ -257,7 +326,7 @@ def main() -> int:
         return 0
     if not todo:
         print("nothing to do")
-        write_manifest([], jobs, todo, args)
+        write_manifest([], jobs, todo, args, manifest_path)
         if args.write_csv:
             apply_to_csv(jobs)
         return 0
@@ -275,7 +344,8 @@ def main() -> int:
     started = time.time()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {
-            pool.submit(run_job, client, j, args.voice, args.rate, encoding, args.force, args.retries): j
+            pool.submit(run_job, client, j, args.voice, args.rate, encoding, args.force, args.retries,
+                        args.ssml): j
             for j in todo
         }
         for done in as_completed(futures):
@@ -290,7 +360,7 @@ def main() -> int:
     failed = [r for r in results if r["status"] == "failed"]
     print(f"\ncreated {created} · skipped {len(results) - created - len(failed)} · failed {len(failed)}")
 
-    write_manifest(results, jobs, todo, args)
+    write_manifest(results, jobs, todo, args, manifest_path)
 
     if args.write_csv:
         apply_to_csv(jobs)

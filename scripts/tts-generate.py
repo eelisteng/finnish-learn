@@ -38,9 +38,14 @@ import argparse
 import csv
 import html
 import json
+import math
 import os
 import re
+import shutil
+import struct
+import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -67,6 +72,15 @@ SSML_LEAD_BREAK = "200ms"
 SSML_TAIL_BREAK = "300ms"
 SSML_SENTENCE_BREAK = "500ms"
 SSML_CLAUSE_BREAK = "250ms"
+
+# A clip is rejected when its decoded peak amplitude falls below this. Healthy
+# Google TTS output peaks around 8,000-30,000 on the 16-bit scale; the broken
+# responses observed in the wild (near-silent ~100-500 peak, ~0.26 s long) sit
+# far below, so the threshold separates them with a wide margin.
+MIN_PEAK_AMPLITUDE = 2000
+
+MPEG1_BITRATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
+MPEG2_BITRATES = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
 
 # Kind -> (sub-directory, CSV source, CSV text column)
 KINDS = {
@@ -151,6 +165,97 @@ def mp3_duration(path: Path) -> float | None:
     return None
 
 
+def clip_defect(path: Path) -> str | None:
+    """Return a reason string when a clip on disk is unusable, else None.
+
+    Two failure modes are covered:
+
+    * A response cut short mid-download leaves a frame whose declared length
+      runs past the end of the file. The clip still decodes, so it looks fine
+      to a size check, but it stops after a fraction of a second.
+    * Google occasionally answers a short text with near-silent audio. The MP3
+      container is perfectly valid, so nothing but decoding the samples catches
+      it. `afconvert` (macOS) does that; without it only truncation is checked.
+    """
+    try:
+        blob = path.read_bytes()
+    except OSError as exc:
+        return f"unreadable: {exc}"
+    if not blob:
+        return "empty"
+
+    offset = 0
+    if blob[:3] == b"ID3":
+        size = blob[6:10]
+        offset = 10 + ((size[0] & 0x7F) << 21 | (size[1] & 0x7F) << 14
+                       | (size[2] & 0x7F) << 7 | (size[3] & 0x7F))
+
+    frames = 0
+    while offset + 4 <= len(blob):
+        if blob[offset] != 0xFF or (blob[offset + 1] & 0xE0) != 0xE0:
+            offset += 1
+            continue
+        version_bits = (blob[offset + 1] >> 3) & 0x03
+        layer_bits = (blob[offset + 1] >> 1) & 0x03
+        bitrate_index = (blob[offset + 2] >> 4) & 0x0F
+        rate_index = (blob[offset + 2] >> 2) & 0x03
+        padding = (blob[offset + 2] >> 1) & 0x01
+        if version_bits == 0x01 or layer_bits != 0x01 or bitrate_index in (0, 15) or rate_index == 0x03:
+            offset += 1
+            continue
+        bitrate = (MPEG1_BITRATES if version_bits == 0x03 else MPEG2_BITRATES)[bitrate_index]
+        if bitrate == 0:
+            offset += 1
+            continue
+        rates = {0x00: 44100, 0x01: 48000, 0x02: 32000} if version_bits == 0x03 else \
+            {0x00: 22050, 0x01: 24000, 0x02: 16000}
+        length = (144 if version_bits == 0x03 else 72) * bitrate * 1000 // rates[rate_index] + padding
+        if length <= 4:
+            offset += 1
+            continue
+        if offset + length > len(blob):
+            return f"truncated after {frames} frames"
+        frames += 1
+        offset += length
+    if frames == 0:
+        return "no decodable MPEG frames"
+
+    peak = decoded_peak(path)
+    if peak is not None and peak < MIN_PEAK_AMPLITUDE:
+        return f"near-silent (peak {peak})"
+    return None
+
+
+def decoded_peak(path: Path) -> int | None:
+    """Peak 16-bit sample amplitude, or None when no decoder is available.
+
+    The RIFF chunks are walked rather than assuming a 44-byte header: afconvert
+    pads the output with an `FLLR` chunk, so a fixed offset reads padding bytes
+    as samples and reports a healthy-looking peak for a silent clip.
+    """
+    if not shutil.which("afconvert"):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "clip.wav"
+        proc = subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", "-o", str(wav), str(path)],
+                              capture_output=True)
+        if proc.returncode != 0 or not wav.exists():
+            return None
+        blob = wav.read_bytes()
+    if blob[:4] != b"RIFF" or blob[8:12] != b"WAVE":
+        return None
+    offset = 12
+    while offset + 8 <= len(blob):
+        chunk_id = blob[offset:offset + 4]
+        size = struct.unpack("<I", blob[offset + 4:offset + 8])[0]
+        if chunk_id == b"data":
+            body = blob[offset + 8:offset + 8 + size]
+            samples = struct.unpack(f"<{len(body) // 2}h", body[:len(body) // 2 * 2])
+            return max((abs(s) for s in samples), default=0)
+        offset += 8 + size + (size & 1)
+    return None
+
+
 def build_jobs(kinds: list[str], levels: set[str] | None, limit: int | None,
                out_dir: Path, ids: set[str] | None = None) -> list[dict]:
     jobs: list[dict] = []
@@ -196,12 +301,21 @@ def synthesize(client, job: dict, voice_name: str, speaking_rate: float, encodin
         audio_config=texttospeech.AudioConfig(audio_encoding=encoding, speaking_rate=speaking_rate),
     )
     job["abs"].write_bytes(response.audio_content)
+    defect = clip_defect(job["abs"])
+    if defect:
+        # Leave nothing behind: a bad clip that stays on disk would be skipped
+        # as "already generated" by the next run.
+        job["abs"].unlink(missing_ok=True)
+        raise RuntimeError(f"unusable audio for {job['id']!r}: {defect}")
 
 
 def run_job(client, job: dict, voice_name: str, speaking_rate: float, encoding, force: bool, retries: int,
             use_ssml: bool) -> dict:
     if job["abs"].exists() and job["abs"].stat().st_size > 0 and not force:
-        return {**job, "status": "skipped"}
+        defect = clip_defect(job["abs"])
+        if defect is None:
+            return {**job, "status": "skipped"}
+        print(f"  re-generating {job['path']} ({defect})")
     last_error = None
     for attempt in range(retries + 1):
         try:
@@ -333,7 +447,8 @@ def main() -> int:
     if args.manifest_only:
         # Deliberately unfiltered: the point is to describe the whole library.
         every = build_jobs(list(KINDS), None, None, out_dir, None)
-        present = [j for j in every if j["abs"].exists() and j["abs"].stat().st_size > 0]
+        present = [j for j in every
+                   if j["abs"].exists() and j["abs"].stat().st_size > 0 and clip_defect(j["abs"]) is None]
         missing = len(every) - len(present)
         print(f"manifest-only · {len(present)} clips on disk of {len(every)} possible ({missing} not generated yet)")
         for kind in KINDS:
@@ -343,7 +458,9 @@ def main() -> int:
 
     jobs = build_jobs(kinds, levels, args.limit, out_dir, set(args.id) if args.id else None)
     chars = sum(billed_chars(j, args.ssml) for j in jobs)
-    todo = [j for j in jobs if args.force or not (j["abs"].exists() and j["abs"].stat().st_size > 0)]
+    todo = [j for j in jobs
+            if args.force or not (j["abs"].exists() and j["abs"].stat().st_size > 0)
+            or clip_defect(j["abs"]) is not None]
 
     print(f"voice {args.voice} · rate {args.rate} · ssml {'on for ' + ','.join(sorted(SSML_KINDS)) if args.ssml else 'off'}")
     print(f"jobs {len(jobs)} ({chars} billed characters) · already on disk {len(jobs) - len(todo)} · to synthesize {len(todo)}")

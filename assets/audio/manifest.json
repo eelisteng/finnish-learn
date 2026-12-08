@@ -6,7 +6,7 @@
     "example",
     "sentence"
   ],
-  "generatedAt": "2026-12-08T23:20:44+0800",
+  "generatedAt": "2026-12-08T23:43:15+0800",
   "clips": [
     {
       "kind": "word",
@@ -3485,7 +3485,7 @@
       "text": "te",
       "ssml": false,
       "path": "assets/audio/words/xw-te.mp3",
-      "durationSec": 0.31,
+      "durationSec": 0.65,
       "status": "pending"
     },
     {
@@ -3515,7 +3515,7 @@
       "text": "tuo",
       "ssml": false,
       "path": "assets/audio/words/xw-tuo.mp3",
-      "durationSec": 0.26,
+      "durationSec": 0.74,
       "status": "pending"
     },
     {
@@ -3635,7 +3635,7 @@
       "text": "joo",
       "ssml": false,
       "path": "assets/audio/words/xw-joo.mp3",
-      "durationSec": 0.26,
+      "durationSec": 0.86,
       "status": "pending"
     },
     {
@@ -6255,7 +6255,7 @@
       "text": "joku",
       "ssml": false,
       "path": "assets/audio/words/xw-joku.mp3",
-      "durationSec": 0.26,
+      "durationSec": 0.86,
       "status": "pending"
     },
     {

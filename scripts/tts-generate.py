@@ -76,6 +76,10 @@ def mp3_duration(path: Path) -> float | None:
     Google TTS emits constant-bitrate MP3, so total_bytes * 8 / bitrate is
     accurate enough for the CSV's audio_duration column. Returns None when the
     header cannot be parsed; the validator accepts null.
+
+    The bitrate table depends on the MPEG version: Google emits MPEG-2 Layer
+    III (24 kHz), whose table is half the MPEG-1 one. Reading the wrong table
+    roughly halves the reported duration, so the version is checked first.
     """
     try:
         blob = path.read_bytes()
@@ -85,16 +89,18 @@ def mp3_duration(path: Path) -> float | None:
     if blob[:3] == b"ID3":
         size = blob[6:10]
         offset = 10 + ((size[0] & 0x7F) << 21 | (size[1] & 0x7F) << 14 | (size[2] & 0x7F) << 7 | (size[3] & 0x7F))
-    bitrates = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
+    mpeg1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
+    mpeg2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
     for i in range(offset, min(offset + 4096, len(blob) - 4)):
         if blob[i] != 0xFF or (blob[i + 1] & 0xE0) != 0xE0:
             continue
         version_bits = (blob[i + 1] >> 3) & 0x03
         layer_bits = (blob[i + 1] >> 1) & 0x03
         bitrate_index = (blob[i + 2] >> 4) & 0x0F
+        # version 1 is reserved; layer 0 is reserved.
         if version_bits == 0x01 or layer_bits == 0x00 or bitrate_index in (0, 15):
             continue
-        bitrate = bitrates[bitrate_index]
+        bitrate = (mpeg1 if version_bits == 0x03 else mpeg2)[bitrate_index]
         if bitrate == 0:
             continue
         return round((len(blob) - offset) * 8 / (bitrate * 1000), 2)
@@ -183,6 +189,33 @@ def apply_to_csv(results: list[dict]) -> None:
         print(f"  updated {csv_path.relative_to(ROOT)} ({touched} cells)")
 
 
+def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args) -> None:
+    """Manifest covers every clip that exists on disk, so a re-run refreshes
+    durations (and re-lists clips) without re-synthesizing anything."""
+    manifest = {
+        "voice": args.voice,
+        "languageCode": LANGUAGE_CODE,
+        "speakingRate": args.rate,
+        "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "clips": [
+            {
+                "kind": r["kind"],
+                "id": r["id"],
+                "cefr": r["cefr"],
+                "text": r["text"],
+                "path": r["path"],
+                "durationSec": mp3_duration(r["abs"]),
+                "status": REVIEW_STATUS,
+            }
+            for r in results + [j for j in jobs if j not in todo]
+            if r.get("status") != "failed"
+        ],
+    }
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"manifest {MANIFEST.relative_to(ROOT)} ({len(manifest['clips'])} clips)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--kind", action="append", choices=list(KINDS), help="repeatable; default all three")
@@ -224,6 +257,7 @@ def main() -> int:
         return 0
     if not todo:
         print("nothing to do")
+        write_manifest([], jobs, todo, args)
         if args.write_csv:
             apply_to_csv(jobs)
         return 0
@@ -256,28 +290,7 @@ def main() -> int:
     failed = [r for r in results if r["status"] == "failed"]
     print(f"\ncreated {created} · skipped {len(results) - created - len(failed)} · failed {len(failed)}")
 
-    manifest = {
-        "voice": args.voice,
-        "languageCode": LANGUAGE_CODE,
-        "speakingRate": args.rate,
-        "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "clips": [
-            {
-                "kind": r["kind"],
-                "id": r["id"],
-                "cefr": r["cefr"],
-                "text": r["text"],
-                "path": r["path"],
-                "durationSec": mp3_duration(r["abs"]),
-                "status": REVIEW_STATUS,
-            }
-            for r in results + [j for j in jobs if j not in todo]
-            if r.get("status") != "failed"
-        ],
-    }
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"manifest {MANIFEST.relative_to(ROOT)} ({len(manifest['clips'])} clips)")
+    write_manifest(results, jobs, todo, args)
 
     if args.write_csv:
         apply_to_csv(jobs)

@@ -667,16 +667,14 @@
     for (let i = 0; i <= from && i < q.letters.length; i++) if (slotOpen(q, r, i)) return i
     return -1
   }
-  function focusSlot(i) {
-    const el = app.querySelector(`input[data-slot="${i}"]`)
-    if (el) { el.focus(); el.select?.() }
-  }
+  /** The cursor is purely visual: no slot is ever focused programmatically,
+      so a phone never brings up the IME over the letter board. */
   function focusNextEmpty(from) {
     const q = session?.round?.questions?.[session.round.index]
     const r = session?.round
     if (!q || !r) return
     const i = nextOpenSlot(q, r, from)
-    if (i >= 0) { lastSlot = i; focusSlot(i) }
+    if (i >= 0) lastSlot = i
   }
   function blanksRemaining(q, r) {
     return q.letters.some((_, i) => slotOpen(q, r, i))
@@ -697,12 +695,40 @@
     if (!slotOpen(q, r, i)) i = nextOpenSlot(q, r, -1)
     if (i < 0) return
     r.slots[i] = ch
-    // Move the visual cursor to the next blank WITHOUT focusing the input.
-    // Focusing a text input on a phone opens the IME, which covers the letter
-    // keyboard and can cancel the dictation prompt audio.
     lastSlot = i
     persist()
     if (maybeAutoSubmit(q, r)) return
+    render()
+  }
+  /** Desktop-only conveniences: Backspace clears, arrows move the visual
+      cursor. Mobile users keep the 14-letter board as the only input path. */
+  function deleteLetter() {
+    const r = session?.round
+    if (!r || r.feedback || !LETTER_MODES.includes(r.mode)) return
+    const q = r.questions[r.index]
+    let i = Number.isInteger(lastSlot) ? lastSlot : -1
+    if (!slotOpen(q, r, i) && !(i >= 0 && i < q.letters.length && r.slots[i])) {
+      i = -1
+      for (let j = q.letters.length - 1; j >= 0; j--) {
+        if (!q.reveal[j] && !r.hintRevealed.includes(j) && r.slots[j]) { i = j; break }
+      }
+    }
+    if (i < 0) return
+    delete r.slots[i]
+    lastSlot = i
+    persist(); render()
+  }
+  function moveCursor(delta) {
+    const r = session?.round
+    if (!r || r.feedback || !LETTER_MODES.includes(r.mode)) return
+    const q = r.questions[r.index]
+    const len = q.letters.length
+    let i = Number.isInteger(lastSlot) ? lastSlot : -1
+    for (let step = 0; step < len; step++) {
+      i = (i + delta + len) % len
+      if (!q.reveal[i] && !r.hintRevealed.includes(i)) break
+    }
+    lastSlot = i
     render()
   }
 
@@ -1119,14 +1145,8 @@
     const completed = Object.values(state.groups).filter((g) => g.status === 'completed').length
     const todayEvents = state.eventLog.filter((e) => String(e.createdAt).slice(0, 10) === today()).length
     const mistakes = Object.keys(state.mistakes).length
-    const levelInfo = groupIndex.levels.find((l) => l.level === ui.level)
     const wordGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'word')
     const sentenceGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'sentence')
-    // An arrow, not a set: the rounds run in a fixed easy-to-hard order.
-    const pipelineFlow = (kind) => FI.buildPipeline(kind, state.preferences.enabledModes)
-      .slice(1, -1).map(modeShort).join(' → ')
-    const wordPipeline = pipelineFlow('word')
-    const sentencePipeline = pipelineFlow('sentence')
 
     const resume = state.session ? (() => {
       const s = state.session
@@ -1179,17 +1199,11 @@
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
         <button class="btn sm" data-act="games">${th('game.entry')}</button>
-        <button class="btn sm icon" data-act="ui-toggle" title="${th('ui.toggle.title')}">${th('ui.toggle')}</button>
-        <button class="btn sm icon" data-act="theme-toggle" title="${th('home.theme.title')}">${th(document.documentElement.dataset.theme === 'dark' ? 'home.theme.dark' : 'home.theme.light')}</button>
-        <button class="btn sm icon ${pref().bgm ? 'on' : ''}" data-act="bgm-toggle" title="${th('home.music.title', { track: bgmName(pref().bgmTrack) })}">${th('home.music', { state: t(pref().bgm ? 'home.music.on' : 'home.music.off') })}</button>
         <button class="btn sm" data-act="settings">${th('home.settings')}</button>
-        <button class="btn sm" data-act="export">${th('home.export')}</button>
-        <button class="btn sm" data-act="import">${th('home.import')}</button>
       </div>
 
       <div class="hero">
         <h2>${th('home.hero.title')}</h2>
-        <p>${th('home.hero.desc', { words: wordPipeline, sentences: sentencePipeline })}</p>
         <div class="stats">
           <div class="stat"><span>${th('home.stat.completed')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
           <div class="stat"><span>${th('home.stat.items')}</span><b>${pack.words.length + pack.sentences.length}<small>${th('home.stat.itemsUnit')}</small></b></div>
@@ -1202,34 +1216,15 @@
       ${resume}
 
       <div class="leveltabs">${levelTabs}</div>
-      <p class="levelhint">${th('home.levelHint', {
-        level: ui.level, words: levelInfo.wordCount, sentences: levelInfo.sentenceCount,
-        wordGroups: levelInfo.wordGroups, sentenceGroups: levelInfo.sentenceGroups, size: FI.GROUP_SIZE,
-      })}</p>
 
-      <div class="section-head"><h3>${th('home.section.words')}</h3><span>${th('home.section.words.desc', { meaning: meaningName() })}</span></div>
+      <div class="section-head"><h3>${th('home.section.words')}</h3></div>
       <div class="group-grid">${wordGroups.map(card).join('')}</div>
 
-      <div class="section-head"><h3>${th('home.section.sentences')}</h3><span>${th('home.section.sentences.desc')}</span></div>
+      <div class="section-head"><h3>${th('home.section.sentences')}</h3></div>
       ${sentenceGroups.length
         ? `<div class="group-grid">${sentenceGroups.map(card).join('')}</div>`
         : `<div class="empty">${th('home.empty', { level: ui.level, size: FI.GROUP_SIZE })}</div>`}
 
-      <div class="tools">
-        <button class="btn sm" data-act="settings">${th('home.tools.settings')}</button>
-        <button class="btn sm" data-act="export">${th('home.tools.export')}</button>
-        <button class="btn sm" data-act="import">${th('home.tools.merge')}</button>
-        <button class="btn sm danger" data-act="clear">${th('home.tools.clear')}</button>
-      </div>
-      <p class="footnote">
-        ${th('home.foot.line1', {
-          ui: uiName(), meaning: meaningName(), theme: themeName(pref().theme),
-          bgm: t(pref().bgm ? 'common.bgmOn' : 'common.bgmOff'),
-          track: bgmName(pref().bgmTrack),
-        })}<br>
-        ${th('home.foot.line2', { date: state.lastExportedAt ? state.lastExportedAt.slice(0, 16).replace('T', ' ') : t('home.foot.never') })}<br>
-        ${th('home.foot.line3')}
-      </p>
       <input type="file" id="import-file" accept=".json,application/json" class="hidden">
     </div>`
   }
@@ -1471,7 +1466,10 @@
       // The active blank is marked with a CSS cursor so a tapped letter can
       // advance it without focusing an <input> (which pops the mobile IME).
       const cls = [fb ? (fb.correct ? 'ok' : 'no') : '', !fb && i === cursor ? 'cursor' : ''].filter(Boolean).join(' ')
-      return `<input class="slot ${cls}" data-slot="${i}" maxlength="1" value="${esc(shown)}" aria-label="${th('letters.aria.slot', { n: i + 1 })}" autocomplete="off" autocapitalize="off" spellcheck="false" ${fb ? 'disabled' : ''}>`
+      // Read-only + inputmode=none: phones never open the soft keyboard, so
+      // the 14-letter board stays visible and dictation audio is not cancelled.
+      // Physical keyboards are handled globally (see the keydown listener).
+      return `<input class="slot ${cls}" data-slot="${i}" maxlength="1" value="${esc(shown)}" aria-label="${th('letters.aria.slot', { n: i + 1 })}" autocomplete="off" autocapitalize="off" spellcheck="false" readonly inputmode="none" ${fb ? 'disabled' : ''}>`
     }).join('')
     // Hints are rebuilt on every render so a language or meaning switch
     // applies to the current question rather than only to the next group.
@@ -1705,6 +1703,28 @@
         <p class="tip" style="margin:0">${voiceStatus}</p>
       </div>
 
+      <div class="pref-group">
+        <div class="pref-title">${th('settings.data.title')}</div>
+        <p class="tip" style="margin:0 0 6px">${th('settings.data.desc')}</p>
+        <p class="tip" style="margin:0 0 6px">${th('home.foot.line1', {
+          ui: uiName(), meaning: meaningName(), theme: themeName(p.theme),
+          bgm: t(p.bgm ? 'common.bgmOn' : 'common.bgmOff'), track: bgmName(p.bgmTrack),
+        })}</p>
+        <p class="tip" style="margin:0 0 8px">${th('home.foot.line2', {
+          date: state.lastExportedAt ? state.lastExportedAt.slice(0, 16).replace('T', ' ') : t('home.foot.never'),
+        })}</p>
+        <div class="actions">
+          <button class="btn sm" data-modal="export-progress">${th('home.tools.export')}</button>
+          <button class="btn sm" data-modal="import-progress">${th('home.tools.merge')}</button>
+          <button class="btn sm danger" data-modal="clear-data">${th('home.tools.clear')}</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <div class="pref-title">${th('settings.about.title')}</div>
+        <p class="tip" style="margin:0">${th('home.foot.line3')}</p>
+      </div>
+
       <div class="pref-title">${th('settings.flow.title')}</div>
       <p class="tip" style="margin:0 0 8px">${th('settings.flow.tip')}</p>
       <div class="mode-list">${rows}</div>
@@ -1747,6 +1767,15 @@
 
   /* ── delegated events ─────────────────────────────────────── */
   app.addEventListener('click', (e) => {
+    // Clicking a blank sets the visual cursor without focusing the input,
+    // which would pop the mobile IME over the letter board.
+    const slot = e.target.closest?.('input[data-slot]')
+    if (slot && session && LETTER_MODES.includes(session.phase)) {
+      const i = Number(slot.dataset.slot)
+      const r = session.round
+      const q = r?.questions?.[r.index]
+      if (q && r && slotOpen(q, r, i)) lastSlot = i
+    }
     const el = e.target.closest('[data-act]')
     if (!el || el.disabled) return
     const act = el.dataset.act
@@ -1845,28 +1874,6 @@
         speak(el.dataset.text, speed, el.dataset.audio)
         break
       }
-      case 'ui-toggle': {
-        pref().uiLang = uiLang() === 'zh' ? 'en' : 'zh'
-        applyUiLang(); persist(); render()
-        toast(t('toast.uiLang', { name: uiName() }))
-        break
-      }
-      case 'theme-toggle': {
-        const i = FI.THEMES.indexOf(pref().theme)
-        pref().theme = FI.THEMES[(i + 1) % FI.THEMES.length]
-        applyTheme(); persist(); render()
-        toast(t('toast.theme', { name: themeName(pref().theme) }))
-        break
-      }
-      case 'bgm-toggle': {
-        pref().bgm = !pref().bgm
-        applyBgm(); persist(); render()
-        toast(t(pref().bgm ? 'toast.bgmOn' : 'toast.bgmOff'))
-        break
-      }
-      case 'export': doExport(); break
-      case 'import': document.getElementById('import-file')?.click(); break
-      case 'clear': confirmClear(); break
     }
   })
   app.addEventListener('error', (e) => {
@@ -1896,26 +1903,6 @@
     const q = r.questions[r.index]
     if (maybeAutoSubmit(q, r)) return
     focusNextEmpty(i)
-  })
-  app.addEventListener('paste', (e) => {
-    const el = e.target.closest?.('[data-slot]')
-    if (!el || !session || !LETTER_MODES.includes(session.phase)) return
-    const chars = FI.lettersOf(e.clipboardData?.getData('text') ?? '')
-    if (chars.length <= 1) return
-    e.preventDefault()
-    const r = session.round
-    if (r.feedback) return
-    const q = r.questions[r.index]
-    let pos = Number(el.dataset.slot)
-    for (const ch of chars) {
-      while (pos < q.letters.length && (q.reveal[pos] || r.hintRevealed.includes(pos))) pos++
-      if (pos >= q.letters.length) break
-      r.slots[pos] = ch
-      pos++
-    }
-    persist()
-    if (maybeAutoSubmit(q, r)) return
-    render(); focusNextEmpty(-1)
   })
   app.addEventListener('change', (e) => {
     if (e.target.id === 'import-file' && e.target.files?.[0]) {
@@ -1953,6 +1940,9 @@
       refreshBgmPreviewUI()
       return
     }
+    if (act === 'export-progress') { doExport(); return }
+    if (act === 'import-progress') { document.getElementById('import-file')?.click(); return }
+    if (act === 'clear-data') { confirmClear(); return }
     if (!pendingImport) { closeModal(); return }
     if (act === 'merge') state = FI.Store.merge(state, pendingImport)
     else state = FI.Store.overwrite(state, pendingImport)
@@ -1973,20 +1963,50 @@
     if (e.key === 'Escape') { goHome(t('toast.paused')); return }
     if (SELECT_MODES.includes(session.phase) && /^[1-9]$/.test(e.key)) { pick(Number(e.key) - 1); return }
     if (session.phase === 'memorize' && e.key === 'ArrowRight') { memNext(); return }
-    if (e.target?.dataset?.slot !== undefined && e.key === 'Backspace' && !e.target.value) {
-      const i = Number(e.target.dataset.slot)
-      const q = session.round?.questions?.[session.round.index]
-      for (let j = i - 1; j >= 0; j--) {
-        if (q && !q.reveal[j] && !session.round.hintRevealed.includes(j)) { focusSlot(j); break }
+    if (LETTER_MODES.includes(session.phase)) {
+      // A physical keyboard can type straight into the logical cursor on a
+      // computer; the 14 on-screen letters remain the only phone input path.
+      const target = e.target
+      const inOtherField = target && (target.tagName === 'TEXTAREA' ||
+        (target.tagName === 'INPUT' && !target.classList.contains('slot')) || target.isContentEditable)
+      if (!inOtherField && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && !session.round?.feedback) {
+        if (e.key === 'Backspace') { e.preventDefault(); deleteLetter(); return }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault(); moveCursor(e.key === 'ArrowLeft' ? -1 : 1); return
+        }
+        if (e.key.length === 1 && FI.isFinnishLetter(e.key)) {
+          e.preventDefault(); insertLetter(e.key.toLowerCase()); return
+        }
       }
-      return
-    }
-    if (LETTER_MODES.includes(session.phase) && e.key === 'Enter') {
-      e.preventDefault()
-      session.round.feedback ? nextQuestion() : submitAnswer()
-      return
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        session.round.feedback ? nextQuestion() : submitAnswer()
+        return
+      }
     }
     if (session.phase === 'result' && e.key === 'Enter') { advance(); return }
+  })
+  document.addEventListener('paste', (e) => {
+    if (ui.modal || !session || !LETTER_MODES.includes(session.phase)) return
+    const target = e.target
+    if (target && (target.tagName === 'TEXTAREA' || target.isContentEditable)) return
+    const chars = FI.lettersOf(e.clipboardData?.getData('text') ?? '').filter(FI.isFinnishLetter)
+    if (!chars.length) return
+    e.preventDefault()
+    const r = session.round
+    if (r.feedback) return
+    const q = r.questions[r.index]
+    let pos = Number.isInteger(lastSlot) ? lastSlot : -1
+    if (!slotOpen(q, r, pos)) pos = nextOpenSlot(q, r, -1)
+    for (const ch of chars) {
+      while (pos < q.letters.length && !slotOpen(q, r, pos)) pos++
+      if (pos >= q.letters.length) break
+      r.slots[pos] = ch.toLowerCase()
+      pos++
+    }
+    persist()
+    if (maybeAutoSubmit(q, r)) return
+    render()
   })
 
   applyPrefs()

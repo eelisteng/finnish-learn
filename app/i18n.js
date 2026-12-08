@@ -14,7 +14,7 @@
 
   const ZH = {
     'app.title': 'Finnish Learn · 一词一画，边学边练',
-    'brand.subtitle': '一词一画，边学边练 · 免登录 · 进度可导入导出',
+    'brand.subtitle': '一词一画，边学边练',
     'ui.toggle': '🌐 中文',
     'ui.toggle.title': '切换界面语言（中文 / English）',
     'ui.name.zh': '中文',
@@ -207,8 +207,8 @@
     'letters.hintDefault.cloze': '提示依次：首字母 → 露出下一个字母 → 释义',
     'letters.foot.dictation': '必须逐字母全对（含 ä / ö / å）；用过提示的词即使答对也会进入重练范围',
     'letters.foot.cloze': '逐字母填空，随机露出的字母固定不变；判分宽容 ä / ö / å',
-    'letters.special': '点击字母填入 · 两排各 7 个（含本题所需字母）· 不会弹出输入法',
-    'letters.paste': '填满最后一格会自动提交 · 也可以键盘输入或粘贴整词',
+    'letters.special': '点击字母填入 · 两排各 7 个（含本题所需字母）· 电脑可直接按键盘输入 · 手机不会弹出输入法',
+    'letters.paste': '填满最后一格自动提交 · 电脑可整词粘贴，← → 移动光标、Backspace 删除',
     'letters.hintButton': '提示 {{used}}/{{total}}',
     'letters.next': '下一题 →',
     'letters.submit': '提交答案',
@@ -243,7 +243,10 @@
     'complete.last': '已是最后一组 · 返回分组列表',
 
     'settings.title': '设置',
-    'settings.intro': '界面语言、释义语言、外观与音乐（含音轨选择）的偏好都保存在本机，并随进度文件一起导出/导入。',
+    'settings.intro': '界面语言、释义语言、外观、音乐与数据管理都在这里；偏好保存在本机，并随进度文件一起导出/导入。',
+    'settings.data.title': '数据与进度',
+    'settings.data.desc': '进度只存本机；导出 JSON 可在另一台设备导入合并，或覆盖本机数据。',
+    'settings.about.title': '关于与署名',
     'settings.ui.title': '界面语言',
     'settings.ui.tip': '切换按钮、提示、标题等界面文字；不影响词条的中英文释义（由「释义显示语言」控制）。',
     'settings.meaning.title': '释义显示语言',
@@ -347,7 +350,7 @@
 
   const EN = {
     'app.title': 'Finnish Learn · One word, one picture. Learn by doing.',
-    'brand.subtitle': 'One word, one picture. Learn by doing. · No login',
+    'brand.subtitle': 'One word, one picture. Learn by doing.',
     'ui.toggle': '🌐 EN',
     'ui.toggle.title': 'Switch interface language (中文 / English)',
     'ui.name.zh': 'Chinese',
@@ -540,8 +543,8 @@
     'letters.hintDefault.cloze': 'Hints: first letter → one more letter → meaning',
     'letters.foot.dictation': 'Every letter must be exact (including ä / ö / å); hinted words go into the retry set even if correct',
     'letters.foot.cloze': 'Fill letter by letter; given letters stay fixed; scoring tolerates ä / ö / å',
-    'letters.special': 'Tap a letter to fill a blank · 2 rows of 7 (includes every letter needed here) · no keyboard pop-up',
-    'letters.paste': 'Filling the last blank submits automatically · you can also type or paste the whole word',
+    'letters.special': 'Tap a letter to fill a blank · 2 rows of 7 (includes every letter needed here) · type directly on a computer · no keyboard pop-up on phones',
+    'letters.paste': 'The last blank submits automatically · on a computer you can paste a whole word, use ← → to move and Backspace to delete',
     'letters.hintButton': 'Hint {{used}}/{{total}}',
     'letters.next': 'Next →',
     'letters.submit': 'Submit',
@@ -576,7 +579,10 @@
     'complete.last': 'Last group · back to the list',
 
     'settings.title': 'Settings',
-    'settings.intro': 'Interface language, meaning display, appearance and music (including the chosen track) stay on this device and travel with your exported progress file.',
+    'settings.intro': 'Interface language, meaning display, appearance, music and data management all live here; preferences stay on this device and travel with your progress file.',
+    'settings.data.title': 'Data & progress',
+    'settings.data.desc': 'Progress stays on this device. Export JSON to move it to another device by merging, or overwrite local data with a file.',
+    'settings.about.title': 'About & attribution',
     'settings.ui.title': 'Interface language',
     'settings.ui.tip': 'Changes buttons, tips and headings. Word meanings are controlled separately by "Meaning display".',
     'settings.meaning.title': 'Meaning display',

@@ -222,10 +222,10 @@ ok('unchecking modes only removes them, never reorders',
   'memorize,choice,listen,match,dictation,complete')
 ok('one enabled mode keeps its place',
   FI.buildPipeline('word', ['dictation'], 7).join(',') === 'memorize,dictation,complete')
-ok('zh/en UI copy both state that the mode order is fixed',
-  FI.I18N.zh['home.hero.desc'].includes('固定顺序') &&
+ok('zh/en settings copy both state that the mode order is fixed',
+  FI.I18N.zh['settings.flow.tip'].includes('固定顺序') &&
   FI.I18N.zh['settings.flow.tip'].includes('不会随机打乱') &&
-  FI.I18N.en['home.hero.desc'].includes('never shuffled') &&
+  FI.I18N.en['settings.flow.tip'].includes('fixed easy-to-hard order') &&
   FI.I18N.en['settings.flow.tip'].includes('never shuffled'))
 const ids = wg.itemIds
 const firstOrder = FI.shuffleItems(ids, 123, ids)

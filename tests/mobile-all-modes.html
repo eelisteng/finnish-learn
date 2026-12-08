@@ -248,7 +248,8 @@ window.Audio = class {
     ok(`${MODE}: slots row does not overflow`,
       Boolean($('#slots')) && $('#slots').scrollWidth <= $('#slots').clientWidth + 1,
       JSON.stringify([$('#slots')?.scrollWidth, $('#slots')?.clientWidth]))
-    ok(`${MODE}: blank inputs are editable`, inputs.length > 0 && inputs.every((i) => !i.disabled),
+    ok(`${MODE}: letter board is the only input (no mobile IME)`,
+      inputs.length > 0 && inputs.every((i) => !i.disabled && i.readOnly === true && i.inputMode === 'none'),
       `inputs=${inputs.length}`)
     // Entering a letter mode must not focus an input: on a phone that opens
     // the IME and covers the on-screen letter keyboard. A CSS cursor marks

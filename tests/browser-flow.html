@@ -92,6 +92,21 @@
       `active=${document.activeElement?.tagName}/${document.activeElement?.dataset?.slot}`)
     ok(`${label}: the next blank has a visual cursor`, $$('input.slot.cursor').length === 1,
       `cursors=${$$('input.slot.cursor').length}`)
+    ok(`${label}: slots cannot open the mobile IME`,
+      $$('#slots input.slot').every((el) => el.readOnly === true && el.inputMode === 'none'))
+    // A physical keyboard types straight into the logical cursor on a computer.
+    const s = window.FI.Store.load().session
+    const q = s.round.questions[s.round.index]
+    const blank = q.letters.findIndex((_, i) => !q.reveal[i] && !s.round.hintRevealed.includes(i))
+    if (blank >= 0) {
+      const ch = q.letters[blank]
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: ch.toUpperCase(), bubbles: true }))
+      ok(`${label}: physical keyboard fills the next blank`,
+        window.FI.Store.load().session.round.slots[blank] === ch.toLowerCase(),
+        `blank=${blank} ch=${ch}`)
+      ok(`${label}: typing does not focus the slot (no mobile IME)`,
+        document.activeElement?.dataset?.slot === undefined)
+    }
   }
   // Answer every question of a select-style round.
   async function driveSelect(count, targetFn, optionSel, labelFn, wrongFirst = false) {
@@ -161,14 +176,20 @@
     // The A1-B1 workbook import produces dozens of groups per level; keep the
     // reviewed demo group as the first card instead of pinning a demo count.
     ok('home: A1 shows the reviewed first group', $$('.gcard').length >= 5 && $$('.gcard .gid')[0]?.textContent === 'A1-W-01')
-    ok('home: hero shows the pipeline', $('.hero p')?.textContent.includes('听选') && $('.hero p')?.textContent.includes('听写'))
-    ok('home: hero shows the FIXED easy-to-hard arrow sequence', (() => {
-      const p = $('.hero p')?.textContent ?? ''
-      const chain = window.FI.DEFAULT_MODES.map((m) => window.FI.modeShort(m)).join(' → ')
-      return p.includes(chain) && p.includes('固定顺序') && !p.includes('随机排序')
+    ok('home: lean hero has no descriptive paragraph', $('.hero p') === null)
+    ok('home: no level hint or section descriptions', $('.levelhint') === null &&
+      $$('.section-head span').length === 0)
+    ok('home: no marketing subtitle or long footnote',
+      !$('.brand p')?.textContent.includes('免登录') &&
+      !$('.brand p')?.textContent.includes('导入导出') && $('.footnote') === null)
+    ok('home: topbar keeps only games + settings', (() => {
+      const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
+      return acts.includes('games') && acts.includes('settings') && acts.length === 2 &&
+        !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
+        !acts.includes('bgm-toggle') && !acts.includes('export') && !acts.includes('import')
     })())
-    ok('home: hero no longer mentions 拼写', !$('.hero p')?.textContent.includes('拼写'))
-    ok('home: quick theme + music toggles', $('[data-act="theme-toggle"]') && $('[data-act="bgm-toggle"]'))
+    ok('home: export/import/clear are not on the homepage',
+      !$('[data-act="export"]') && !$('[data-act="import"]') && !$('[data-act="clear"]'))
     ok('home: B1 has both word and sentence groups', (() => { $$('.leveltab').find((b) => b.dataset.level === 'B1').click(); const ids = $$('.gid').map((x) => x.textContent); return ids.some((x) => x === 'B1-S-01') && ids.some((x) => x?.startsWith('B1-W-')) })())
     $$('.leveltab').find((b) => b.dataset.level === 'A1').click()
 
@@ -205,32 +226,36 @@
     $('input[name="bgmTrack"][value="lake"]').click()
     click('[data-modal="settings-save"]')
     ok('music: chosen track is persisted', window.FI.Store.load().preferences.bgmTrack === 'lake')
-    ok('music: topbar title names the current track',
-      $('[data-act="bgm-toggle"]')?.title.includes('静湖'))
     click('[data-act="settings"]')
-    ok('home: quick interface-language toggle', $('[data-act="ui-toggle"]') !== null)
     ok('settings: pronunciation source is explained', $('.modal')?.textContent.includes('发音来源') &&
       $('.modal')?.textContent.includes('预录音频') && $('.modal')?.textContent.includes('fi-FI'))
-    click('[data-modal="preset-slim"]')
-    ok('settings: slim preset drops find-picture', !$('.hero p')?.textContent.includes('找图'))
+    ok('settings: data management and attribution moved in', $('.modal')?.textContent.includes('数据与进度') &&
+      $('.modal')?.textContent.includes('关于与署名') && $('[data-modal="export-progress"]') &&
+      $('[data-modal="import-progress"]') && $('[data-modal="clear-data"]'))
+    click('[data-modal="clear-data"]')
+    ok('settings: clear-data asks for confirmation', $('.modal')?.textContent.includes('清除本机全部学习数据'))
+    click('[data-modal="cancel"]')
     click('[data-act="settings"]')
+    click('[data-modal="preset-slim"]')
+    click('[data-act="settings"]')
+    ok('settings: slim preset drops find-picture', $('[data-mode="findImage"]')?.checked === false)
     click('[data-modal="preset-full"]')
-    ok('settings: full preset shows the renamed 找图 stage', $('.hero p')?.textContent.includes('找图') &&
-      !$('.hero p')?.textContent.includes('找图片') && window.FI.Store.load().preferences.enabledModes.length === 6)
+    click('[data-act="settings"]')
+    ok('settings: full preset restores all six modes', window.FI.Store.load().preferences.enabledModes.length === 6 &&
+      $$('.mode-list [data-mode]:checked').length === 6)
+    click('[data-modal="cancel"]')
 
-    /* ── quick theme / music toggles ───────────────────────── */
-    const initialTheme = window.FI.Store.load().preferences.theme
-    click('[data-act="theme-toggle"]')
-    const cycledTheme = window.FI.Store.load().preferences.theme
-    ok('theme: quick toggle changes the saved preference', cycledTheme !== initialTheme)
+    /* ── theme / music preferences live in settings ────────── */
     ok('theme: html data-theme is applied', ['light', 'dark'].includes(document.documentElement.dataset.theme))
     setPref('theme', 'dark')
     ok('theme: dark setting paints the page dark', document.documentElement.dataset.theme === 'dark' && window.FI.Store.load().preferences.theme === 'dark')
     setPref('theme', 'system')
     ok('theme: system setting persisted', window.FI.Store.load().preferences.theme === 'system')
 
-    click('[data-act="bgm-toggle"]')
-    ok('music: toggle turns the preference on', window.FI.Store.load().preferences.bgm === true)
+    click('[data-act="settings"]')
+    $('[data-bgm]').click()
+    click('[data-modal="settings-save"]')
+    ok('music: settings toggle turns the preference on', window.FI.Store.load().preferences.bgm === true)
     ok('music: audio engine is running or unavailable', window.FI.Bgm.isOn() === true || window.FI.Bgm.available === false)
     ok('music: engine plays the selected track',
       window.FI.Bgm.currentTrack() === 'lake' || window.FI.Bgm.available === false)
@@ -239,9 +264,11 @@
       window.FI.Bgm.available === false ||
       (window.FI.Bgm.isOn() === true && window.FI.Bgm.currentTrack() === 'snow'))
     window.FI.Bgm.setTrack('lake')
-    ok('music: button reflects the on state', /音乐\s*开/.test($('[data-act="bgm-toggle"]')?.textContent ?? ''))
-    click('[data-act="bgm-toggle"]')
-    ok('music: toggle turns it back off', window.FI.Store.load().preferences.bgm === false && window.FI.Bgm.isOn() === false)
+    click('[data-act="settings"]')
+    ok('music: settings switch reflects the on state', $('[data-bgm]')?.checked === true)
+    $('[data-bgm]').click()
+    click('[data-modal="settings-save"]')
+    ok('music: toggling again turns it back off', window.FI.Store.load().preferences.bgm === false && window.FI.Bgm.isOn() === false)
     ok('music: all five track recipes build a live audio graph', (() => {
       if (window.FI.Bgm.available === false) return true
       return window.FI.BGM_TRACKS.every((track) => {
@@ -548,8 +575,8 @@
     ok('uiLang: home chrome is English', $('.hero h2')?.textContent.includes('CEFR levels') &&
       !$('.hero h2')?.textContent.includes('按'))
     ok('uiLang: group titles are English', $('.gcard h4')?.textContent.includes('Places & objects'))
-    ok('uiLang: foot preferences line is English', $('.footnote')?.textContent.includes('Current: interface'))
     click('[data-act="settings"]')
+    ok('uiLang: settings preferences line is English', $('.modal')?.textContent.includes('Current: interface'))
     ok('uiLang: music track names are English', $('.bgm-tracks')?.textContent.includes('Still Lake') &&
       !$('.bgm-tracks')?.textContent.includes('静湖'))
     click('[data-modal="cancel"]')
@@ -561,8 +588,8 @@
     ok('uiLang: case names are English', $('details.more')?.textContent.includes('Nominative'))
     click('[data-act="pause"]')
     click('[data-act="discard"]')
-    click('[data-act="ui-toggle"]')
-    ok('uiLang: quick toggle returns to Chinese',
+    setPref('uiLang', 'zh')
+    ok('uiLang: settings toggle returns to Chinese',
       window.FI.Store.load().preferences.uiLang === 'zh' && $('.hero h2')?.textContent.includes('按 CEFR 分级'))
     click('[data-act="start-group"][data-id="A1-W-01"]')
     click('[data-act="pause"]')

@@ -112,7 +112,7 @@
     'home.foot.never': '从未导出',
     'home.foot.line3': 'A1–B1 词条与句子来自用户提供的工作簿（「建议等级」，非官方 CEFR 词表）；词形与 IPA 依据 Kotus Nykysuomen sanalista（CC BY 4.0，署名见 data/import/KOTUS-NOTICE.txt）规则推导，导入行的词形、IPA 与英文释义均为 <b>auto-derived</b>，上线前须由芬兰语专家人工校对。3 张 AI 插画为样例，其余为几何占位图。发音使用浏览器芬兰语合成音（V1 兜底），听写可用虚拟字母条输入 ä / ö / å。',
 
-    'streak.badge.title': '连续 {{current}} 天 · 最长 {{longest}} 天 · 累计 {{total}} 天',
+    'streak.stat.title': '连续 {{current}} 天 · 最长 {{longest}} 天 · 累计 {{total}} 天',
     'streak.stat': '累计学习',
     'streak.stat.unit': ' 天',
     'streak.panel.title': '学习天数',
@@ -469,7 +469,7 @@
     'home.foot.never': 'never',
     'home.foot.line3': 'A1–B1 words and sentences come from a user-provided workbook whose levels are suggestions, not an official CEFR word list. Paradigms and IPA are rule-derived from Kotus Nykysuomen sanalista (CC BY 4.0; attribution in data/import/KOTUS-NOTICE.txt); imported paradigms, IPA and English glosses are <b>auto-derived</b> and need review by a Finnish linguist before release. 3 AI illustrations are samples, the rest are geometric placeholders. Pronunciation uses the browser Finnish voice (V1 fallback); dictation offers a virtual letter bar for ä / ö / å.',
 
-    'streak.badge.title': '{{current}} day streak · longest {{longest}} · {{total}} days total',
+    'streak.stat.title': '{{current}} day streak · longest {{longest}} · {{total}} days total',
     'streak.stat': 'Study days',
     'streak.stat.unit': ' days',
     'streak.panel.title': 'Study days',

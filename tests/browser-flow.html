@@ -179,25 +179,25 @@
     // reviewed demo group as the first card instead of pinning a demo count.
     ok('home: A1 shows the reviewed first group', $$('.gcard').length >= 5 && $$('.gcard .gid')[0]?.textContent === 'A1-W-01')
     ok('home: lean hero has no heading or descriptive paragraph', $('.hero h2') === null && $('.hero p') === null)
-    ok('home: study-days stat carries a star icon', (() => {
+    ok('home: study-days stat is plain text, no star icon', (() => {
       const stat = $$('.stat').find((s) => s.textContent.includes('累计学习'))
-      return !!stat?.querySelector('svg.star')
+      return !!stat && stat.querySelector('svg.star') === null
     })())
     ok('home: no level hint or section descriptions', $('.levelhint') === null &&
       $$('.section-head span').length === 0)
     ok('home: no marketing subtitle or long footnote',
       !$('.brand p')?.textContent.includes('免登录') &&
       !$('.brand p')?.textContent.includes('导入导出') && $('.footnote') === null)
-    ok('home: topbar keeps games, streak badge + settings', (() => {
+    ok('home: topbar keeps only games + settings (no study days)', (() => {
       const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
-      return acts.includes('games') && acts.includes('streak') && acts.includes('settings') && acts.length === 3 &&
-        !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
+      return acts.includes('games') && acts.includes('settings') && acts.length === 2 &&
+        !acts.includes('streak') && !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
         !acts.includes('bgm-toggle') && !acts.includes('export') && !acts.includes('import')
     })())
-    ok('home: streak badge shows a star and a number', Boolean($('.topbar .streak-badge .star')) &&
-      /^\d+$/.test($('.topbar .streak-badge b')?.textContent ?? ''))
-    click('[data-act="streak"]')
-    ok('streak: badge opens the day panel', $('.modal')?.textContent.includes('学习天数') &&
+    ok('home: no star badge anywhere in the topbar', $('.topbar .streak-badge') === null &&
+      $('.topbar svg.star') === null)
+    click('.stat[data-act="streak"]')
+    ok('streak: study-days stat opens the day panel', $('.modal')?.textContent.includes('学习天数') &&
       $$('.streak-week .streak-dot').length === 14)
     click('[data-modal="cancel"]')
     ok('home: export/import/clear are not on the homepage',

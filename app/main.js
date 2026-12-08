@@ -102,10 +102,6 @@
 
   /* ── study streak ──────────────────────────────────────────── */
   const starSvg = () => '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.5.9-4.7 4.55 1.13 6.45L12 17.4l-5.78 3 1.13-6.45-4.7-4.55 6.5-.9z"/></svg>'
-  function streakBadge() {
-    const s = FI.Streak.streakStats(state)
-    return `<button class="streak-badge" data-act="streak" title="${th('streak.badge.title', s)}">${starSvg()}<b>${s.current}</b></button>`
-  }
   function showStreak() {
     const s = FI.Streak.streakStats(state)
     const set = new Set(s.days)
@@ -983,7 +979,6 @@
     }).join('')
     app.innerHTML = `<div class="wrap">
       <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>
-        ${streakBadge()}
         <button class="btn sm" data-act="home">${th('game.hub.back')}</button></div>
       <div class="hero"><h2>${th('game.hub.title')}</h2><p>${th('game.hub.desc')}</p></div>
       <div class="group-grid">${cards}</div>
@@ -1108,7 +1103,7 @@
       stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
         <div class="stage-foot"><button class="btn ghost sm" data-act="game-exit">${th('game.exit')}</button></div></div>`
     }
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>${streakBadge()}</div>${stage}</div>`
+    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div></div>${stage}</div>`
   }
 
   /* ── mistake book ───────────────────────────────────────────
@@ -1178,7 +1173,6 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('mistake.title')}</p></div></div>
-        ${streakBadge()}
         <button class="btn sm" data-act="mistakes-back">${th('mistake.back')}</button>
       </div>
       <div class="hero"><h2>${th('mistake.title')}</h2><p>${th('mistake.desc', { size: FI.GROUP_SIZE })}</p></div>
@@ -1255,7 +1249,6 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
-        ${streakBadge()}
         <button class="btn sm" data-act="games">${th('game.entry')}</button>
         <button class="btn sm" data-act="settings">${th('home.settings')}</button>
       </div>
@@ -1264,7 +1257,7 @@
         <div class="stats">
           <div class="stat"><span>${th('home.stat.completed')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
           <div class="stat"><span>${th('home.stat.items')}</span><b>${pack.words.length + pack.sentences.length}<small>${th('home.stat.itemsUnit')}</small></b></div>
-          <div class="stat"><span class="stat-star">${starSvg()}${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></div>
+          <button class="stat stat-btn" data-act="streak" title="${th('streak.stat.title', streakInfo)}"><span>${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></button>
           <button class="stat stat-btn" data-act="mistakes" title="${th('mistake.entry.title')}"><span>${th('home.stat.mistakes')}</span><b>${mistakes}<small>${th('home.stat.unit')}</small></b></button>
         </div>
       </div>
@@ -1646,7 +1639,7 @@
     else if (LETTER_MODES.includes(p)) stage = renderLetters(g, p)
     else stage = renderComplete(g)
     const brandSub = th('learn.brandSub', { level: g.level, kind: groupKindName(g.kind), mode: modeLabel(p) })
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${brandSub}</p></div></div>${streakBadge()}</div>${renderHead(g)}${stage}</div>`
+    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${brandSub}</p></div></div></div>${renderHead(g)}${stage}</div>`
     // No automatic focus in letter modes: on a phone that opens the IME and
     // covers the letter keyboard. The active blank is marked by CSS instead.
     autoSpeak()

@@ -4,8 +4,82 @@
   const FI = (window.FI = window.FI || {})
   const KEY = 'finnish-learn:v1'
   const RANK = { 'not-started': 0, 'in-progress': 1, completed: 2 }
+  const MAX_STREAK_DAYS = 400
 
   let memoryFallback = null
+  /* Study days use LOCAL dates. toISOString() would shift GMT+8 learners to
+     the previous day during 00:00-08:00 and silently break a streak. */
+  function localDay(d = new Date()) {
+    const y = d.getFullYear()
+    const m = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    return `${y}-${m}-${day}`
+  }
+  function dayBefore(day) {
+    const [y, m, d] = String(day).split('-').map(Number)
+    const dt = new Date(y, m - 1, d)
+    dt.setDate(dt.getDate() - 1)
+    return localDay(dt)
+  }
+  function cleanDays(list) {
+    return [...new Set((Array.isArray(list) ? list : [])
+      .map((x) => String(x))
+      .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort()
+  }
+  function longestRun(days) {
+    const set = new Set(days)
+    let best = 0, run = 0, prev = null
+    for (const day of days) {
+      run = prev && dayBefore(day) === prev ? run + 1 : 1
+      if (run > best) best = run
+      prev = day
+    }
+    return set.size ? best : 0
+  }
+  function normalizeStreak(raw) {
+    const days = cleanDays(raw?.days)
+    if (days.length > MAX_STREAK_DAYS) days.splice(0, days.length - MAX_STREAK_DAYS)
+    return {
+      days,
+      longest: Math.max(Number(raw?.longest ?? 0) || 0, longestRun(days)),
+      lastDay: days.at(-1) ?? null,
+    }
+  }
+  function streakStats(state, today = localDay()) {
+    const s = normalizeStreak(state?.streak)
+    let current = 0
+    if (s.lastDay === today || s.lastDay === dayBefore(today)) {
+      let cursor = s.lastDay
+      const set = new Set(s.days)
+      while (set.has(cursor)) { current++; cursor = dayBefore(cursor) }
+    }
+    return { current, longest: s.longest, total: s.days.length, lastDay: s.lastDay, days: s.days }
+  }
+  /** One completed practice round is enough to count as a study day. Calling
+      this again on the same local day is a no-op for the day list. */
+  function markStudyDay(state, day = localDay()) {
+    const before = normalizeStreak(state?.streak)
+    const isNewDay = !before.days.includes(day)
+    const days = cleanDays([...before.days, day])
+    if (days.length > MAX_STREAK_DAYS) days.splice(0, days.length - MAX_STREAK_DAYS)
+    state.streak = { days, longest: before.longest, lastDay: days.at(-1) ?? null }
+    const stats = streakStats(state, day)
+    state.streak.longest = stats.longest
+    return { ...stats, isNewDay }
+  }
+  function mergeStreak(state, incoming) {
+    const prev = normalizeStreak(state?.streak)
+    const other = normalizeStreak(incoming)
+    const days = cleanDays([...prev.days, ...other.days])
+    if (days.length > MAX_STREAK_DAYS) days.splice(0, days.length - MAX_STREAK_DAYS)
+    state.streak = {
+      days,
+      longest: Math.max(prev.longest, other.longest),
+      lastDay: days.at(-1) ?? null,
+    }
+    return state
+  }
+  FI.Streak = { localDay, dayBefore, normalizeStreak, streakStats, markStudyDay, mergeStreak }
   const uuid = () => (window.crypto?.randomUUID
     ? window.crypto.randomUUID()
     : `anon-${Date.now()}-${Math.random().toString(36).slice(2)}`)
@@ -27,6 +101,7 @@
       groups: {},
       games: {},
       mistakes: {},
+      streak: { days: [], longest: 0, lastDay: null },
       eventLog: [],
       clientSeq: 0,
       lastExportedAt: null,
@@ -46,6 +121,7 @@
     state.groups = state.groups ?? {}
     state.games = state.games ?? {}
     state.mistakes = state.mistakes ?? {}
+    state.streak = normalizeStreak(state.streak)
     state.eventLog = Array.isArray(state.eventLog) ? state.eventLog : []
     if (!state.anonId) state.anonId = base.anonId
     state.preferences = FI.sanitizePrefs
@@ -247,6 +323,7 @@
       groups: state.groups,
       games: state.games ?? {},
       mistakes: state.mistakes,
+      streak: normalizeStreak(state.streak),
       eventLog: state.eventLog,
       clientSeq: state.clientSeq,
     }
@@ -347,6 +424,7 @@
         ? { ...local, count: Math.max(Number(local.count ?? 0), Number(m.count ?? 0)), lastWrongAt: [local.lastWrongAt, m.lastWrongAt].filter(Boolean).sort().pop() ?? null }
         : { ...m }
     }
+    if (data.streak) mergeStreak(state, data.streak)
     const seen = new Set(state.eventLog.map((e) => e.id ?? `${e.anonId}:${e.clientSeq}`))
     for (const e of data.eventLog ?? []) {
       const key = e.id ?? `${e.anonId}:${e.clientSeq}`
@@ -361,6 +439,7 @@
     state.groups = JSON.parse(JSON.stringify(data.groups ?? {}))
     state.games = JSON.parse(JSON.stringify(data.games ?? {}))
     state.mistakes = JSON.parse(JSON.stringify(data.mistakes ?? {}))
+    state.streak = normalizeStreak(data.streak)
     state.eventLog = JSON.parse(JSON.stringify(Array.isArray(data.eventLog) ? data.eventLog : []))
     state.clientSeq = state.eventLog.reduce((m, e) => Math.max(m, Number(e.clientSeq ?? 0)), 0)
     // The imported file carries display preferences too, but the level the

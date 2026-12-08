@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><title>浏览器端到端回归 · 6 种练习模式</title><link rel="stylesheet" href="../app/styles.css"></head>
 <body>
-<div id="app"></div><div id="modal-root"></div><div id="toast" class="toast"></div>
+<div id="app"></div><div id="modal-root"></div><div id="celebrate-root"></div><div id="toast" class="toast"></div>
 <pre id="smoke" style="padding:20px;font:13px monospace">RUNNING</pre>
 <script>localStorage.removeItem('finnish-learn:v1'); window.FI_FAST_TEST = true; window.FI_TEST_AUTOPLAY = true; window.FI_TEST_FIXED_ITEMS = true</script>
 <script>
@@ -127,6 +127,7 @@
       }
       await wait(TICK)
     }
+    ok('round: encouragement overlay appears', $('.celebrate.round') !== null)
     return { green, red, textFeedback }
   }
   async function driveLetters(count, targetFn, opts = {}) {
@@ -149,6 +150,7 @@
       } else if (!$('input.slot.ok')) ok('letter answer accepted #' + (i + 1), false, 'expected green slots for ' + lemma)
       await wait(TICK)
     }
+    ok('letter round: encouragement overlay appears', $('.celebrate.round') !== null)
   }
   function matchAll() {
     let guard = 0
@@ -182,12 +184,18 @@
     ok('home: no marketing subtitle or long footnote',
       !$('.brand p')?.textContent.includes('免登录') &&
       !$('.brand p')?.textContent.includes('导入导出') && $('.footnote') === null)
-    ok('home: topbar keeps only games + settings', (() => {
+    ok('home: topbar keeps games, streak badge + settings', (() => {
       const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
-      return acts.includes('games') && acts.includes('settings') && acts.length === 2 &&
+      return acts.includes('games') && acts.includes('streak') && acts.includes('settings') && acts.length === 3 &&
         !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
         !acts.includes('bgm-toggle') && !acts.includes('export') && !acts.includes('import')
     })())
+    ok('home: streak badge shows a star and a number', Boolean($('.topbar .streak-badge .star')) &&
+      /^\d+$/.test($('.topbar .streak-badge b')?.textContent ?? ''))
+    click('[data-act="streak"]')
+    ok('streak: badge opens the day panel', $('.modal')?.textContent.includes('学习天数') &&
+      $$('.streak-week .streak-dot').length === 14)
+    click('[data-modal="cancel"]')
     ok('home: export/import/clear are not on the homepage',
       !$('[data-act="export"]') && !$('[data-act="import"]') && !$('[data-act="clear"]'))
     ok('home: B1 has both word and sentence groups', (() => { $$('.leveltab').find((b) => b.dataset.level === 'B1').click(); const ids = $$('.gid').map((x) => x.textContent); return ids.some((x) => x === 'B1-S-01') && ids.some((x) => x?.startsWith('B1-W-')) })())
@@ -331,6 +339,7 @@
     ok('choice: saw green and red feedback', cr.green && cr.red)
     ok('choice: feedback stays colour-only for all five questions', cr.textFeedback === false)
     ok('choice result: 4/5 with one wrong', $('.score-txt h4')?.textContent.includes('4 / 5'))
+    ok('encouragement: one miss uses the near tier', $('.celebrate')?.classList.contains('tier-near'))
     ok('choice result: both continue and retry available', $('[data-act="result-continue"]') && $('[data-act="result-retry"]'))
 
     click('[data-act="result-retry"]')
@@ -338,6 +347,8 @@
     ok('retry marked as targeted round', $('.learn-head')?.textContent.includes('只练错词'))
     cr = await driveSelect(1, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, false)
     ok('choice retry: perfect hides retry button', $('.score-txt h4')?.textContent.includes('1 / 1') && !$('[data-act="result-retry"]'))
+    ok('encouragement: a perfect round shows three stars', $('.celebrate')?.classList.contains('tier-perfect') &&
+      $$('.celebrate .celebrate-stars .star').length === 3)
     click('[data-act="result-continue"]')
 
     /* ── ③ listen: four picture+meaning cards, no Finnish word ── */
@@ -520,6 +531,8 @@
 
     /* ── complete & persistence ────────────────────────────── */
     ok('complete: summary shown', headIs('本组完成'))
+    ok('group completion: larger celebration shown', $('.celebrate.group') !== null &&
+      $$('.celebrate.group .celebrate-stars .star').length === 3)
     ok('complete: all six mode scores shown', $$('.complete-grid div').length >= 7)
     ok('complete: next group offered', $('[data-act="complete-next"]')?.textContent.includes('A1-W-02'))
     ok('complete: pause offered', $('[data-act="complete-pause"]') !== null)
@@ -530,6 +543,8 @@
     const st = window.FI.Store.load()
     ok('store: completed group persisted', st.groups['A1-W-01']?.status === 'completed')
     ok('store: mistake book has wrong words', Object.keys(st.mistakes).length >= 2)
+    ok('store: all rounds in one day count as one study day', st.streak?.days?.length === 1 &&
+      st.streak.days[0] === window.FI.Streak.localDay() && st.streak.longest === 1)
     ok('store: events per mode recorded', ['choice_round', 'listen_round', 'findImage_round', 'match_round', 'cloze_round', 'dictation_round', 'group_completed']
       .every((t) => st.eventLog.some((e) => e.type === t)))
     ok('store: no spelling event exists', !st.eventLog.some((e) => e.type.includes('spelling')))

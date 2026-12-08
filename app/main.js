@@ -24,6 +24,7 @@
   const groupById = new Map(groupIndex.groups.map((g) => [g.id, g]))
   const app = document.getElementById('app')
   const modalRoot = document.getElementById('modal-root')
+  const celebrateRoot = document.getElementById('celebrate-root')
   const toastEl = document.getElementById('toast')
 
   // Browser regression sets FI_FAST_TEST to collapse every transition timer.
@@ -58,6 +59,7 @@
   }
   let pendingImport = null
   let lastSlot = null
+  let celebrateTimer = null
 
   /** A mistake-review session carries a virtual group so it can reuse the
       exact same fixed pipeline. It is rebuilt from the session on resume. */
@@ -77,7 +79,7 @@
   }
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-  const today = () => new Date().toISOString().slice(0, 10)
+  const today = () => FI.Streak.localDay()
   const source = (kind) => (kind === 'word' ? maps.words : maps.sentences)
   const SELECT_MODES = ['choice', 'listen', 'findImage']
   // Cloze and dictation share the underline-slot renderer; they differ in
@@ -97,6 +99,55 @@
   const themeName = (v) => t(`theme.${v}`)
   const bgmName = (id) => FI.bgmName(id, uiLang())
   const bgmDesc = (id) => FI.bgmDesc(id, uiLang())
+
+  /* ── study streak ──────────────────────────────────────────── */
+  const starSvg = () => '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.5.9-4.7 4.55 1.13 6.45L12 17.4l-5.78 3 1.13-6.45-4.7-4.55 6.5-.9z"/></svg>'
+  function streakBadge() {
+    const s = FI.Streak.streakStats(state)
+    return `<button class="streak-badge" data-act="streak" title="${th('streak.badge.title', s)}">${starSvg()}<b>${s.current}</b></button>`
+  }
+  function showStreak() {
+    const s = FI.Streak.streakStats(state)
+    const set = new Set(s.days)
+    const dots = []
+    let day = today()
+    for (let i = 0; i < 14; i++) { dots.unshift(day); day = FI.Streak.dayBefore(day) }
+    showModal(`<h3>${th('streak.panel.title')}</h3>
+      <div class="streak-hero">${starSvg()}<b>${s.current}</b><span>${th('streak.panel.current')}</span></div>
+      <p>${th('streak.panel.summary', { longest: s.longest, total: s.total })}</p>
+      <div class="streak-week">${dots.map((d) => `<span class="streak-dot ${set.has(d) ? 'on' : ''}" title="${esc(d)}"></span>`).join('')}</div>
+      <p class="tip">${th('streak.panel.days')}</p>
+      <div class="actions"><button class="btn primary" data-modal="cancel">${th('common.close')}</button></div>`)
+  }
+  function celebrationTier(result) {
+    if (!result) return 'retry'
+    if (result.percent === 100 && result.perfect) return 'perfect'
+    if (result.percent >= 80 && (result.hintIds?.length || result.extraCount)) return 'hinted'
+    if (result.percent >= 60) return 'near'
+    return 'retry'
+  }
+  /** Non-blocking feedback: the result page stays fully clickable and the
+      overlay disappears on its own. Only transform/opacity are animated. */
+  function showCelebration(kind, data = {}) {
+    const s = FI.Streak.streakStats(state)
+    const tier = kind === 'group' ? 'group' : celebrationTier(data.result)
+    const title = kind === 'group' ? t('celebrate.group.title') : t(`celebrate.round.${tier}`)
+    const stars = tier === 'perfect' || tier === 'group' ? 3 : (tier === 'retry' ? 0 : 1)
+    const modeTip = kind === 'group' || tier === 'perfect' || !data.result?.mode
+      ? '' : t(`celebrate.mode.${data.result.mode}`)
+    const desc = kind === 'group' && data.group
+      ? t('celebrate.group.desc', { id: data.group.id, title: groupTitle(data.group) }) : ''
+    celebrateRoot.innerHTML = `<div class="celebrate ${kind} tier-${esc(tier)}" role="status">
+      <div class="celebrate-stars">${starSvg().repeat(stars)}</div>
+      <div class="celebrate-streak">${starSvg()}<b>${s.current}</b></div>
+      <h4>${esc(title)}</h4>
+      ${data.isNewDay ? `<p class="celebrate-streakline">${th('celebrate.streak', { n: s.current })}</p>` : ''}
+      ${desc ? `<p class="celebrate-tip">${esc(desc)}</p>` : ''}
+      ${modeTip ? `<p class="celebrate-tip">${esc(modeTip)}</p>` : ''}
+    </div>`
+    clearTimeout(celebrateTimer)
+    celebrateTimer = setTimeout(() => { celebrateRoot.innerHTML = '' }, FAST ? 60 : (kind === 'group' ? 2400 : 1600))
+  }
   const uiName = () => (FI.UI_LANG_NAME ?? {})[uiLang()] ?? uiLang()
   const kindName = (kind) => t(`head.kind.${kind}`)
   const groupKindName = (kind) => t(`head.group.${kind}`)
@@ -457,6 +508,8 @@
     session.choicePercent = session.results.choice?.percent ?? 0
     session.clozePercent = session.results.cloze?.percent ?? 0
     FI.Store.recordComplete(state, session)
+    const groupDay = FI.Streak.markStudyDay(state)
+    showCelebration('group', { group: session, isNewDay: groupDay.isNewDay })
     if (session.review) {
       const cleared = FI.Store.resolveMistakes(state, session.reviewCorrect ?? [], 'review')
       session.resolvedCount = cleared.length
@@ -514,6 +567,8 @@
       session.reviewCorrect = [...mastered]
     }
     FI.Store.recordRound(state, session, result)
+    const studyDay = FI.Streak.markStudyDay(state)
+    showCelebration('round', { result, isNewDay: studyDay.isNewDay })
     session.results[r.mode] = result
     session.lastResult = result
     session.lastWrongIds = retryIds
@@ -928,6 +983,7 @@
     }).join('')
     app.innerHTML = `<div class="wrap">
       <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>
+        ${streakBadge()}
         <button class="btn sm" data-act="home">${th('game.hub.back')}</button></div>
       <div class="hero"><h2>${th('game.hub.title')}</h2><p>${th('game.hub.desc')}</p></div>
       <div class="group-grid">${cards}</div>
@@ -1052,7 +1108,7 @@
       stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
         <div class="stage-foot"><button class="btn ghost sm" data-act="game-exit">${th('game.exit')}</button></div></div>`
     }
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div></div>${stage}</div>`
+    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>${streakBadge()}</div>${stage}</div>`
   }
 
   /* ── mistake book ───────────────────────────────────────────
@@ -1122,6 +1178,7 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('mistake.title')}</p></div></div>
+        ${streakBadge()}
         <button class="btn sm" data-act="mistakes-back">${th('mistake.back')}</button>
       </div>
       <div class="hero"><h2>${th('mistake.title')}</h2><p>${th('mistake.desc', { size: FI.GROUP_SIZE })}</p></div>
@@ -1143,7 +1200,7 @@
   /* ── home view ────────────────────────────────────────────── */
   function renderHome() {
     const completed = Object.values(state.groups).filter((g) => g.status === 'completed').length
-    const todayEvents = state.eventLog.filter((e) => String(e.createdAt).slice(0, 10) === today()).length
+    const streakInfo = FI.Streak.streakStats(state)
     const mistakes = Object.keys(state.mistakes).length
     const wordGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'word')
     const sentenceGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'sentence')
@@ -1198,6 +1255,7 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
+        ${streakBadge()}
         <button class="btn sm" data-act="games">${th('game.entry')}</button>
         <button class="btn sm" data-act="settings">${th('home.settings')}</button>
       </div>
@@ -1207,7 +1265,7 @@
         <div class="stats">
           <div class="stat"><span>${th('home.stat.completed')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
           <div class="stat"><span>${th('home.stat.items')}</span><b>${pack.words.length + pack.sentences.length}<small>${th('home.stat.itemsUnit')}</small></b></div>
-          <div class="stat"><span>${th('home.stat.today')}</span><b>${todayEvents}<small>${th('home.stat.unit')}</small></b></div>
+          <div class="stat"><span>${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></div>
           <button class="stat stat-btn" data-act="mistakes" title="${th('mistake.entry.title')}"><span>${th('home.stat.mistakes')}</span><b>${mistakes}<small>${th('home.stat.unit')}</small></b></button>
         </div>
       </div>
@@ -1589,7 +1647,7 @@
     else if (LETTER_MODES.includes(p)) stage = renderLetters(g, p)
     else stage = renderComplete(g)
     const brandSub = th('learn.brandSub', { level: g.level, kind: groupKindName(g.kind), mode: modeLabel(p) })
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${brandSub}</p></div></div></div>${renderHead(g)}${stage}</div>`
+    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${brandSub}</p></div></div>${streakBadge()}</div>${renderHead(g)}${stage}</div>`
     // No automatic focus in letter modes: on a phone that opens the IME and
     // covers the letter keyboard. The active blank is marked by CSS instead.
     autoSpeak()
@@ -1835,6 +1893,7 @@
       case 'puzzle-undo': puzzleUndo(); break
       case 'puzzle-check': puzzleCheck(); break
       case 'settings': showSettings(); break
+      case 'streak': showStreak(); break
       case 'resume': {
         if (!state.session) break
         const g = currentGroup(state.session)

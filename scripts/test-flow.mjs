@@ -178,6 +178,35 @@ FI.Store.merge(merged, file2.file)
 ok('repeated import adds no duplicate events', merged.eventLog.length === 3)
 ok('merged state keeps local targetLevel', merged.preferences.targetLevel === st.preferences.targetLevel)
 
+console.log('Study streak')
+const sd = FI.Store.load()
+const day1 = FI.Streak.markStudyDay(sd, '2026-12-01')
+ok('one practice round marks a study day', day1.isNewDay === true && sd.streak.days.length === 1)
+ok('first day gives a one-day streak', FI.Streak.streakStats(sd, '2026-12-01').current === 1 &&
+  FI.Streak.streakStats(sd, '2026-12-01').longest === 1)
+const day1Again = FI.Streak.markStudyDay(sd, '2026-12-01')
+ok('more rounds the same day never add a day', day1Again.isNewDay === false && sd.streak.days.length === 1)
+const day2 = FI.Streak.markStudyDay(sd, '2026-12-02')
+ok('the next day extends the streak', day2.isNewDay === true &&
+  FI.Streak.streakStats(sd, '2026-12-02').current === 2)
+FI.Streak.markStudyDay(sd, '2026-12-04')
+ok('a gap resets current but keeps the best streak', FI.Streak.streakStats(sd, '2026-12-04').current === 1 &&
+  FI.Streak.streakStats(sd, '2026-12-04').longest === 2)
+ok('a rolled-back clock never produces a negative streak', FI.Streak.streakStats(sd, '2026-12-03').current === 0)
+const streakFile = await FI.Store.buildExport(sd)
+ok('study days travel in the portable file',
+  JSON.stringify(streakFile.file.data.streak.days) === JSON.stringify(['2026-12-01', '2026-12-02', '2026-12-04']))
+const deviceB = FI.Store.load()
+FI.Streak.markStudyDay(deviceB, '2026-12-03')
+FI.Store.merge(deviceB, streakFile.file)
+ok('merge unions study days from two devices', deviceB.streak.days.length === 4 &&
+  FI.Streak.streakStats(deviceB, '2026-12-04').current === 4)
+const overwrittenDays = FI.Store.load()
+FI.Store.overwrite(overwrittenDays, streakFile.file)
+ok('overwrite replaces study days with the file', overwrittenDays.streak.days.length === 3)
+const messy = FI.Streak.normalizeStreak({ days: ['bad', '2026-12-01', '2026-12-01'], longest: 9, lastDay: 'wrong' })
+ok('malformed streak data is sanitised', messy.days.length === 1 && messy.longest === 9 && messy.lastDay === '2026-12-01')
+
 console.log('Mode registry & pipeline')
 ok('six practice modes registered', FI.PRACTICE_MODES.length === 6)
 ok('spelling mode is fully removed', !FI.PRACTICE_MODES.includes('spelling') && !FI.MODE_META.spelling)

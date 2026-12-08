@@ -40263,7 +40263,7 @@
         "path": "assets/audio/words/xw-te.mp3",
         "source": "tts",
         "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-        "durationSec": 0.31,
+        "durationSec": 0.65,
         "reviewStatus": "pending"
       },
       "number": {
@@ -40641,7 +40641,7 @@
         "path": "assets/audio/words/xw-tuo.mp3",
         "source": "tts",
         "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-        "durationSec": 0.26,
+        "durationSec": 0.74,
         "reviewStatus": "pending"
       },
       "number": {
@@ -42098,7 +42098,7 @@
         "path": "assets/audio/words/xw-joo.mp3",
         "source": "tts",
         "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-        "durationSec": 0.26,
+        "durationSec": 0.86,
         "reviewStatus": "pending"
       },
       "number": {
@@ -73240,7 +73240,7 @@
         "path": "assets/audio/words/xw-joku.mp3",
         "source": "tts",
         "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-        "durationSec": 0.26,
+        "durationSec": 0.86,
         "reviewStatus": "pending"
       },
       "number": {

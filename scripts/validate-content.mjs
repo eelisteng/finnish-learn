@@ -118,6 +118,9 @@ function validatePack(p) {
       if (!['human-reviewed', 'auto-derived'].includes(ex.reviewStatus)) {
         errors.push(`${word.id}: invalid example.reviewStatus "${ex.reviewStatus}"`)
       }
+      const exAudio = validateAudio(ex.audio, `${word.id}/example`, stats)
+      errors.push(...exAudio.errors)
+      warnings.push(...exAudio.warnings)
     }
 
     if (word.pos === 'verb') {
@@ -261,6 +264,9 @@ function runSelfTest(p, gi) {
     ['音频复核状态合法', (q) => { findWord(q, 'talo').audio = audioFixture(); findWord(q, 'talo').audio.reviewStatus = 'approved' }, 'audio.reviewStatus'],
     ['音频时长合法', (q) => { findWord(q, 'talo').audio = audioFixture(); findWord(q, 'talo').audio.durationSec = -1 }, 'audio.durationSec'],
     ['句子音频文件必须存在', (q) => { findSentence(q, 'a1-s01').audio = audioFixture('assets/audio/missing.mp3') }, 'audio file not found'],
+    ['例句音频文件必须存在', (q) => { findWord(q, 'talo').example.audio = audioFixture('assets/audio/missing.mp3') }, 'audio file not found'],
+    ['例句音频许可证必填', (q) => { findWord(q, 'talo').example.audio = audioFixture(); findWord(q, 'talo').example.audio.license = '' }, 'audio.license'],
+    ['例句音频复核状态合法', (q) => { findWord(q, 'talo').example.audio = audioFixture(); findWord(q, 'talo').example.audio.reviewStatus = 'approved' }, 'audio.reviewStatus'],
   ]
   let passed = 0
   for (const [name, mutate, expected] of cases) {
@@ -284,6 +290,7 @@ function runSelfTest(p, gi) {
   try {
     const positive = { ...p, words: JSON.parse(JSON.stringify(p.words)), sentences: JSON.parse(JSON.stringify(p.sentences)) }
     findWord(positive, 'talo').audio = audioFixture()
+    findWord(positive, 'talo').example.audio = audioFixture()
     findSentence(positive, 'a1-s01').audio = audioFixture()
     const res = validatePack(positive)
     const clean = res.errors.length === 0

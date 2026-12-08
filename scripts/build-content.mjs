@@ -165,6 +165,8 @@ for (const level of LEVELS) {
 const ready = pack.words.filter((w) => w.senses[0].image.status === 'ready').length
 const reviewed = pack.words.filter((w) => w.senses[0].image.reviewStatus === 'human-verified').length
 const clips = [...pack.words, ...pack.sentences].filter((x) => x.audio?.path).length
+const exampleClips = pack.words.filter((w) => w.example?.audio?.path).length
 console.log(`  ready illustrations ${ready} / motif placeholders ${pack.words.length - ready} / human-reviewed ${reviewed}`)
-console.log(`  audio clips declared ${clips} of ${pack.words.length + pack.sentences.length} items (declared in CSV, not in the seed)`)
+console.log(`  audio clips declared ${clips} of ${pack.words.length + pack.sentences.length} items, ` +
+  `example clips ${exampleClips} of ${pack.words.length} (declared in CSV, not in the seed)`)
 console.log('  Next: node scripts/build-groups.mjs && node scripts/validate-content.mjs --self-test')

@@ -59,6 +59,11 @@ export const AUDIO_SOURCES = ['tts', 'human', 'other']
 export const AUDIO_DIR = 'assets/audio/'
 export const AUDIO_EXTS = ['mp3', 'ogg', 'm4a', 'wav', 'webm']
 export const AUDIO_COLS = ['audio_file', 'audio_source', 'audio_license', 'audio_duration', 'audio_reviewStatus']
+/** A word carries two clips: the lemma itself and its example sentence. The
+    example clip reuses the same provenance columns under its own prefix. */
+export const EXAMPLE_AUDIO_PREFIX = 'example_audio_'
+export const EXAMPLE_AUDIO_COLS = AUDIO_COLS.map((c) => EXAMPLE_AUDIO_PREFIX + c.slice('audio_'.length))
+const audioColsFor = (prefix) => AUDIO_COLS.map((c) => prefix + c.slice('audio_'.length))
 
 /* One CSV row is one complete production unit: gloss + morphology + image
    + audio + review state. Files are declared here, never inside app/*.js. */
@@ -73,29 +78,31 @@ export const WORD_COLS = [
   'verbType', 'infinitiveEnding', 'presentStem', 'present1sg', 'past3sg', 'nutParticiple', 'irregular',
   'reviewStatus',
   'example_fi', 'example_zh', 'example_en', 'example_token', 'example_source', 'example_reviewStatus',
+  ...EXAMPLE_AUDIO_COLS,
   ...AUDIO_COLS,
 ]
 export const SENTENCE_COLS = ['id', 'fiText', 'zhText', 'enText', 'cefr', 'grammarPoints', 'gloss', ...AUDIO_COLS]
 
 /** Build the audio object shared by words and sentences. Absence of a file
     means no audio entry at all, so the app falls back to browser TTS. */
-export function audioFromRow(row) {
-  if (!row.audio_file) return null
+export function audioFromRow(row, prefix = 'audio_') {
+  if (!row[`${prefix}file`]) return null
+  const duration = row[`${prefix}duration`]
   return {
-    path: row.audio_file,
-    source: row.audio_source,
-    license: row.audio_license,
-    durationSec: row.audio_duration === '' || row.audio_duration == null ? null : Number(row.audio_duration),
-    reviewStatus: row.audio_reviewStatus || 'pending',
+    path: row[`${prefix}file`],
+    source: row[`${prefix}source`],
+    license: row[`${prefix}license`],
+    durationSec: duration === '' || duration == null ? null : Number(duration),
+    reviewStatus: row[`${prefix}reviewStatus`] || 'pending',
   }
 }
-export function audioToRow(audio) {
+export function audioToRow(audio, prefix = 'audio_') {
   return {
-    audio_file: audio?.path ?? '',
-    audio_source: audio?.source ?? '',
-    audio_license: audio?.license ?? '',
-    audio_duration: audio?.durationSec ?? '',
-    audio_reviewStatus: audio?.reviewStatus ?? '',
+    [`${prefix}file`]: audio?.path ?? '',
+    [`${prefix}source`]: audio?.source ?? '',
+    [`${prefix}license`]: audio?.license ?? '',
+    [`${prefix}duration`]: audio?.durationSec ?? '',
+    [`${prefix}reviewStatus`]: audio?.reviewStatus ?? '',
   }
 }
 
@@ -162,6 +169,7 @@ export function wordToRow(w) {
     example_fi: w.example?.fi, example_zh: w.example?.zh, example_en: w.example?.en,
     example_token: w.example?.token, example_source: w.example?.source,
     example_reviewStatus: w.example?.reviewStatus,
+    ...audioToRow(w.example?.audio, EXAMPLE_AUDIO_PREFIX),
     ...audioToRow(w.audio),
   }
   for (const c of BASIC_CASES) row[c] = byCase[c]?.form ?? ''
@@ -256,6 +264,8 @@ export function applyWordRow(base, row) {
       source: row.example_source || 'template',
       reviewStatus: row.example_reviewStatus || 'auto-derived',
     }
+    const exAudio = audioFromRow(row, EXAMPLE_AUDIO_PREFIX)
+    if (exAudio) w.example.audio = exAudio
   } else delete w.example
   const audio = audioFromRow(row)
   if (audio) w.audio = audio
@@ -313,31 +323,31 @@ export function applySentenceRow(base, row) {
 /** An audio clip must be fully declared or fully absent. A half-filled row
     would silently ship an unplayable word and hide the missing production
     step, so both directions are rejected here. */
-function validateAudioRow(row, tag) {
+function validateAudioRow(row, tag, prefix = 'audio_') {
   const errors = []
-  const filled = AUDIO_COLS.filter((c) => String(row[c] ?? '') !== '')
-  if (!row.audio_file) {
-    if (filled.length) errors.push(`${tag}: audio_file missing but ${filled.join(', ')} set`)
+  const filled = audioColsFor(prefix).filter((c) => String(row[c] ?? '') !== '')
+  if (!row[`${prefix}file`]) {
+    if (filled.length) errors.push(`${tag}: ${prefix}file missing but ${filled.join(', ')} set`)
     return errors
   }
-  if (!row.audio_file.startsWith(AUDIO_DIR)) {
-    errors.push(`${tag}: audio_file must live under ${AUDIO_DIR}`)
+  if (!row[`${prefix}file`].startsWith(AUDIO_DIR)) {
+    errors.push(`${tag}: ${prefix}file must live under ${AUDIO_DIR}`)
   }
-  if (!new RegExp(`\\.(${AUDIO_EXTS.join('|')})$`, 'i').test(row.audio_file)) {
-    errors.push(`${tag}: audio_file must end with ${AUDIO_EXTS.join(' / ')}`)
+  if (!new RegExp(`\\.(${AUDIO_EXTS.join('|')})$`, 'i').test(row[`${prefix}file`])) {
+    errors.push(`${tag}: ${prefix}file must end with ${AUDIO_EXTS.join(' / ')}`)
   }
-  if (!existsSync(join(root, row.audio_file))) {
-    errors.push(`${tag}: audio file not found: ${row.audio_file}`)
+  if (!existsSync(join(root, row[`${prefix}file`]))) {
+    errors.push(`${tag}: audio file not found: ${row[`${prefix}file`]}`)
   }
-  if (!AUDIO_SOURCES.includes(row.audio_source)) {
-    errors.push(`${tag}: audio_source must be ${AUDIO_SOURCES.join(' / ')}`)
+  if (!AUDIO_SOURCES.includes(row[`${prefix}source`])) {
+    errors.push(`${tag}: ${prefix}source must be ${AUDIO_SOURCES.join(' / ')}`)
   }
-  if (!row.audio_license) errors.push(`${tag}: audio_license missing`)
-  if (!ASSET_REVIEW_STATES.includes(row.audio_reviewStatus)) {
-    errors.push(`${tag}: audio_reviewStatus must be ${ASSET_REVIEW_STATES.join(' / ')}`)
+  if (!row[`${prefix}license`]) errors.push(`${tag}: ${prefix}license missing`)
+  if (!ASSET_REVIEW_STATES.includes(row[`${prefix}reviewStatus`])) {
+    errors.push(`${tag}: ${prefix}reviewStatus must be ${ASSET_REVIEW_STATES.join(' / ')}`)
   }
-  if (row.audio_duration !== '' && !(Number(row.audio_duration) > 0)) {
-    errors.push(`${tag}: audio_duration must be a positive number of seconds`)
+  if (row[`${prefix}duration`] !== '' && !(Number(row[`${prefix}duration`]) > 0)) {
+    errors.push(`${tag}: ${prefix}duration must be a positive number of seconds`)
   }
   return errors
 }
@@ -383,6 +393,7 @@ export function validateCsv(wordRows, sentenceRows, wordHeader, sentenceHeader) 
       errors.push(`${tag}: image_reviewStatus must be ${ASSET_REVIEW_STATES.join(' / ')}`)
     }
     errors.push(...validateAudioRow(r, tag))
+    errors.push(...validateAudioRow(r, tag, EXAMPLE_AUDIO_PREFIX))
 
     if (r.pos === 'verb') {
       if (!(Number(r.verbType) >= 1 && Number(r.verbType) <= 6)) errors.push(`${tag}: verbType must be 1-6`)
@@ -496,6 +507,10 @@ function selfTest() {
     audio_file: stubPath, audio_source: 'tts', audio_license: 'own',
     audio_duration: '1.2', audio_reviewStatus: 'human-verified',
   })
+  const exampleAudioRow = (r) => Object.assign(r, {
+    example_audio_file: stubPath, example_audio_source: 'tts', example_audio_license: 'own',
+    example_audio_duration: '1.2', example_audio_reviewStatus: 'human-verified',
+  })
 
   try {
     const cases = [
@@ -518,6 +533,10 @@ function selfTest() {
       ['audio duration invalid', (c) => { audioRow(c.w[0]); c.w[0].audio_duration = 'long' }, 'audio_duration'],
       ['audio outside the audio directory', (c) => { audioRow(c.w[0]); c.w[0].audio_file = 'assets/illustrations/talo.png' }, 'audio_file must'],
       ['sentence audio file not found', (c) => { audioRow(c.s[0]); c.s[0].audio_file = 'assets/audio/missing.mp3' }, 'audio file not found'],
+      ['half-filled example audio row', (c) => { c.w[0].example_audio_source = 'tts' }, 'example_audio_file missing but'],
+      ['example audio file not found', (c) => { exampleAudioRow(c.w[0]); c.w[0].example_audio_file = 'assets/audio/missing.mp3' }, 'audio file not found'],
+      ['example audio licence missing', (c) => { exampleAudioRow(c.w[0]); c.w[0].example_audio_license = '' }, 'example_audio_license'],
+      ['example audio review status invalid', (c) => { exampleAudioRow(c.w[0]); c.w[0].example_audio_reviewStatus = 'approved' }, 'example_audio_reviewStatus'],
     ]
     for (const [name, mutate, expected] of cases) {
       const c = { w: JSON.parse(JSON.stringify(csvW.rows)), s: JSON.parse(JSON.stringify(csvS.rows)), wh: [...csvW.header], sh: [...csvS.header] }
@@ -530,16 +549,19 @@ function selfTest() {
     // exports back to the same CSV values.
     const aw = JSON.parse(JSON.stringify(csvW.rows))
     const as = JSON.parse(JSON.stringify(csvS.rows))
-    audioRow(aw[0]); audioRow(as[0])
+    audioRow(aw[0]); audioRow(as[0]); exampleAudioRow(aw[0])
     const audioErrs = validateCsv(aw, as, csvW.header, csvS.header)
-    ok('accept: fully declared word + sentence audio', audioErrs.length === 0, audioErrs.slice(0, 3).join('; '))
+    ok('accept: fully declared word + example + sentence audio', audioErrs.length === 0, audioErrs.slice(0, 3).join('; '))
     const withAudio = applyCsvToPack(pack, aw, as)
     const wAudio = withAudio.words.find((x) => x.id === aw[0].id)?.audio
     const sAudio = withAudio.sentences.find((x) => x.id === as[0].id)?.audio
+    const exAudio = withAudio.words.find((x) => x.id === aw[0].id)?.example?.audio
     ok('audio object written into word', wAudio?.path === stubPath && wAudio.source === 'tts' && wAudio.durationSec === 1.2)
     ok('audio object written into sentence', sAudio?.path === stubPath && sAudio.reviewStatus === 'human-verified')
+    ok('audio object written into word example', exAudio?.path === stubPath && exAudio.durationSec === 1.2)
     ok('audio columns round-trip',
       wordToRow(withAudio.words.find((x) => x.id === aw[0].id)).audio_file === stubPath &&
+      wordToRow(withAudio.words.find((x) => x.id === aw[0].id)).example_audio_file === stubPath &&
       sentenceToRow(withAudio.sentences.find((x) => x.id === as[0].id)).audio_source === 'tts')
   } finally {
     unlinkSync(join(root, stubPath))

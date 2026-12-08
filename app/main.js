@@ -196,7 +196,7 @@
       ? `<span class="badge amber">${th('mem.example.template')}</span>` : ''
     return `<div class="example">
       <div class="example-head"><b>${th('mem.example')}</b>${auto}<span class="tip">${th('mem.example.tip')}</span></div>
-      <div class="example-fi fi">${exampleSentence(ex)} <button class="btn sm ghost" data-act="speak" data-text="${esc(ex.fi)}" data-audio="" title="${th('audio.pronounceTitle')}">🔊</button></div>
+      <div class="example-fi fi">${exampleSentence(ex)} <button class="btn sm ghost" data-act="speak" data-text="${esc(ex.fi)}" data-audio="${esc(ex.audio?.path ?? '')}" title="${th('audio.pronounceTitle')}">🔊</button></div>
       <div class="example-meaning">${meaningLines(ex.zh, ex.en)}</div>
     </div>`
   }

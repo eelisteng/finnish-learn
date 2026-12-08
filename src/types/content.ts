@@ -135,6 +135,8 @@ export interface WordExample {
   token: string
   source: 'workbook' | 'sentence' | 'template' | 'manual'
   reviewStatus: 'human-reviewed' | 'auto-derived'
+  /** Pre-recorded clip of the example sentence. Absent => browser TTS. */
+  audio?: AudioRef
 }
 
 export interface WordEntry {

@@ -24,3 +24,7 @@ node_modules/
 
 # Throwaway clips written by the build/validation self-tests, removed on exit.
 assets/audio/_*-selftest.mp3
+
+# Python bytecode from scripts/*.py
+__pycache__/
+*.pyc

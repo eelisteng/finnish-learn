@@ -124,6 +124,13 @@
         "token": "Talo",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/talo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -238,6 +245,13 @@
         "token": "kaupasta",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/kauppa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -352,6 +366,13 @@
         "token": "katu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/katu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -466,6 +487,13 @@
         "token": "Kirja",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/kirja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -580,6 +608,13 @@
         "token": "autossa",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/auto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -694,6 +729,13 @@
         "token": "vettä",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/vesi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -808,6 +850,13 @@
         "token": "kahvia",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/kahvi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -922,6 +971,13 @@
         "token": "maitoa",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/maito.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1036,6 +1092,13 @@
         "token": "leipää",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/leipa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1150,6 +1213,13 @@
         "token": "ruoasta",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/ruoka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1211,6 +1281,13 @@
         "token": "olen",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/olla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1270,6 +1347,13 @@
         "token": "puhua",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/puhua.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1329,6 +1413,13 @@
         "token": "syön",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/syoda.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1388,6 +1479,13 @@
         "token": "tulen",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/tulla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -1447,6 +1545,13 @@
         "token": "Haluaisin",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/haluta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       }
     },
     {
@@ -4605,6 +4710,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-aiti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "äiti",
         "plural": "äidit",
@@ -4716,6 +4828,13 @@
         "token": "isä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-isa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "isä",
@@ -4829,6 +4948,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vanhempi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vanhempi",
         "plural": "vanhemmat",
@@ -4940,6 +5066,13 @@
         "token": "lapsi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-lapsi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "lapsi",
@@ -5053,6 +5186,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-poika.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "poika",
         "plural": "pojat",
@@ -5164,6 +5304,13 @@
         "token": "tyttö",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tytto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tyttö",
@@ -5277,6 +5424,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-veli.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "veli",
         "plural": "velet",
@@ -5388,6 +5542,13 @@
         "token": "sisko",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sisko.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sisko",
@@ -5501,6 +5662,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-mies.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "mies",
         "plural": "miehet",
@@ -5612,6 +5780,13 @@
         "token": "nainen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-nainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "nainen",
@@ -5725,6 +5900,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-naapuri.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "naapuri",
         "plural": "naapurit",
@@ -5836,6 +6018,13 @@
         "token": "isoäiti",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-isoaiti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "isoäiti",
@@ -5949,6 +6138,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-isoisa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "isoisä",
         "plural": "isoisät",
@@ -6060,6 +6256,13 @@
         "token": "serkku",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-serkku.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "serkku",
@@ -6173,6 +6376,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vauva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vauva",
         "plural": "vauvat",
@@ -6284,6 +6494,13 @@
         "token": "aikuinen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-aikuinen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "aikuinen",
@@ -6397,6 +6614,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-nuori.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "nuori",
         "plural": "nuoret",
@@ -6508,6 +6732,13 @@
         "token": "nimeni",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-nimi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "nimi",
@@ -6621,6 +6852,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-etunimi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "etunimi",
         "plural": "etunimit",
@@ -6732,6 +6970,13 @@
         "token": "sukunimi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sukunimi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sukunimi",
@@ -6845,6 +7090,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ika.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ikä",
         "plural": "iät",
@@ -6956,6 +7208,13 @@
         "token": "syntymäpäivä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-syntymapaiva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.56,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "syntymäpäivä",
@@ -7069,6 +7328,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-osoite.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "osoite",
         "plural": "osoiteet",
@@ -7180,6 +7446,13 @@
         "token": "puhelin",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-puhelin.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "puhelin",
@@ -7293,6 +7566,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-puhelinnumero.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "puhelinnumero",
         "plural": "puhelinnumerot",
@@ -7404,6 +7684,13 @@
         "token": "sähköposti",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sahkoposti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sähköposti",
@@ -7517,6 +7804,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-maa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "maa",
         "plural": "maat",
@@ -7628,6 +7922,13 @@
         "token": "suomea",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-suomi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "suomi",
@@ -7741,6 +8042,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-englanti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "englanti",
         "plural": "englannit",
@@ -7852,6 +8160,13 @@
         "token": "kiina",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kiina.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kiina",
@@ -7965,6 +8280,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kansalaisuus.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kansalaisuus",
         "plural": "kansalaisuudet",
@@ -8076,6 +8398,13 @@
         "token": "päivä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-paiva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "päivä",
@@ -8189,6 +8518,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-viikko.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "viikko",
         "plural": "viikot",
@@ -8300,6 +8636,13 @@
         "token": "kuukausi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kuukausi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kuukausi",
@@ -8413,6 +8756,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tunti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "tunti",
         "plural": "tunnit",
@@ -8524,6 +8874,13 @@
         "token": "minuutin",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-minuutti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "minuutti",
@@ -8637,6 +8994,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sekunti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sekunti",
         "plural": "sekunnit",
@@ -8748,6 +9112,13 @@
         "token": "Aamulla",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-aamu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "aamu",
@@ -8861,6 +9232,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-aamupaiva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "aamupäivä",
         "plural": "aamupäivät",
@@ -8972,6 +9350,13 @@
         "token": "iltapäivällä",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-iltapaiva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "iltapäivä",
@@ -9085,6 +9470,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ilta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ilta",
         "plural": "illat",
@@ -9196,6 +9588,13 @@
         "token": "yö",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-yo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "yö",
@@ -9309,6 +9708,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-maanantai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "maanantai",
         "plural": "maanantait",
@@ -9420,6 +9826,13 @@
         "token": "tiistai",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tiistai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tiistai",
@@ -9533,6 +9946,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-keskiviikko.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.61,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "keskiviikko",
         "plural": "keskiviikkot",
@@ -9644,6 +10064,13 @@
         "token": "torstai",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-torstai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "torstai",
@@ -9757,6 +10184,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-perjantai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "perjantai",
         "plural": "perjantait",
@@ -9868,6 +10302,13 @@
         "token": "lauantai",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-lauantai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "lauantai",
@@ -9981,6 +10422,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sunnuntai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sunnuntai",
         "plural": "sunnuntait",
@@ -10092,6 +10540,13 @@
         "token": "tammikuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tammikuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tammikuu",
@@ -10205,6 +10660,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-helmikuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "helmikuu",
         "plural": "helmikuut",
@@ -10316,6 +10778,13 @@
         "token": "maaliskuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-maaliskuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "maaliskuu",
@@ -10429,6 +10898,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-huhtikuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.56,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "huhtikuu",
         "plural": "huhtikuut",
@@ -10540,6 +11016,13 @@
         "token": "toukokuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-toukokuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "toukokuu",
@@ -10653,6 +11136,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kesakuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kesäkuu",
         "plural": "kesäkuut",
@@ -10764,6 +11254,13 @@
         "token": "heinäkuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-heinakuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "heinäkuu",
@@ -10877,6 +11374,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-elokuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "elokuu",
         "plural": "elokuut",
@@ -10988,6 +11492,13 @@
         "token": "syyskuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-syyskuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "syyskuu",
@@ -11101,6 +11612,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lokakuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lokakuu",
         "plural": "lokakuut",
@@ -11212,6 +11730,13 @@
         "token": "marraskuu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-marraskuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "marraskuu",
@@ -11325,6 +11850,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-joulukuu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "joulukuu",
         "plural": "joulukuut",
@@ -11436,6 +11968,13 @@
         "token": "nolla",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-nolla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "nolla",
@@ -11549,6 +12088,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-yksi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "yksi",
         "plural": "yksit",
@@ -11660,6 +12206,13 @@
         "token": "kaksi",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kaksi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kaksi",
@@ -11773,6 +12326,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kolme.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kolme",
         "plural": "kolmeet",
@@ -11884,6 +12444,13 @@
         "token": "neljä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-nelja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "neljä",
@@ -11997,6 +12564,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-viisi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "viisi",
         "plural": "viidet",
@@ -12108,6 +12682,13 @@
         "token": "kuusi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kuusi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kuusi",
@@ -12221,6 +12802,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-seitseman.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "seitsemän",
         "plural": "—",
@@ -12332,6 +12920,13 @@
         "token": "kahdeksan",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kahdeksan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kahdeksan",
@@ -12445,6 +13040,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-yhdeksan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "yhdeksän",
         "plural": "—",
@@ -12556,6 +13158,13 @@
         "token": "kymmenen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kymmenen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kymmenen",
@@ -12669,6 +13278,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-yksitoista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "yksitoista",
         "plural": "yksitoistat",
@@ -12780,6 +13396,13 @@
         "token": "kaksitoista",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kaksitoista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.46,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kaksitoista",
@@ -12893,6 +13516,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kolmetoista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kolmetoista",
         "plural": "kolmetoistat",
@@ -13004,6 +13634,13 @@
         "token": "neljätoista",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-neljatoista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "neljätoista",
@@ -13117,6 +13754,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-viisitoista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "viisitoista",
         "plural": "viisitoistat",
@@ -13228,6 +13872,13 @@
         "token": "kaksikymmentä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kaksikymmenta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kaksikymmentä",
@@ -13341,6 +13992,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kolmekymmenta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.51,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kolmekymmentä",
         "plural": "kolmekymmentät",
@@ -13452,6 +14110,13 @@
         "token": "sata",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sata.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sata",
@@ -13565,6 +14230,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tuhat.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "—",
         "plural": "tuhat",
@@ -13676,6 +14348,13 @@
         "token": "miljoona",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-miljoona.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "miljoona",
@@ -13789,6 +14468,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ensimmainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ensimmäinen",
         "plural": "ensimmäiset",
@@ -13900,6 +14586,13 @@
         "token": "toisessa",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-toinen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "toinen",
@@ -14013,6 +14706,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kolmas.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kolmas",
         "plural": "—",
@@ -14124,6 +14824,13 @@
         "token": "monta",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-monta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "monta",
@@ -14237,6 +14944,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-paljon.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "paljon",
         "plural": "—",
@@ -14348,6 +15062,13 @@
         "token": "vähän",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-vahan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "vähän",
@@ -14461,6 +15182,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kaikki.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kaikki",
         "plural": "kaiket",
@@ -14572,6 +15300,13 @@
         "token": "Jokainen",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-jokainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "jokainen",
@@ -14685,6 +15420,13 @@
         "source": "manual",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-puoli.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "puoli",
         "plural": "puolet",
@@ -14796,6 +15538,13 @@
         "token": "kotiin",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-koti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "koti",
@@ -14909,6 +15658,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-asunto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "asunto",
         "plural": "asunnot",
@@ -15020,6 +15776,13 @@
         "token": "huone",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-huone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "huone",
@@ -15133,6 +15896,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-keittio.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "keittiö",
         "plural": "keittiöt",
@@ -15244,6 +16014,13 @@
         "token": "olohuone",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-olohuone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "olohuone",
@@ -15357,6 +16134,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-makuuhuone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "makuuhuone",
         "plural": "makuuhuoneet",
@@ -15468,6 +16252,13 @@
         "token": "kylpyhuone",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kylpyhuone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kylpyhuone",
@@ -15581,6 +16372,13 @@
         "source": "manual",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-wc.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.61,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "WC",
         "plural": "—",
@@ -15692,6 +16490,13 @@
         "token": "ovi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-ovi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "ovi",
@@ -15805,6 +16610,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ikkuna.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ikkuna",
         "plural": "ikkunat",
@@ -15916,6 +16728,13 @@
         "token": "seinä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-seina.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "seinä",
@@ -16029,6 +16848,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lattia.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lattia",
         "plural": "lattiat",
@@ -16140,6 +16966,13 @@
         "token": "katto",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-katto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "katto",
@@ -16253,6 +17086,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-poyta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "pöytä",
         "plural": "pöydät",
@@ -16364,6 +17204,13 @@
         "token": "tuoli",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tuoli.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tuoli",
@@ -16477,6 +17324,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sohva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sohva",
         "plural": "sohvat",
@@ -16588,6 +17442,13 @@
         "token": "sänky",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sanky.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sänky",
@@ -16701,6 +17562,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kaappi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kaappi",
         "plural": "kaapit",
@@ -16812,6 +17680,13 @@
         "token": "hylly",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-hylly.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "hylly",
@@ -16925,6 +17800,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lamppu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lamppu",
         "plural": "lamput",
@@ -17036,6 +17918,13 @@
         "token": "avain",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-avain.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "avain",
@@ -17149,6 +18038,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-matto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "matto",
         "plural": "matot",
@@ -17260,6 +18156,13 @@
         "token": "verho",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-verho.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "verho",
@@ -17373,6 +18276,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-peili.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "peili",
         "plural": "peilit",
@@ -17484,6 +18394,13 @@
         "token": "jääkaappi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-jaakaappi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "jääkaappi",
@@ -17597,6 +18514,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-liesi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "liesi",
         "plural": "liedet",
@@ -17708,6 +18632,13 @@
         "token": "pesukone",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-pesukone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "pesukone",
@@ -17821,6 +18752,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-suihku.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "suihku",
         "plural": "suihkut",
@@ -17932,6 +18870,13 @@
         "token": "vuokra",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-vuokra.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "vuokra",
@@ -18045,6 +18990,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-juoma.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "juoma",
         "plural": "juomat",
@@ -18156,6 +19108,13 @@
         "token": "teetä",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tee.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tee",
@@ -18269,6 +19228,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-mehu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "mehu",
         "plural": "mehut",
@@ -18380,6 +19346,13 @@
         "token": "voita",
         "source": "manual",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-voi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "voi",
@@ -18493,6 +19466,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-juusto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "juusto",
         "plural": "juustot",
@@ -18604,6 +19584,13 @@
         "token": "muna",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-muna.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "muna",
@@ -18717,6 +19704,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-liha.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "liha",
         "plural": "lihat",
@@ -18828,6 +19822,13 @@
         "token": "kala",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kala.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kala",
@@ -18941,6 +19942,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kana.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kana",
         "plural": "kanat",
@@ -19052,6 +20060,13 @@
         "token": "riisi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-riisi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "riisi",
@@ -19165,6 +20180,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-peruna.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "peruna",
         "plural": "perunat",
@@ -19276,6 +20298,13 @@
         "token": "pasta",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-pasta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "pasta",
@@ -19389,6 +20418,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-keitto.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "keitto",
         "plural": "keitot",
@@ -19500,6 +20536,13 @@
         "token": "salaatti",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-salaatti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "salaatti",
@@ -19613,6 +20656,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hedelma.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "hedelmä",
         "plural": "hedelmät",
@@ -19724,6 +20774,13 @@
         "token": "omena",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-omena.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "omena",
@@ -19837,6 +20894,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-banaani.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "banaani",
         "plural": "banaanit",
@@ -19948,6 +21012,13 @@
         "token": "appelsiini",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-appelsiini.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "appelsiini",
@@ -20061,6 +21132,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-marja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "marja",
         "plural": "marjat",
@@ -20172,6 +21250,13 @@
         "token": "mansikka",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-mansikka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "mansikka",
@@ -20285,6 +21370,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vihannes.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vihannes",
         "plural": "vihannekset",
@@ -20396,6 +21488,13 @@
         "token": "tomaatti",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tomaatti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tomaatti",
@@ -20509,6 +21608,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kurkku.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kurkku",
         "plural": "kurkut",
@@ -20620,6 +21726,13 @@
         "token": "sipuli",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sipuli.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sipuli",
@@ -20733,6 +21846,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-porkkana.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "porkkana",
         "plural": "porkkanat",
@@ -20844,6 +21964,13 @@
         "token": "suola",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-suola.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "suola",
@@ -20957,6 +22084,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sokeri.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sokeri",
         "plural": "sokerit",
@@ -21068,6 +22202,13 @@
         "token": "pippuri",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-pippuri.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "pippuri",
@@ -21181,6 +22322,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-oljy.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "öljy",
         "plural": "öljyt",
@@ -21292,6 +22440,13 @@
         "token": "aamiainen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-aamiainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "aamiainen",
@@ -21405,6 +22560,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lounas.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lounas",
         "plural": "lounnaat",
@@ -21516,6 +22678,13 @@
         "token": "päivällinen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-paivallinen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "päivällinen",
@@ -21629,6 +22798,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-valipala.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "välipala",
         "plural": "välipalat",
@@ -21740,6 +22916,13 @@
         "token": "jälkiruoka",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-jalkiruoka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.51,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "jälkiruoka",
@@ -21853,6 +23036,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-nalka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "nälkä",
         "plural": "nälät",
@@ -21964,6 +23154,13 @@
         "token": "jano",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-jano.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "jano",
@@ -22077,6 +23274,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vaate.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vaate",
         "plural": "vaateet",
@@ -22188,6 +23392,13 @@
         "token": "paita",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-paita.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "paita",
@@ -22301,6 +23512,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-t-paita.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.42,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "T-paita",
         "plural": "T-paitat",
@@ -22412,6 +23630,13 @@
         "token": "housut",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-housut.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "—",
@@ -22525,6 +23750,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-farkut.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "—",
         "plural": "farkut",
@@ -22636,6 +23868,13 @@
         "token": "mekko",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-mekko.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "mekko",
@@ -22749,6 +23988,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hame.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "hame",
         "plural": "hameet",
@@ -22860,6 +24106,13 @@
         "token": "takki",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-takki.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "takki",
@@ -22973,6 +24226,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-pusero.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "pusero",
         "plural": "puserot",
@@ -23084,6 +24344,13 @@
         "token": "sukat",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sukat.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "—",
@@ -23197,6 +24464,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kengat.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "—",
         "plural": "kengät",
@@ -23308,6 +24582,13 @@
         "token": "saappaat",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-saappaat.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "—",
@@ -23421,6 +24702,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hattu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "hattu",
         "plural": "hatut",
@@ -23532,6 +24820,13 @@
         "token": "huivi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-huivi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "huivi",
@@ -23645,6 +24940,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hanskat.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "—",
         "plural": "hanskat",
@@ -23756,6 +25058,13 @@
         "token": "vyö",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-vyo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "vyö",
@@ -23869,6 +25178,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-punainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "punainen",
         "plural": "punaiset",
@@ -23980,6 +25296,13 @@
         "token": "sininen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sininen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sininen",
@@ -24093,6 +25416,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vihrea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vihreä",
         "plural": "vihreät",
@@ -24204,6 +25534,13 @@
         "token": "keltainen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-keltainen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "keltainen",
@@ -24317,6 +25654,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-musta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "musta",
         "plural": "mustat",
@@ -24428,6 +25772,13 @@
         "token": "valkoinen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-valkoinen.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "valkoinen",
@@ -24541,6 +25892,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-harmaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "harmaa",
         "plural": "harmaat",
@@ -24652,6 +26010,13 @@
         "token": "ruskea",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-ruskea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "ruskea",
@@ -24765,6 +26130,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-oranssi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "oranssi",
         "plural": "oranssit",
@@ -24876,6 +26248,13 @@
         "token": "violetti",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-violetti.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "violetti",
@@ -24989,6 +26368,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vaalea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vaalea",
         "plural": "vaaleat",
@@ -25100,6 +26486,13 @@
         "token": "tumma",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tumma.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tumma",
@@ -25213,6 +26606,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-uusi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "uusi",
         "plural": "uudet",
@@ -25324,6 +26724,13 @@
         "token": "vanha",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-vanha.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "vanha",
@@ -25437,6 +26844,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-keho.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "keho",
         "plural": "kehot",
@@ -25548,6 +26962,13 @@
         "token": "päässä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-paa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "pää",
@@ -25661,6 +27082,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hiukset.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "—",
         "plural": "hiukset",
@@ -25772,6 +27200,13 @@
         "token": "kasvot",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kasvot.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "—",
@@ -25885,6 +27320,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-silma.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "silmä",
         "plural": "silmät",
@@ -25996,6 +27438,13 @@
         "token": "korva",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-korva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "korva",
@@ -26109,6 +27558,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-nena.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "nenä",
         "plural": "nenät",
@@ -26220,6 +27676,13 @@
         "token": "suu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-suu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "suu",
@@ -26333,6 +27796,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hammas.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "hammas",
         "plural": "hampaat",
@@ -26444,6 +27914,13 @@
         "token": "kaula",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kaula.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kaula",
@@ -26557,6 +28034,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-olkapaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "olkapää",
         "plural": "olkapäät",
@@ -26668,6 +28152,13 @@
         "token": "käsi",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kasi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "käsi",
@@ -26781,6 +28272,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sormi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sormi",
         "plural": "sormet",
@@ -26892,6 +28390,13 @@
         "token": "selkä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-selka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "selkä",
@@ -27005,6 +28510,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vatsa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vatsa",
         "plural": "vatsat",
@@ -27116,6 +28628,13 @@
         "token": "jalka",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-jalka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "jalka",
@@ -27229,6 +28748,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-polvi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "polvi",
         "plural": "polvet",
@@ -27340,6 +28866,13 @@
         "token": "sydän",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sydan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sydän",
@@ -27453,6 +28986,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-veri.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "veri",
         "plural": "veret",
@@ -27564,6 +29104,13 @@
         "token": "iho",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-iho.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "iho",
@@ -27677,6 +29224,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-terveys.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "terveys",
         "plural": "terveydet",
@@ -27788,6 +29342,13 @@
         "token": "sairaus",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sairaus.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sairaus",
@@ -27901,6 +29462,13 @@
         "source": "workbook",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-laakari.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.2,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lääkäri",
         "plural": "lääkärit",
@@ -28012,6 +29580,13 @@
         "token": "hoitaja",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-hoitaja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "hoitaja",
@@ -28125,6 +29700,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sairaala.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sairaala",
         "plural": "sairaalat",
@@ -28236,6 +29818,13 @@
         "token": "apteekki",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-apteekki.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "apteekki",
@@ -28349,6 +29938,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-laake.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lääke",
         "plural": "lääkeet",
@@ -28460,6 +30056,13 @@
         "token": "kipu",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kipu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kipu",
@@ -28573,6 +30176,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kuume.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "kuume",
         "plural": "kuumeet",
@@ -28684,6 +30294,13 @@
         "token": "flunssa",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-flunssa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "flunssa",
@@ -28797,6 +30414,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-yska.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "yskä",
         "plural": "yskät",
@@ -28908,6 +30532,13 @@
         "token": "allergia",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-allergia.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "allergia",
@@ -29021,6 +30652,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tehda.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 2,
@@ -29077,6 +30715,13 @@
         "token": "Menen",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-menna.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29135,6 +30780,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lahtea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -29191,6 +30843,13 @@
         "token": "saavun",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-saapua.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29249,6 +30908,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kayda.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 2,
@@ -29305,6 +30971,13 @@
         "token": "antaa",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-antaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29363,6 +31036,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ottaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -29419,6 +31099,13 @@
         "token": "saada",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-saada.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29477,6 +31164,13 @@
         "source": "workbook",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-voida.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 2,
@@ -29533,6 +31227,13 @@
         "token": "osaan",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-osata.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29591,6 +31292,13 @@
         "source": "workbook",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-pitaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -29647,6 +31355,13 @@
         "token": "tykään",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tykata.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29705,6 +31420,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-rakastaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -29761,6 +31483,13 @@
         "token": "näen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-nahda.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29819,6 +31548,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-katsoa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -29875,6 +31611,13 @@
         "token": "kuulen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kuulla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -29933,6 +31676,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kuunnella.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 3,
@@ -29989,6 +31739,13 @@
         "token": "luen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-lukea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30047,6 +31804,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-kirjoittaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.46,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -30103,6 +31867,13 @@
         "token": "opin",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-oppia.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30161,6 +31932,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tyoskennella.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 3,
@@ -30217,6 +31995,13 @@
         "token": "soitan",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-soittaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30275,6 +32060,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-pelata.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 4,
@@ -30331,6 +32123,13 @@
         "token": "leikin",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-leikkia.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30389,6 +32188,13 @@
         "source": "workbook",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ostaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -30445,6 +32251,13 @@
         "token": "myyn",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-myyda.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30503,6 +32316,13 @@
         "source": "workbook",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-maksaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -30559,6 +32379,13 @@
         "token": "etsin",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-etsia.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30617,6 +32444,13 @@
         "source": "manual",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-loytaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -30673,6 +32507,13 @@
         "token": "käytän",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kayttaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30731,6 +32572,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-avata.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 4,
@@ -30787,6 +32635,13 @@
         "token": "suljen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sulkea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30845,6 +32700,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-aloittaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -30901,6 +32763,13 @@
         "token": "lopetan",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-lopettaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -30959,6 +32828,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-odottaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -31015,6 +32891,13 @@
         "token": "auttaa",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-auttaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -31073,6 +32956,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-unohtaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -31129,6 +33019,13 @@
         "token": "ymmärrä",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-ymmartaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -31187,6 +33084,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tietaa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -31243,6 +33147,13 @@
         "token": "tunnen",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tuntea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.74,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -31301,6 +33212,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ajatella.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 3,
@@ -31357,6 +33275,13 @@
         "token": "Uskon",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-uskoa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -31415,6 +33340,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-nauraa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -31471,6 +33403,13 @@
         "token": "itken",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-itkea.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": null,
       "verb": {
@@ -31529,6 +33468,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-hymyilla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 3,
@@ -31585,6 +33531,13 @@
         "token": "tie",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tie.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tie",
@@ -31698,6 +33651,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-silta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "silta",
         "plural": "sillat",
@@ -31809,6 +33769,13 @@
         "token": "asema",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-asema.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "asema",
@@ -31922,6 +33889,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-rautatieasema.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.51,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "rautatieasema",
         "plural": "rautatieasemat",
@@ -32033,6 +34007,13 @@
         "token": "bussipysäkki",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-bussipysakki.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.46,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "bussipysäkki",
@@ -32146,6 +34127,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lentokentta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lentokenttä",
         "plural": "lentokenttät",
@@ -32257,6 +34245,13 @@
         "token": "satama",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-satama.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "satama",
@@ -32370,6 +34365,13 @@
         "source": "manual",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-bussi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "bussi",
         "plural": "bussit",
@@ -32481,6 +34483,13 @@
         "token": "Juna",
         "source": "workbook",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-juna.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "juna",
@@ -32594,6 +34603,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-raitiovaunu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.8,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "raitiovaunu",
         "plural": "raitiovaunut",
@@ -32705,6 +34721,13 @@
         "token": "metro",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-metro.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "metro",
@@ -32818,6 +34841,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-taksi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "taksi",
         "plural": "taksit",
@@ -32929,6 +34959,13 @@
         "token": "polkupyörä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-polkupyora.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.25,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "polkupyörä",
@@ -33042,6 +35079,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lentokone.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lentokone",
         "plural": "lentokoneet",
@@ -33153,6 +35197,13 @@
         "token": "laiva",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-laiva.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "laiva",
@@ -33266,6 +35317,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-vene.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "vene",
         "plural": "veneet",
@@ -33377,6 +35435,13 @@
         "token": "lippu",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-lippu.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "lippu",
@@ -33490,6 +35555,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-matka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "matka",
         "plural": "matkat",
@@ -33601,6 +35673,13 @@
         "token": "kartta",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kartta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kartta",
@@ -33714,6 +35793,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-matkustaja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "matkustaja",
         "plural": "matkustajat",
@@ -33825,6 +35911,13 @@
         "token": "kuljettaja",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kuljettaja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kuljettaja",
@@ -33938,6 +36031,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-liikenne.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "liikenne",
         "plural": "liikenneet",
@@ -34049,6 +36149,13 @@
         "token": "liikennevalo",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-liikennevalo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.34,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "liikennevalo",
@@ -34162,6 +36269,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-risteys.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.46,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "risteys",
         "plural": "risteykset",
@@ -34273,6 +36387,13 @@
         "token": "keskustaan",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-keskusta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "keskusta",
@@ -34386,6 +36507,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-lahella.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.66,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "lähellä",
         "plural": "—",
@@ -34497,6 +36625,13 @@
         "token": "kaukana",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kaukana.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kaukana",
@@ -34610,6 +36745,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-suoraan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "suoraan",
         "plural": "—",
@@ -34721,6 +36863,13 @@
         "token": "vasemmalle",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-vasemmalle.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.51,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "vasemmalle",
@@ -34834,6 +36983,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-oikealle.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.15,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "oikealle",
         "plural": "—",
@@ -34945,6 +37101,13 @@
         "token": "Minä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-mina.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "minä",
@@ -35058,6 +37221,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-sina.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "sinä",
         "plural": "—",
@@ -35169,6 +37339,13 @@
         "token": "Hän",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-han.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.6,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "hän",
@@ -35282,6 +37459,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-me.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "me",
         "plural": "—",
@@ -35393,6 +37577,13 @@
         "token": "teitä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-te.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.31,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "te",
@@ -35506,6 +37697,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-he.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "he",
         "plural": "—",
@@ -35617,6 +37815,13 @@
         "token": "tämä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tama.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tämä",
@@ -35730,6 +37935,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tuo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.26,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "tuo",
         "plural": "—",
@@ -35841,6 +38053,13 @@
         "token": "se",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-se.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "se",
@@ -35954,6 +38173,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-mika.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "mikä",
         "plural": "—",
@@ -36065,6 +38291,13 @@
         "token": "kuka",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kuka.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kuka",
@@ -36178,6 +38411,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-missa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "missä",
         "plural": "—",
@@ -36289,6 +38529,13 @@
         "token": "Mistä",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-mista.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.1,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "mistä",
@@ -36402,6 +38649,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-mihin.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "mihin",
         "plural": "—",
@@ -36513,6 +38767,13 @@
         "token": "Milloin",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-milloin.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.06,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "milloin",
@@ -36626,6 +38887,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-miksi.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "miksi",
         "plural": "—",
@@ -36737,6 +39005,13 @@
         "token": "Miten",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-miten.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "miten",
@@ -36850,6 +39125,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ei.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
+      },
       "number": null,
       "verb": {
         "verbType": 1,
@@ -36906,6 +39188,13 @@
         "token": "kyllä",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kylla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kyllä",
@@ -37019,6 +39308,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-joo.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.26,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "joo",
         "plural": "—",
@@ -37130,6 +39426,13 @@
         "token": "myös",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-myos.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.91,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "myös",
@@ -37243,6 +39546,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-taalla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.7,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "täällä",
         "plural": "—",
@@ -37354,6 +39664,13 @@
         "token": "tuolla",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-tuolla.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "tuolla",
@@ -37467,6 +39784,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-siella.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "siellä",
         "plural": "—",
@@ -37578,6 +39902,13 @@
         "token": "ylös",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-ylos.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "ylös",
@@ -37691,6 +40022,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-alas.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.82,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "alas",
         "plural": "—",
@@ -37802,6 +40140,13 @@
         "token": "sisään",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-sisaan.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "sisään",
@@ -37915,6 +40260,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ulos.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.96,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ulos",
         "plural": "—",
@@ -38026,6 +40378,13 @@
         "token": "pois",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-pois.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "pois",
@@ -38139,6 +40498,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-takaisin.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.3,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "takaisin",
         "plural": "—",
@@ -38250,6 +40616,13 @@
         "token": "kanssa",
         "source": "template",
         "reviewStatus": "auto-derived"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-kanssa.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.86,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "kanssa",
@@ -38363,6 +40736,13 @@
         "source": "sentence",
         "reviewStatus": "human-reviewed"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-ja.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.65,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "ja",
         "plural": "—",
@@ -38475,6 +40855,13 @@
         "source": "template",
         "reviewStatus": "auto-derived"
       },
+      "audio": {
+        "path": "assets/audio/words/xw-tai.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 0.6,
+        "reviewStatus": "pending"
+      },
       "number": {
         "singular": "tai",
         "plural": "—",
@@ -38586,6 +40973,13 @@
         "token": "mutta",
         "source": "sentence",
         "reviewStatus": "human-reviewed"
+      },
+      "audio": {
+        "path": "assets/audio/words/xw-mutta.mp3",
+        "source": "tts",
+        "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+        "durationSec": 1.01,
+        "reviewStatus": "pending"
       },
       "number": {
         "singular": "mutta",

@@ -1,0 +1,3432 @@
+{
+  "voice": "fi-FI-Chirp3-HD-Leda",
+  "languageCode": "fi-FI",
+  "speakingRate": 0.9,
+  "ssmlKinds": [
+    "example",
+    "sentence"
+  ],
+  "generatedAt": "2026-12-08T22:46:01+0800",
+  "clips": [
+    {
+      "kind": "word",
+      "id": "talo",
+      "cefr": "A1",
+      "text": "talo",
+      "ssml": false,
+      "path": "assets/audio/words/talo.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "kauppa",
+      "cefr": "A1",
+      "text": "kauppa",
+      "ssml": false,
+      "path": "assets/audio/words/kauppa.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "katu",
+      "cefr": "A1",
+      "text": "katu",
+      "ssml": false,
+      "path": "assets/audio/words/katu.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "kirja",
+      "cefr": "A1",
+      "text": "kirja",
+      "ssml": false,
+      "path": "assets/audio/words/kirja.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "auto",
+      "cefr": "A1",
+      "text": "auto",
+      "ssml": false,
+      "path": "assets/audio/words/auto.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "vesi",
+      "cefr": "A1",
+      "text": "vesi",
+      "ssml": false,
+      "path": "assets/audio/words/vesi.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "kahvi",
+      "cefr": "A1",
+      "text": "kahvi",
+      "ssml": false,
+      "path": "assets/audio/words/kahvi.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "maito",
+      "cefr": "A1",
+      "text": "maito",
+      "ssml": false,
+      "path": "assets/audio/words/maito.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "leipa",
+      "cefr": "A1",
+      "text": "leipä",
+      "ssml": false,
+      "path": "assets/audio/words/leipa.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "ruoka",
+      "cefr": "A1",
+      "text": "ruoka",
+      "ssml": false,
+      "path": "assets/audio/words/ruoka.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "olla",
+      "cefr": "A1",
+      "text": "olla",
+      "ssml": false,
+      "path": "assets/audio/words/olla.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "puhua",
+      "cefr": "A1",
+      "text": "puhua",
+      "ssml": false,
+      "path": "assets/audio/words/puhua.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "syoda",
+      "cefr": "A1",
+      "text": "syödä",
+      "ssml": false,
+      "path": "assets/audio/words/syoda.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "tulla",
+      "cefr": "A1",
+      "text": "tulla",
+      "ssml": false,
+      "path": "assets/audio/words/tulla.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "haluta",
+      "cefr": "A1",
+      "text": "haluta",
+      "ssml": false,
+      "path": "assets/audio/words/haluta.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aiti",
+      "cefr": "A1",
+      "text": "äiti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aiti.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-isa",
+      "cefr": "A1",
+      "text": "isä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-isa.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vanhempi",
+      "cefr": "A1",
+      "text": "vanhempi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vanhempi.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lapsi",
+      "cefr": "A1",
+      "text": "lapsi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lapsi.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-poika",
+      "cefr": "A1",
+      "text": "poika",
+      "ssml": false,
+      "path": "assets/audio/words/xw-poika.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tytto",
+      "cefr": "A1",
+      "text": "tyttö",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tytto.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-veli",
+      "cefr": "A1",
+      "text": "veli",
+      "ssml": false,
+      "path": "assets/audio/words/xw-veli.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sisko",
+      "cefr": "A1",
+      "text": "sisko",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sisko.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mies",
+      "cefr": "A1",
+      "text": "mies",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mies.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nainen",
+      "cefr": "A1",
+      "text": "nainen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nainen.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-naapuri",
+      "cefr": "A1",
+      "text": "naapuri",
+      "ssml": false,
+      "path": "assets/audio/words/xw-naapuri.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-isoaiti",
+      "cefr": "A1",
+      "text": "isoäiti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-isoaiti.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-isoisa",
+      "cefr": "A1",
+      "text": "isoisä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-isoisa.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-serkku",
+      "cefr": "A1",
+      "text": "serkku",
+      "ssml": false,
+      "path": "assets/audio/words/xw-serkku.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vauva",
+      "cefr": "A1",
+      "text": "vauva",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vauva.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aikuinen",
+      "cefr": "A1",
+      "text": "aikuinen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aikuinen.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nuori",
+      "cefr": "A1",
+      "text": "nuori",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nuori.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nimi",
+      "cefr": "A1",
+      "text": "nimi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nimi.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-etunimi",
+      "cefr": "A1",
+      "text": "etunimi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-etunimi.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sukunimi",
+      "cefr": "A1",
+      "text": "sukunimi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sukunimi.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ika",
+      "cefr": "A1",
+      "text": "ikä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ika.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-syntymapaiva",
+      "cefr": "A1",
+      "text": "syntymäpäivä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-syntymapaiva.mp3",
+      "durationSec": 1.56,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-osoite",
+      "cefr": "A1",
+      "text": "osoite",
+      "ssml": false,
+      "path": "assets/audio/words/xw-osoite.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-puhelin",
+      "cefr": "A1",
+      "text": "puhelin",
+      "ssml": false,
+      "path": "assets/audio/words/xw-puhelin.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-puhelinnumero",
+      "cefr": "A1",
+      "text": "puhelinnumero",
+      "ssml": false,
+      "path": "assets/audio/words/xw-puhelinnumero.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sahkoposti",
+      "cefr": "A1",
+      "text": "sähköposti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sahkoposti.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-maa",
+      "cefr": "A1",
+      "text": "maa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-maa.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-suomi",
+      "cefr": "A1",
+      "text": "suomi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-suomi.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-englanti",
+      "cefr": "A1",
+      "text": "englanti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-englanti.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kiina",
+      "cefr": "A1",
+      "text": "kiina",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kiina.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kansalaisuus",
+      "cefr": "A1",
+      "text": "kansalaisuus",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kansalaisuus.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-paiva",
+      "cefr": "A1",
+      "text": "päivä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-paiva.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-viikko",
+      "cefr": "A1",
+      "text": "viikko",
+      "ssml": false,
+      "path": "assets/audio/words/xw-viikko.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuukausi",
+      "cefr": "A1",
+      "text": "kuukausi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuukausi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tunti",
+      "cefr": "A1",
+      "text": "tunti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tunti.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-minuutti",
+      "cefr": "A1",
+      "text": "minuutti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-minuutti.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sekunti",
+      "cefr": "A1",
+      "text": "sekunti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sekunti.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aamu",
+      "cefr": "A1",
+      "text": "aamu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aamu.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aamupaiva",
+      "cefr": "A1",
+      "text": "aamupäivä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aamupaiva.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-iltapaiva",
+      "cefr": "A1",
+      "text": "iltapäivä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-iltapaiva.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ilta",
+      "cefr": "A1",
+      "text": "ilta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ilta.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-yo",
+      "cefr": "A1",
+      "text": "yö",
+      "ssml": false,
+      "path": "assets/audio/words/xw-yo.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-maanantai",
+      "cefr": "A1",
+      "text": "maanantai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-maanantai.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tiistai",
+      "cefr": "A1",
+      "text": "tiistai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tiistai.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keskiviikko",
+      "cefr": "A1",
+      "text": "keskiviikko",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keskiviikko.mp3",
+      "durationSec": 1.61,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-torstai",
+      "cefr": "A1",
+      "text": "torstai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-torstai.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-perjantai",
+      "cefr": "A1",
+      "text": "perjantai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-perjantai.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lauantai",
+      "cefr": "A1",
+      "text": "lauantai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lauantai.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sunnuntai",
+      "cefr": "A1",
+      "text": "sunnuntai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sunnuntai.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tammikuu",
+      "cefr": "A1",
+      "text": "tammikuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tammikuu.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-helmikuu",
+      "cefr": "A1",
+      "text": "helmikuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-helmikuu.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-maaliskuu",
+      "cefr": "A1",
+      "text": "maaliskuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-maaliskuu.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-huhtikuu",
+      "cefr": "A1",
+      "text": "huhtikuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-huhtikuu.mp3",
+      "durationSec": 1.56,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-toukokuu",
+      "cefr": "A1",
+      "text": "toukokuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-toukokuu.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kesakuu",
+      "cefr": "A1",
+      "text": "kesäkuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kesakuu.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-heinakuu",
+      "cefr": "A1",
+      "text": "heinäkuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-heinakuu.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-elokuu",
+      "cefr": "A1",
+      "text": "elokuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-elokuu.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-syyskuu",
+      "cefr": "A1",
+      "text": "syyskuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-syyskuu.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lokakuu",
+      "cefr": "A1",
+      "text": "lokakuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lokakuu.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-marraskuu",
+      "cefr": "A1",
+      "text": "marraskuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-marraskuu.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-joulukuu",
+      "cefr": "A1",
+      "text": "joulukuu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-joulukuu.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nolla",
+      "cefr": "A1",
+      "text": "nolla",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nolla.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-yksi",
+      "cefr": "A1",
+      "text": "yksi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-yksi.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaksi",
+      "cefr": "A1",
+      "text": "kaksi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaksi.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kolme",
+      "cefr": "A1",
+      "text": "kolme",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kolme.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nelja",
+      "cefr": "A1",
+      "text": "neljä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nelja.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-viisi",
+      "cefr": "A1",
+      "text": "viisi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-viisi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuusi",
+      "cefr": "A1",
+      "text": "kuusi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuusi.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-seitseman",
+      "cefr": "A1",
+      "text": "seitsemän",
+      "ssml": false,
+      "path": "assets/audio/words/xw-seitseman.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kahdeksan",
+      "cefr": "A1",
+      "text": "kahdeksan",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kahdeksan.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-yhdeksan",
+      "cefr": "A1",
+      "text": "yhdeksän",
+      "ssml": false,
+      "path": "assets/audio/words/xw-yhdeksan.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kymmenen",
+      "cefr": "A1",
+      "text": "kymmenen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kymmenen.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-yksitoista",
+      "cefr": "A1",
+      "text": "yksitoista",
+      "ssml": false,
+      "path": "assets/audio/words/xw-yksitoista.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaksitoista",
+      "cefr": "A1",
+      "text": "kaksitoista",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaksitoista.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kolmetoista",
+      "cefr": "A1",
+      "text": "kolmetoista",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kolmetoista.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-neljatoista",
+      "cefr": "A1",
+      "text": "neljätoista",
+      "ssml": false,
+      "path": "assets/audio/words/xw-neljatoista.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-viisitoista",
+      "cefr": "A1",
+      "text": "viisitoista",
+      "ssml": false,
+      "path": "assets/audio/words/xw-viisitoista.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaksikymmenta",
+      "cefr": "A1",
+      "text": "kaksikymmentä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaksikymmenta.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kolmekymmenta",
+      "cefr": "A1",
+      "text": "kolmekymmentä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kolmekymmenta.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sata",
+      "cefr": "A1",
+      "text": "sata",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sata.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tuhat",
+      "cefr": "A1",
+      "text": "tuhat",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tuhat.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-miljoona",
+      "cefr": "A1",
+      "text": "miljoona",
+      "ssml": false,
+      "path": "assets/audio/words/xw-miljoona.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ensimmainen",
+      "cefr": "A1",
+      "text": "ensimmäinen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ensimmainen.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-toinen",
+      "cefr": "A1",
+      "text": "toinen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-toinen.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kolmas",
+      "cefr": "A1",
+      "text": "kolmas",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kolmas.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-monta",
+      "cefr": "A1",
+      "text": "monta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-monta.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-paljon",
+      "cefr": "A1",
+      "text": "paljon",
+      "ssml": false,
+      "path": "assets/audio/words/xw-paljon.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vahan",
+      "cefr": "A1",
+      "text": "vähän",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vahan.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaikki",
+      "cefr": "A1",
+      "text": "kaikki",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaikki.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-jokainen",
+      "cefr": "A1",
+      "text": "jokainen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-jokainen.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-puoli",
+      "cefr": "A1",
+      "text": "puoli",
+      "ssml": false,
+      "path": "assets/audio/words/xw-puoli.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-koti",
+      "cefr": "A1",
+      "text": "koti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-koti.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-asunto",
+      "cefr": "A1",
+      "text": "asunto",
+      "ssml": false,
+      "path": "assets/audio/words/xw-asunto.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-huone",
+      "cefr": "A1",
+      "text": "huone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-huone.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keittio",
+      "cefr": "A1",
+      "text": "keittiö",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keittio.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-olohuone",
+      "cefr": "A1",
+      "text": "olohuone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-olohuone.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-makuuhuone",
+      "cefr": "A1",
+      "text": "makuuhuone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-makuuhuone.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kylpyhuone",
+      "cefr": "A1",
+      "text": "kylpyhuone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kylpyhuone.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-wc",
+      "cefr": "A1",
+      "text": "WC",
+      "ssml": false,
+      "path": "assets/audio/words/xw-wc.mp3",
+      "durationSec": 1.61,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ovi",
+      "cefr": "A1",
+      "text": "ovi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ovi.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ikkuna",
+      "cefr": "A1",
+      "text": "ikkuna",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ikkuna.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-seina",
+      "cefr": "A1",
+      "text": "seinä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-seina.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lattia",
+      "cefr": "A1",
+      "text": "lattia",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lattia.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-katto",
+      "cefr": "A1",
+      "text": "katto",
+      "ssml": false,
+      "path": "assets/audio/words/xw-katto.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-poyta",
+      "cefr": "A1",
+      "text": "pöytä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-poyta.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tuoli",
+      "cefr": "A1",
+      "text": "tuoli",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tuoli.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sohva",
+      "cefr": "A1",
+      "text": "sohva",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sohva.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sanky",
+      "cefr": "A1",
+      "text": "sänky",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sanky.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaappi",
+      "cefr": "A1",
+      "text": "kaappi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaappi.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hylly",
+      "cefr": "A1",
+      "text": "hylly",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hylly.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lamppu",
+      "cefr": "A1",
+      "text": "lamppu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lamppu.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-avain",
+      "cefr": "A1",
+      "text": "avain",
+      "ssml": false,
+      "path": "assets/audio/words/xw-avain.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-matto",
+      "cefr": "A1",
+      "text": "matto",
+      "ssml": false,
+      "path": "assets/audio/words/xw-matto.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-verho",
+      "cefr": "A1",
+      "text": "verho",
+      "ssml": false,
+      "path": "assets/audio/words/xw-verho.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-peili",
+      "cefr": "A1",
+      "text": "peili",
+      "ssml": false,
+      "path": "assets/audio/words/xw-peili.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-jaakaappi",
+      "cefr": "A1",
+      "text": "jääkaappi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-jaakaappi.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-liesi",
+      "cefr": "A1",
+      "text": "liesi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-liesi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pesukone",
+      "cefr": "A1",
+      "text": "pesukone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pesukone.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-suihku",
+      "cefr": "A1",
+      "text": "suihku",
+      "ssml": false,
+      "path": "assets/audio/words/xw-suihku.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vuokra",
+      "cefr": "A1",
+      "text": "vuokra",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vuokra.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-juoma",
+      "cefr": "A1",
+      "text": "juoma",
+      "ssml": false,
+      "path": "assets/audio/words/xw-juoma.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tee",
+      "cefr": "A1",
+      "text": "tee",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tee.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mehu",
+      "cefr": "A1",
+      "text": "mehu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mehu.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-voi",
+      "cefr": "A1",
+      "text": "voi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-voi.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-juusto",
+      "cefr": "A1",
+      "text": "juusto",
+      "ssml": false,
+      "path": "assets/audio/words/xw-juusto.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-muna",
+      "cefr": "A1",
+      "text": "muna",
+      "ssml": false,
+      "path": "assets/audio/words/xw-muna.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-liha",
+      "cefr": "A1",
+      "text": "liha",
+      "ssml": false,
+      "path": "assets/audio/words/xw-liha.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kala",
+      "cefr": "A1",
+      "text": "kala",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kala.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kana",
+      "cefr": "A1",
+      "text": "kana",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kana.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-riisi",
+      "cefr": "A1",
+      "text": "riisi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-riisi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-peruna",
+      "cefr": "A1",
+      "text": "peruna",
+      "ssml": false,
+      "path": "assets/audio/words/xw-peruna.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pasta",
+      "cefr": "A1",
+      "text": "pasta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pasta.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keitto",
+      "cefr": "A1",
+      "text": "keitto",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keitto.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-salaatti",
+      "cefr": "A1",
+      "text": "salaatti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-salaatti.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hedelma",
+      "cefr": "A1",
+      "text": "hedelmä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hedelma.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-omena",
+      "cefr": "A1",
+      "text": "omena",
+      "ssml": false,
+      "path": "assets/audio/words/xw-omena.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-banaani",
+      "cefr": "A1",
+      "text": "banaani",
+      "ssml": false,
+      "path": "assets/audio/words/xw-banaani.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-appelsiini",
+      "cefr": "A1",
+      "text": "appelsiini",
+      "ssml": false,
+      "path": "assets/audio/words/xw-appelsiini.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-marja",
+      "cefr": "A1",
+      "text": "marja",
+      "ssml": false,
+      "path": "assets/audio/words/xw-marja.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mansikka",
+      "cefr": "A1",
+      "text": "mansikka",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mansikka.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vihannes",
+      "cefr": "A1",
+      "text": "vihannes",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vihannes.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tomaatti",
+      "cefr": "A1",
+      "text": "tomaatti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tomaatti.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kurkku",
+      "cefr": "A1",
+      "text": "kurkku",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kurkku.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sipuli",
+      "cefr": "A1",
+      "text": "sipuli",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sipuli.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-porkkana",
+      "cefr": "A1",
+      "text": "porkkana",
+      "ssml": false,
+      "path": "assets/audio/words/xw-porkkana.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-suola",
+      "cefr": "A1",
+      "text": "suola",
+      "ssml": false,
+      "path": "assets/audio/words/xw-suola.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sokeri",
+      "cefr": "A1",
+      "text": "sokeri",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sokeri.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pippuri",
+      "cefr": "A1",
+      "text": "pippuri",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pippuri.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-oljy",
+      "cefr": "A1",
+      "text": "öljy",
+      "ssml": false,
+      "path": "assets/audio/words/xw-oljy.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aamiainen",
+      "cefr": "A1",
+      "text": "aamiainen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aamiainen.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lounas",
+      "cefr": "A1",
+      "text": "lounas",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lounas.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-paivallinen",
+      "cefr": "A1",
+      "text": "päivällinen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-paivallinen.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-valipala",
+      "cefr": "A1",
+      "text": "välipala",
+      "ssml": false,
+      "path": "assets/audio/words/xw-valipala.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-jalkiruoka",
+      "cefr": "A1",
+      "text": "jälkiruoka",
+      "ssml": false,
+      "path": "assets/audio/words/xw-jalkiruoka.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nalka",
+      "cefr": "A1",
+      "text": "nälkä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nalka.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-jano",
+      "cefr": "A1",
+      "text": "jano",
+      "ssml": false,
+      "path": "assets/audio/words/xw-jano.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vaate",
+      "cefr": "A1",
+      "text": "vaate",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vaate.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-paita",
+      "cefr": "A1",
+      "text": "paita",
+      "ssml": false,
+      "path": "assets/audio/words/xw-paita.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-t-paita",
+      "cefr": "A1",
+      "text": "T-paita",
+      "ssml": false,
+      "path": "assets/audio/words/xw-t-paita.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-housut",
+      "cefr": "A1",
+      "text": "housut",
+      "ssml": false,
+      "path": "assets/audio/words/xw-housut.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-farkut",
+      "cefr": "A1",
+      "text": "farkut",
+      "ssml": false,
+      "path": "assets/audio/words/xw-farkut.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mekko",
+      "cefr": "A1",
+      "text": "mekko",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mekko.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hame",
+      "cefr": "A1",
+      "text": "hame",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hame.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-takki",
+      "cefr": "A1",
+      "text": "takki",
+      "ssml": false,
+      "path": "assets/audio/words/xw-takki.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pusero",
+      "cefr": "A1",
+      "text": "pusero",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pusero.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sukat",
+      "cefr": "A1",
+      "text": "sukat",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sukat.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kengat",
+      "cefr": "A1",
+      "text": "kengät",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kengat.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-saappaat",
+      "cefr": "A1",
+      "text": "saappaat",
+      "ssml": false,
+      "path": "assets/audio/words/xw-saappaat.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hattu",
+      "cefr": "A1",
+      "text": "hattu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hattu.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-huivi",
+      "cefr": "A1",
+      "text": "huivi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-huivi.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hanskat",
+      "cefr": "A1",
+      "text": "hanskat",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hanskat.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vyo",
+      "cefr": "A1",
+      "text": "vyö",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vyo.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-punainen",
+      "cefr": "A1",
+      "text": "punainen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-punainen.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sininen",
+      "cefr": "A1",
+      "text": "sininen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sininen.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vihrea",
+      "cefr": "A1",
+      "text": "vihreä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vihrea.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keltainen",
+      "cefr": "A1",
+      "text": "keltainen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keltainen.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-musta",
+      "cefr": "A1",
+      "text": "musta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-musta.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-valkoinen",
+      "cefr": "A1",
+      "text": "valkoinen",
+      "ssml": false,
+      "path": "assets/audio/words/xw-valkoinen.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-harmaa",
+      "cefr": "A1",
+      "text": "harmaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-harmaa.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ruskea",
+      "cefr": "A1",
+      "text": "ruskea",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ruskea.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-oranssi",
+      "cefr": "A1",
+      "text": "oranssi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-oranssi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-violetti",
+      "cefr": "A1",
+      "text": "violetti",
+      "ssml": false,
+      "path": "assets/audio/words/xw-violetti.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vaalea",
+      "cefr": "A1",
+      "text": "vaalea",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vaalea.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tumma",
+      "cefr": "A1",
+      "text": "tumma",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tumma.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-uusi",
+      "cefr": "A1",
+      "text": "uusi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-uusi.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vanha",
+      "cefr": "A1",
+      "text": "vanha",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vanha.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keho",
+      "cefr": "A1",
+      "text": "keho",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keho.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-paa",
+      "cefr": "A1",
+      "text": "pää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-paa.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hiukset",
+      "cefr": "A1",
+      "text": "hiukset",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hiukset.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kasvot",
+      "cefr": "A1",
+      "text": "kasvot",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kasvot.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-silma",
+      "cefr": "A1",
+      "text": "silmä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-silma.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-korva",
+      "cefr": "A1",
+      "text": "korva",
+      "ssml": false,
+      "path": "assets/audio/words/xw-korva.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nena",
+      "cefr": "A1",
+      "text": "nenä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nena.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-suu",
+      "cefr": "A1",
+      "text": "suu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-suu.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hammas",
+      "cefr": "A1",
+      "text": "hammas",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hammas.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaula",
+      "cefr": "A1",
+      "text": "kaula",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaula.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-olkapaa",
+      "cefr": "A1",
+      "text": "olkapää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-olkapaa.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kasi",
+      "cefr": "A1",
+      "text": "käsi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kasi.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sormi",
+      "cefr": "A1",
+      "text": "sormi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sormi.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-selka",
+      "cefr": "A1",
+      "text": "selkä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-selka.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vatsa",
+      "cefr": "A1",
+      "text": "vatsa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vatsa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-jalka",
+      "cefr": "A1",
+      "text": "jalka",
+      "ssml": false,
+      "path": "assets/audio/words/xw-jalka.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-polvi",
+      "cefr": "A1",
+      "text": "polvi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-polvi.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sydan",
+      "cefr": "A1",
+      "text": "sydän",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sydan.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-veri",
+      "cefr": "A1",
+      "text": "veri",
+      "ssml": false,
+      "path": "assets/audio/words/xw-veri.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-iho",
+      "cefr": "A1",
+      "text": "iho",
+      "ssml": false,
+      "path": "assets/audio/words/xw-iho.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-terveys",
+      "cefr": "A1",
+      "text": "terveys",
+      "ssml": false,
+      "path": "assets/audio/words/xw-terveys.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sairaus",
+      "cefr": "A1",
+      "text": "sairaus",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sairaus.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-laakari",
+      "cefr": "A1",
+      "text": "lääkäri",
+      "ssml": false,
+      "path": "assets/audio/words/xw-laakari.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hoitaja",
+      "cefr": "A1",
+      "text": "hoitaja",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hoitaja.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sairaala",
+      "cefr": "A1",
+      "text": "sairaala",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sairaala.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-apteekki",
+      "cefr": "A1",
+      "text": "apteekki",
+      "ssml": false,
+      "path": "assets/audio/words/xw-apteekki.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-laake",
+      "cefr": "A1",
+      "text": "lääke",
+      "ssml": false,
+      "path": "assets/audio/words/xw-laake.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kipu",
+      "cefr": "A1",
+      "text": "kipu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kipu.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuume",
+      "cefr": "A1",
+      "text": "kuume",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuume.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-flunssa",
+      "cefr": "A1",
+      "text": "flunssa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-flunssa.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-yska",
+      "cefr": "A1",
+      "text": "yskä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-yska.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-allergia",
+      "cefr": "A1",
+      "text": "allergia",
+      "ssml": false,
+      "path": "assets/audio/words/xw-allergia.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tehda",
+      "cefr": "A1",
+      "text": "tehdä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tehda.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-menna",
+      "cefr": "A1",
+      "text": "mennä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-menna.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lahtea",
+      "cefr": "A1",
+      "text": "lähteä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lahtea.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-saapua",
+      "cefr": "A1",
+      "text": "saapua",
+      "ssml": false,
+      "path": "assets/audio/words/xw-saapua.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kayda",
+      "cefr": "A1",
+      "text": "käydä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kayda.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-antaa",
+      "cefr": "A1",
+      "text": "antaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-antaa.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ottaa",
+      "cefr": "A1",
+      "text": "ottaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ottaa.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-saada",
+      "cefr": "A1",
+      "text": "saada",
+      "ssml": false,
+      "path": "assets/audio/words/xw-saada.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-voida",
+      "cefr": "A1",
+      "text": "voida",
+      "ssml": false,
+      "path": "assets/audio/words/xw-voida.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-osata",
+      "cefr": "A1",
+      "text": "osata",
+      "ssml": false,
+      "path": "assets/audio/words/xw-osata.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pitaa",
+      "cefr": "A1",
+      "text": "pitää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pitaa.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tykata",
+      "cefr": "A1",
+      "text": "tykätä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tykata.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-rakastaa",
+      "cefr": "A1",
+      "text": "rakastaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-rakastaa.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nahda",
+      "cefr": "A1",
+      "text": "nähdä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nahda.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-katsoa",
+      "cefr": "A1",
+      "text": "katsoa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-katsoa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuulla",
+      "cefr": "A1",
+      "text": "kuulla",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuulla.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuunnella",
+      "cefr": "A1",
+      "text": "kuunnella",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuunnella.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lukea",
+      "cefr": "A1",
+      "text": "lukea",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lukea.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kirjoittaa",
+      "cefr": "A1",
+      "text": "kirjoittaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kirjoittaa.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-oppia",
+      "cefr": "A1",
+      "text": "oppia",
+      "ssml": false,
+      "path": "assets/audio/words/xw-oppia.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tyoskennella",
+      "cefr": "A1",
+      "text": "työskennellä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tyoskennella.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-soittaa",
+      "cefr": "A1",
+      "text": "soittaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-soittaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pelata",
+      "cefr": "A1",
+      "text": "pelata",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pelata.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-leikkia",
+      "cefr": "A1",
+      "text": "leikkiä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-leikkia.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ostaa",
+      "cefr": "A1",
+      "text": "ostaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ostaa.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-myyda",
+      "cefr": "A1",
+      "text": "myydä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-myyda.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-maksaa",
+      "cefr": "A1",
+      "text": "maksaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-maksaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-etsia",
+      "cefr": "A1",
+      "text": "etsiä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-etsia.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-loytaa",
+      "cefr": "A1",
+      "text": "löytää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-loytaa.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kayttaa",
+      "cefr": "A1",
+      "text": "käyttää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kayttaa.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-avata",
+      "cefr": "A1",
+      "text": "avata",
+      "ssml": false,
+      "path": "assets/audio/words/xw-avata.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sulkea",
+      "cefr": "A1",
+      "text": "sulkea",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sulkea.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-aloittaa",
+      "cefr": "A1",
+      "text": "aloittaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-aloittaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lopettaa",
+      "cefr": "A1",
+      "text": "lopettaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lopettaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-odottaa",
+      "cefr": "A1",
+      "text": "odottaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-odottaa.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-auttaa",
+      "cefr": "A1",
+      "text": "auttaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-auttaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-unohtaa",
+      "cefr": "A1",
+      "text": "unohtaa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-unohtaa.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ymmartaa",
+      "cefr": "A1",
+      "text": "ymmärtää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ymmartaa.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tietaa",
+      "cefr": "A1",
+      "text": "tietää",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tietaa.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tuntea",
+      "cefr": "A1",
+      "text": "tuntea",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tuntea.mp3",
+      "durationSec": 0.74,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ajatella",
+      "cefr": "A1",
+      "text": "ajatella",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ajatella.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-uskoa",
+      "cefr": "A1",
+      "text": "uskoa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-uskoa.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-nauraa",
+      "cefr": "A1",
+      "text": "nauraa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-nauraa.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-itkea",
+      "cefr": "A1",
+      "text": "itkeä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-itkea.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-hymyilla",
+      "cefr": "A1",
+      "text": "hymyillä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-hymyilla.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tie",
+      "cefr": "A1",
+      "text": "tie",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tie.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-silta",
+      "cefr": "A1",
+      "text": "silta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-silta.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-asema",
+      "cefr": "A1",
+      "text": "asema",
+      "ssml": false,
+      "path": "assets/audio/words/xw-asema.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-rautatieasema",
+      "cefr": "A1",
+      "text": "rautatieasema",
+      "ssml": false,
+      "path": "assets/audio/words/xw-rautatieasema.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-bussipysakki",
+      "cefr": "A1",
+      "text": "bussipysäkki",
+      "ssml": false,
+      "path": "assets/audio/words/xw-bussipysakki.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lentokentta",
+      "cefr": "A1",
+      "text": "lentokenttä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lentokentta.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-satama",
+      "cefr": "A1",
+      "text": "satama",
+      "ssml": false,
+      "path": "assets/audio/words/xw-satama.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-bussi",
+      "cefr": "A1",
+      "text": "bussi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-bussi.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-juna",
+      "cefr": "A1",
+      "text": "juna",
+      "ssml": false,
+      "path": "assets/audio/words/xw-juna.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-raitiovaunu",
+      "cefr": "A1",
+      "text": "raitiovaunu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-raitiovaunu.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-metro",
+      "cefr": "A1",
+      "text": "metro",
+      "ssml": false,
+      "path": "assets/audio/words/xw-metro.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-taksi",
+      "cefr": "A1",
+      "text": "taksi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-taksi.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-polkupyora",
+      "cefr": "A1",
+      "text": "polkupyörä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-polkupyora.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lentokone",
+      "cefr": "A1",
+      "text": "lentokone",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lentokone.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-laiva",
+      "cefr": "A1",
+      "text": "laiva",
+      "ssml": false,
+      "path": "assets/audio/words/xw-laiva.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vene",
+      "cefr": "A1",
+      "text": "vene",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vene.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lippu",
+      "cefr": "A1",
+      "text": "lippu",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lippu.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-matka",
+      "cefr": "A1",
+      "text": "matka",
+      "ssml": false,
+      "path": "assets/audio/words/xw-matka.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kartta",
+      "cefr": "A1",
+      "text": "kartta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kartta.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-matkustaja",
+      "cefr": "A1",
+      "text": "matkustaja",
+      "ssml": false,
+      "path": "assets/audio/words/xw-matkustaja.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuljettaja",
+      "cefr": "A1",
+      "text": "kuljettaja",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuljettaja.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-liikenne",
+      "cefr": "A1",
+      "text": "liikenne",
+      "ssml": false,
+      "path": "assets/audio/words/xw-liikenne.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-liikennevalo",
+      "cefr": "A1",
+      "text": "liikennevalo",
+      "ssml": false,
+      "path": "assets/audio/words/xw-liikennevalo.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-risteys",
+      "cefr": "A1",
+      "text": "risteys",
+      "ssml": false,
+      "path": "assets/audio/words/xw-risteys.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-keskusta",
+      "cefr": "A1",
+      "text": "keskusta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-keskusta.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-lahella",
+      "cefr": "A1",
+      "text": "lähellä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-lahella.mp3",
+      "durationSec": 1.66,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kaukana",
+      "cefr": "A1",
+      "text": "kaukana",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kaukana.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-suoraan",
+      "cefr": "A1",
+      "text": "suoraan",
+      "ssml": false,
+      "path": "assets/audio/words/xw-suoraan.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-vasemmalle",
+      "cefr": "A1",
+      "text": "vasemmalle",
+      "ssml": false,
+      "path": "assets/audio/words/xw-vasemmalle.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-oikealle",
+      "cefr": "A1",
+      "text": "oikealle",
+      "ssml": false,
+      "path": "assets/audio/words/xw-oikealle.mp3",
+      "durationSec": 1.15,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mina",
+      "cefr": "A1",
+      "text": "minä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mina.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sina",
+      "cefr": "A1",
+      "text": "sinä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sina.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-han",
+      "cefr": "A1",
+      "text": "hän",
+      "ssml": false,
+      "path": "assets/audio/words/xw-han.mp3",
+      "durationSec": 0.6,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-me",
+      "cefr": "A1",
+      "text": "me",
+      "ssml": false,
+      "path": "assets/audio/words/xw-me.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-te",
+      "cefr": "A1",
+      "text": "te",
+      "ssml": false,
+      "path": "assets/audio/words/xw-te.mp3",
+      "durationSec": 0.31,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-he",
+      "cefr": "A1",
+      "text": "he",
+      "ssml": false,
+      "path": "assets/audio/words/xw-he.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tama",
+      "cefr": "A1",
+      "text": "tämä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tama.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tuo",
+      "cefr": "A1",
+      "text": "tuo",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tuo.mp3",
+      "durationSec": 0.26,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-se",
+      "cefr": "A1",
+      "text": "se",
+      "ssml": false,
+      "path": "assets/audio/words/xw-se.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mika",
+      "cefr": "A1",
+      "text": "mikä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mika.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kuka",
+      "cefr": "A1",
+      "text": "kuka",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kuka.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-missa",
+      "cefr": "A1",
+      "text": "missä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-missa.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mista",
+      "cefr": "A1",
+      "text": "mistä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mista.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mihin",
+      "cefr": "A1",
+      "text": "mihin",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mihin.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-milloin",
+      "cefr": "A1",
+      "text": "milloin",
+      "ssml": false,
+      "path": "assets/audio/words/xw-milloin.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-miksi",
+      "cefr": "A1",
+      "text": "miksi",
+      "ssml": false,
+      "path": "assets/audio/words/xw-miksi.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-miten",
+      "cefr": "A1",
+      "text": "miten",
+      "ssml": false,
+      "path": "assets/audio/words/xw-miten.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ei",
+      "cefr": "A1",
+      "text": "ei",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ei.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kylla",
+      "cefr": "A1",
+      "text": "kyllä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kylla.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-joo",
+      "cefr": "A1",
+      "text": "joo",
+      "ssml": false,
+      "path": "assets/audio/words/xw-joo.mp3",
+      "durationSec": 0.26,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-myos",
+      "cefr": "A1",
+      "text": "myös",
+      "ssml": false,
+      "path": "assets/audio/words/xw-myos.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-taalla",
+      "cefr": "A1",
+      "text": "täällä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-taalla.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tuolla",
+      "cefr": "A1",
+      "text": "tuolla",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tuolla.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-siella",
+      "cefr": "A1",
+      "text": "siellä",
+      "ssml": false,
+      "path": "assets/audio/words/xw-siella.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ylos",
+      "cefr": "A1",
+      "text": "ylös",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ylos.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-alas",
+      "cefr": "A1",
+      "text": "alas",
+      "ssml": false,
+      "path": "assets/audio/words/xw-alas.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-sisaan",
+      "cefr": "A1",
+      "text": "sisään",
+      "ssml": false,
+      "path": "assets/audio/words/xw-sisaan.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ulos",
+      "cefr": "A1",
+      "text": "ulos",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ulos.mp3",
+      "durationSec": 0.96,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-pois",
+      "cefr": "A1",
+      "text": "pois",
+      "ssml": false,
+      "path": "assets/audio/words/xw-pois.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-takaisin",
+      "cefr": "A1",
+      "text": "takaisin",
+      "ssml": false,
+      "path": "assets/audio/words/xw-takaisin.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-kanssa",
+      "cefr": "A1",
+      "text": "kanssa",
+      "ssml": false,
+      "path": "assets/audio/words/xw-kanssa.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-ja",
+      "cefr": "A1",
+      "text": "ja",
+      "ssml": false,
+      "path": "assets/audio/words/xw-ja.mp3",
+      "durationSec": 0.65,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-tai",
+      "cefr": "A1",
+      "text": "tai",
+      "ssml": false,
+      "path": "assets/audio/words/xw-tai.mp3",
+      "durationSec": 0.6,
+      "status": "pending"
+    },
+    {
+      "kind": "word",
+      "id": "xw-mutta",
+      "cefr": "A1",
+      "text": "mutta",
+      "ssml": false,
+      "path": "assets/audio/words/xw-mutta.mp3",
+      "durationSec": 1.01,
+      "status": "pending"
+    }
+  ]
+}

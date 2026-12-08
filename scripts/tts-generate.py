@@ -245,9 +245,25 @@ def apply_to_csv(results: list[dict]) -> None:
         print(f"  updated {csv_path.relative_to(ROOT)} ({touched} cells)")
 
 
+def review_status_lookup(jobs: list[dict]) -> dict[tuple[str, str], str]:
+    """The CSV is authoritative for review state. Mirroring it here means a
+    manifest rebuild can never downgrade a clip a human already verified."""
+    lookup: dict[tuple[str, str], str] = {}
+    for kind in {j["kind"] for j in jobs}:
+        csv_path = KINDS[kind][1]
+        prefix = COLUMN_PREFIX[kind]
+        for row in read_rows(csv_path):
+            lookup[(kind, row["id"])] = row.get(f"{prefix}reviewStatus") or REVIEW_STATUS
+    return lookup
+
+
 def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args, manifest_path: Path) -> None:
-    """Manifest covers every clip that exists on disk, so a re-run refreshes
-    durations (and re-lists clips) without re-synthesizing anything."""
+    """Manifest lists the clips this run touched or found on disk.
+
+    It is scoped to the jobs that were built, so a filtered run (--kind /
+    --level / --id) rewrites the manifest with only that slice. Use
+    --manifest-only to rebuild it from every clip present on disk."""
+    lookup = review_status_lookup(jobs)
     manifest = {
         "voice": args.voice,
         "languageCode": LANGUAGE_CODE,
@@ -263,7 +279,7 @@ def write_manifest(results: list[dict], jobs: list[dict], todo: list[dict], args
                 "ssml": bool(args.ssml and r["kind"] in SSML_KINDS),
                 "path": r["path"],
                 "durationSec": mp3_duration(r["abs"]),
-                "status": REVIEW_STATUS,
+                "status": lookup.get((r["kind"], r["id"]), REVIEW_STATUS),
             }
             for r in results + [j for j in jobs if j not in todo]
             if r.get("status") != "failed"
@@ -294,6 +310,10 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="list the work and character count, call no API")
     parser.add_argument("--write-csv", action="store_true", help="write audio_* columns back into the CSVs")
     parser.add_argument("--list-voices", action="store_true", help="print the Finnish voices and exit")
+    parser.add_argument("--manifest-only", action="store_true",
+                        help="rebuild manifest.json from every clip already on disk; calls no API "
+                             "and ignores --kind/--level/--id so a filtered run cannot leave the "
+                             "manifest describing only part of the library")
     args = parser.parse_args()
 
     if args.list_voices:
@@ -309,6 +329,18 @@ def main() -> int:
     if not out_dir.is_absolute():
         out_dir = ROOT / out_dir
     manifest_path = out_dir / 'manifest.json'
+
+    if args.manifest_only:
+        # Deliberately unfiltered: the point is to describe the whole library.
+        every = build_jobs(list(KINDS), None, None, out_dir, None)
+        present = [j for j in every if j["abs"].exists() and j["abs"].stat().st_size > 0]
+        missing = len(every) - len(present)
+        print(f"manifest-only · {len(present)} clips on disk of {len(every)} possible ({missing} not generated yet)")
+        for kind in KINDS:
+            print(f"  {kind:9} {sum(1 for j in present if j['kind'] == kind)}")
+        write_manifest([], present, [], args, manifest_path)
+        return 0
+
     jobs = build_jobs(kinds, levels, args.limit, out_dir, set(args.id) if args.id else None)
     chars = sum(billed_chars(j, args.ssml) for j in jobs)
     todo = [j for j in jobs if args.force or not (j["abs"].exists() and j["abs"].stat().st_size > 0)]

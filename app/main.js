@@ -803,7 +803,9 @@
      A separate five-round layer. It reads the same pack, preferences and
      mistake book, but writes no group progress and cannot change the order
      of the practice pipeline.                                            */
-  const gameTotal = (s) => s.game === 'memory' ? 5 : s.data.questions.length
+  const gameTotal = (s) => s.game === 'memory' ? 5
+    : s.game === 'flashcard' ? s.data.cards.length
+      : s.data.questions.length
   const gameKeyFor = (s) => FI.gameKey(s.game, s.variant)
   const gameRecord = (game, variant) => state.games[FI.gameKey(game, variant)] ?? { best: 0, plays: 0 }
 
@@ -816,10 +818,14 @@
       variant: variant ?? null,
       seed,
       level: ui.level,
-      data: FI.buildGame(game, { level: ui.level, seed, variant, pack }),
+      data: FI.buildGame(game, {
+        level: ui.level, seed, variant, pack,
+        mistakeIds: Object.keys(state.mistakes),
+      }),
       index: 0,
       answers: [],
       feedback: null,
+      flipped: false,
       flips: [],
       matched: [],
       flipLock: false,
@@ -844,10 +850,10 @@
 
   function autoPlayGame() {
     const s = gameSession
-    if (!AUTOPLAY || !s || s.game !== 'soundPic' || ui.transition) return
-    const q = s.data.questions[s.index]
+    if (!AUTOPLAY || !s || !['soundPic', 'flashcard'].includes(s.game) || ui.transition) return
+    const q = s.game === 'flashcard' ? s.data.cards[s.index] : s.data.questions[s.index]
     if (!q?.audioText) return
-    const key = `soundPic:${s.seed}:${s.index}`
+    const key = `${s.game}:${s.seed}:${s.index}`
     if (s._spoken === key) return
     s._spoken = key
     speak(q.audioText, 'normal', q.audioFile)
@@ -877,10 +883,13 @@
       ...s.missIds,
     ])]
     const prevBest = gameRecord(s.game, s.variant).best ?? 0
-    const best = FI.Store.recordGame(state, s.game, s.variant, { total, correct, percent, wrongIds })
+    const reviewed = s.answers.length
+    const best = FI.Store.recordGame(state, s.game, s.variant, {
+      total, correct, percent, wrongIds, reviewed,
+    })
     s.result = {
       total, correct, percent, wrongIds, best: best.best,
-      newBest: percent > prevBest, moves: s.moves,
+      newBest: percent > prevBest, moves: s.moves, reviewed,
     }
     persist()
     render()
@@ -932,6 +941,24 @@
     }
   }
 
+  /* Flashcards are self-rated: flipping reveals the answer, and only the
+     learner decides whether the item goes back into the mistake book. */
+  function flashFlip() {
+    const s = gameSession
+    if (!s || s.game !== 'flashcard' || s.result || s.flipped) return
+    s.flipped = true
+    render()
+  }
+  function flashRate(known) {
+    const s = gameSession
+    if (!s || s.game !== 'flashcard' || !s.flipped || s.result) return
+    const card = s.data.cards[s.index]
+    if (!card) return
+    s.answers.push({ itemId: card.itemId, correct: known === true })
+    s.flipped = false
+    gameNext()
+  }
+
   function puzzlePick(at) {
     const s = gameSession
     if (!s || s.game !== 'sentencePuzzle' || s.feedback || s.chunks.includes(at)) return
@@ -970,10 +997,19 @@
       const buttons = variants.length
         ? variants.map((v) => `<button class="btn sm primary" data-act="start-game" data-game="${game}" data-variant="${v}">${th('game.start')} · ${esc(FI.gameVariantName(game, v, uiLang()))}</button>`).join('')
         : `<button class="btn sm primary" data-act="start-game" data-game="${game}">${th('game.start')}</button>`
+      // Self-rated flashcards have no meaningful "best score": their progress
+      // is the number of cards the learner has actually reviewed.
+      const first = game === 'flashcard'
+        ? variants.reduce((n, v) => n + (gameRecord(game, v).reviewed ?? 0), 0)
+        : best
+      const firstText = game === 'flashcard'
+        ? (first ? th('game.flashcard.hub', { n: first }) : '')
+        : (first ? th('game.hub.best', { n: first }) : '')
+      const foot = [firstText, plays ? th('game.hub.played', { n: plays }) : ''].filter(Boolean).join(' · ')
       return `<div class="gcard game-card">
         <h4>${esc(FI.gameName(game, uiLang()))}</h4>
         <p>${esc(FI.gameDesc(game, uiLang()))}</p>
-        <div class="gcard-foot"><small>${best ? th('game.hub.best', { n: best }) : ''}${plays ? ' · ' + th('game.hub.played', { n: plays }) : ''}</small></div>
+        <div class="gcard-foot"><small>${foot}</small></div>
         <div class="actions">${buttons}</div>
       </div>`
     }).join('')
@@ -1062,6 +1098,36 @@
     </div>`
   }
 
+  function renderFlashcard(s) {
+    const card = s.data.cards[s.index]
+    const knownMistake = new Set(Object.keys(state.mistakes)).has(card.itemId)
+    const front = card.kind === 'word'
+      ? `<div class="flash-pic-wrap">${picture(card.image, card.seed, 'flash-pic', card.label)}</div>
+         <b class="flash-word">${esc(card.label)}</b><small>${esc(card.ipa)}</small>`
+      : `<span class="tip">${th('game.flashcard.answer')}</span><div class="flash-prompt">${meaningLines(card.meaning.zh, card.meaning.en)}</div>`
+    const back = card.kind === 'word'
+      ? `<b class="flash-word">${esc(card.label)}</b><div class="flash-meaning">${meaningLines(card.meaning.zh, card.meaning.en)}</div>${exampleBlock(card.example)}`
+      : `<div class="flash-sentence fi">${esc(card.label)}</div><div class="flash-meaning">${meaningLines(card.meaning.zh, card.meaning.en)}</div>`
+    return `<div class="game-flash">
+      <p class="tip">${th('game.flashcard.hint')}</p>
+      <div class="flash-meta"><span class="pill">${th('game.round', { pos: s.index + 1, total: gameTotal(s) })}</span>
+        ${knownMistake ? `<span class="tip">${th('game.flashcard.mistakeFirst')}</span>` : ''}</div>
+      <div class="flash-card${s.flipped ? ' revealed' : ''}" data-item-id="${esc(card.itemId)}">
+        <div class="flash-face front${s.flipped ? '' : ' active'}" aria-hidden="${s.flipped ? 'true' : 'false'}">
+          ${front}
+          <div class="flash-actions"><button class="btn primary" data-act="flash-flip">${th('game.flashcard.flip')}</button>
+            <button class="btn sm ghost" data-act="speak" data-text="${esc(card.audioText)}" data-audio="${esc(card.audioFile ?? '')}">${th('game.sound.replay')}</button></div>
+        </div>
+        <div class="flash-face back${s.flipped ? ' active' : ''}" aria-hidden="${s.flipped ? 'false' : 'true'}">
+          <span class="tip">${th('game.flashcard.answer')}</span>${back}
+          <div class="actions"><button class="btn" data-act="flash-rate" data-known="0">${th('game.flashcard.again')}</button>
+            <button class="btn primary" data-act="flash-rate" data-known="1">${th('game.flashcard.known')}</button></div>
+        </div>
+      </div>
+      <p class="tip">${th('game.flashcard.keyboard')}</p>
+    </div>`
+  }
+
   function gameWrongList(ids) {
     return ids.map((id) => {
       const kind = maps.words.has(id) ? 'word' : 'sentence'
@@ -1075,6 +1141,18 @@
   function renderGameResult(s) {
     const r = s.result
     const name = FI.gameName(s.game, uiLang())
+    if (s.game === 'flashcard') {
+      const known = r.correct
+      const again = r.total - known
+      return `<div class="stage">
+        <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="pill ${again ? 'amber' : 'teal'}">${esc(FI.gameVariantName(s.game, s.variant, uiLang()))}</span></div>
+        <div class="flash-result"><b>${th('game.flashcard.result', { known, again })}</b>
+          <p class="tip">${th('game.flashcard.hint')}</p></div>
+        ${r.wrongIds.length ? `<p class="tip">${th('game.result.wrong')}</p><div class="wrong-list">${gameWrongList(r.wrongIds)}</div>` : ''}
+        <div class="actions"><button class="btn primary" data-act="game-retry">${th('game.retry')}</button>
+          <button class="btn" data-act="game-result-back">${th('game.result.back')}</button></div>
+      </div>`
+    }
     return `<div class="stage">
       <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="pill ${r.percent === 100 ? 'teal' : 'amber'}">${r.newBest ? th('game.result.newBest') : th('game.result.best', { n: r.best })}</span></div>
       <div class="score"><div class="score-ring" style="--pct:${r.percent}%"><i>${r.percent}%</i></div>
@@ -1098,6 +1176,7 @@
       if (s.game === 'memory') body = renderMemory(s)
       else if (s.game === 'soundPic') body = renderSoundPic(s)
       else if (s.game === 'paradigm') body = renderParadigm(s)
+      else if (s.game === 'flashcard') body = renderFlashcard(s)
       else body = renderPuzzle(s)
       const round = s.game === 'memory' ? '' : th('game.round', { pos: s.index + 1, total: gameTotal(s) })
       stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
@@ -1880,6 +1959,8 @@
       case 'game-retry': if (gameSession) startGame(gameSession.game, gameSession.variant); break
       case 'game-result-back': gameSession = null; ui.view = 'games'; render(); break
       case 'memory-flip': memoryFlip(Number(el.dataset.i)); break
+      case 'flash-flip': flashFlip(); break
+      case 'flash-rate': flashRate(el.dataset.known === '1'); break
       case 'game-pick': gamePick(Number(el.dataset.i)); break
       case 'puzzle-pick': puzzlePick(Number(el.dataset.i)); break
       case 'puzzle-undo': puzzleUndo(); break
@@ -2007,6 +2088,15 @@
       if (e.key === 'Escape') { exitGame(); return }
       if (/^[1-4]$/.test(e.key) && ['soundPic', 'paradigm'].includes(gameSession.game)) {
         gamePick(Number(e.key) - 1)
+      }
+      if (gameSession.game === 'flashcard') {
+        const onButton = e.target?.tagName === 'BUTTON'
+        if ((e.key === ' ' || e.key === 'Enter') && !onButton) {
+          e.preventDefault(); flashFlip(); return
+        }
+        if (gameSession.flipped && (e.key === '1' || e.key === '2')) {
+          e.preventDefault(); flashRate(e.key === '2'); return
+        }
       }
       return
     }

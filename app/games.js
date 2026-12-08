@@ -6,7 +6,7 @@
 (function () {
   const FI = (window.FI = window.FI || {})
 
-  FI.GAMES = ['memory', 'soundPic', 'sentencePuzzle', 'paradigm']
+  FI.GAMES = ['memory', 'soundPic', 'sentencePuzzle', 'paradigm', 'flashcard']
 
   FI.GAME_META = {
     memory: {
@@ -29,6 +29,11 @@
       en: { name: 'Paradigm wheel', desc: 'Spin a case or person and choose the right form' },
       variants: ['case', 'verb'],
     },
+    flashcard: {
+      zh: { name: '单词卡', desc: '先看后翻，自己判断认识还是再看看；错词优先出现' },
+      en: { name: 'Flashcards', desc: 'Recall first, then flip and rate each card; shaky items come first' },
+      variants: ['word', 'sentence'],
+    },
   }
 
   const VARIANT_NAME = {
@@ -39,6 +44,10 @@
     paradigm: {
       case: { zh: '名词格', en: 'Noun cases' },
       verb: { zh: '动词变位', en: 'Verb forms' },
+    },
+    flashcard: {
+      word: { zh: '词卡', en: 'Word cards' },
+      sentence: { zh: '句卡', en: 'Sentence cards' },
     },
   }
 
@@ -208,11 +217,49 @@
     return { game: 'paradigm', variant, questions }
   }
 
+  /* ── flashcards: five self-rated cards, mistake book first ──────
+     Unlike the graded games these carry no right/wrong options. The front
+     asks for recall; the back reveals the gloss (and an example for words).
+     `mistakeIds` comes from the caller so the shared mistake book can seed
+     the deck without this builder touching any browser state.            */
+  FI.buildFlashcards = function (opts) {
+    const { level, seed, variant = 'word', pack, mistakeIds = [] } = opts
+    const kind = variant === 'sentence' ? 'sentence' : 'word'
+    const all = pool(level, pack, kind)
+    const byId = new Map(all.map((x) => [x.id, x]))
+    const priority = [...new Set(mistakeIds)].filter((id) => byId.has(id))
+    const rest = all.map((x) => x.id).filter((id) => !priority.includes(id))
+    const ids = [
+      ...FI.shuffle(priority, seed >>> 0),
+      ...FI.shuffle(rest, seed >>> 0),
+    ].slice(0, 5)
+    const cards = ids.map((id, i) => {
+      const item = byId.get(id)
+      if (kind === 'word') {
+        const info = wordInfo(item)
+        return {
+          itemId: id, kind: 'word', label: info.label, ipa: info.ipa,
+          meaning: { zh: info.zh, en: info.en }, image: info.image,
+          audioText: info.label, audioFile: info.audioFile,
+          example: item.example ?? null, seed: (seed + i) >>> 0,
+        }
+      }
+      return {
+        itemId: id, kind: 'sentence', label: item.fiText,
+        meaning: { zh: item.zhText, en: item.enText },
+        audioText: item.fiText, audioFile: FI.itemAudio(item),
+        example: null, seed: (seed + i) >>> 0,
+      }
+    })
+    return { game: 'flashcard', variant, cards }
+  }
+
   FI.buildGame = function (game, opts) {
     if (game === 'memory') return FI.buildMemoryGame(opts)
     if (game === 'soundPic') return FI.buildSoundPicGame(opts)
     if (game === 'sentencePuzzle') return FI.buildSentencePuzzleGame(opts)
     if (game === 'paradigm') return FI.buildParadigmGame(opts)
+    if (game === 'flashcard') return FI.buildFlashcards(opts)
     throw new Error(`unknown game: ${game}`)
   }
 })()

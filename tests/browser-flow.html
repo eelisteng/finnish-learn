@@ -735,7 +735,7 @@
     const groupsBeforeGames = JSON.stringify(JSON.parse(localStorage.getItem('finnish-learn:v1')).groups)
     ok('games: home entry is present', Boolean($('[data-act="games"]')))
     click('[data-act="games"]')
-    ok('games: hub lists all four games', $$('.game-card').length === 4)
+    ok('games: hub lists all five games', $$('.game-card').length === 5)
 
     click('[data-act="start-game"][data-game="memory"][data-variant="pic"]')
     ok('games/memory: ten face-down cards', $$('.memory-grid .mcard').length === 10 &&
@@ -812,7 +812,46 @@
       click('[data-act="game-result-back"]')
     }
 
+    /* ── flashcards: self-rated, mistake-first, no group progress ── */
+    let againId = null
+    click('[data-act="start-game"][data-game="flashcard"][data-variant="word"]')
+    ok('games/flashcard: front hides the answer', Boolean($('.flash-face.front.active')) &&
+      !$('.flash-face.back.active') && Boolean($('.flash-pic')) &&
+      Boolean($('.flash-prompt')) === false)
+    for (let round = 0; round < 5; round++) {
+      const id = $('.flash-card')?.dataset.itemId
+      ok(`games/flashcard: round ${round + 1} has a card`, Boolean(id))
+      if (round === 0) againId = id
+      click('[data-act="flash-flip"]')
+      ok(`games/flashcard: round ${round + 1} reveals the answer`,
+        Boolean($('.flash-face.back.active')) && !$('.flash-face.front.active'))
+      click(`[data-act="flash-rate"][data-known="${round === 0 ? 0 : 1}"]`)
+      await wait(TICK)
+    }
+    ok('games/flashcard: result reports self-ratings', $('.flash-result')?.textContent.includes('认识') &&
+      $('.flash-result')?.textContent.includes('再看看') && $('.score-ring') === null)
+    click('[data-act="game-result-back"]')
+
+    click('[data-act="start-game"][data-game="flashcard"][data-variant="sentence"]')
+    ok('games/flashcard/sentence: meaning is on the front', Boolean($('.flash-prompt')) &&
+      !$('.flash-face.back.active'))
+    click('[data-act="flash-flip"]')
+    ok('games/flashcard/sentence: Finnish sentence is on the back', Boolean($('.flash-sentence')))
+    for (let round = 0; round < 5; round++) {
+      const id = $('.flash-card')?.dataset.itemId
+      ok(`games/flashcard/sentence: round ${round + 1} has a card`, Boolean(id))
+      if (!$('.flash-face.back.active')) click('[data-act="flash-flip"]')
+      click('[data-act="flash-rate"][data-known="1"]')
+      await wait(TICK)
+    }
+    ok('games/flashcard/sentence: five cards rated', $('.flash-result')?.textContent.includes('5 张认识'))
+    click('[data-act="game-result-back"]')
+
     const afterGames = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('games/flashcard: "review again" enters the mistake book', Boolean(againId && afterGames.mistakes[againId]))
+    ok('games/flashcard: reviewed counts persist',
+      afterGames.games['flashcard:word'].reviewed === 5 &&
+      afterGames.games['flashcard:sentence'].reviewed === 5)
     ok('games: best scores persist in the progress file',
       afterGames.games['memory:pic'].best === 100 &&
       afterGames.games['soundPic:main'].best === 80 &&

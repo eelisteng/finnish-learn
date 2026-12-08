@@ -253,10 +253,11 @@
   function recordGame(state, game, variant, result) {
     state.games = state.games ?? {}
     const key = FI.gameKey(game, variant)
-    const prev = state.games[key] ?? { best: 0, plays: 0, lastAt: null }
+    const prev = state.games[key] ?? { best: 0, plays: 0, reviewed: 0, lastAt: null }
     state.games[key] = {
       best: Math.max(Number(prev.best ?? 0), Number(result.percent ?? 0)),
       plays: Number(prev.plays ?? 0) + 1,
+      reviewed: Number(prev.reviewed ?? 0) + Number(result.reviewed ?? 0),
       lastAt: new Date().toISOString(),
     }
     for (const id of result.wrongIds ?? []) {

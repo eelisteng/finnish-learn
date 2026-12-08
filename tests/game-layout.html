@@ -102,7 +102,7 @@ window.Audio = class {
   }
 
   click('[data-act="games"]')
-  ok('hub: four game cards', $$('.game-card').length === 4)
+  ok('hub: five game cards', $$('.game-card').length === 5)
   ok('hub: no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1,
     `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)
 
@@ -113,6 +113,8 @@ window.Audio = class {
     sentencePuzzle: { game: 'sentencePuzzle', variant: null },
     paradigmCase: { game: 'paradigm', variant: 'case' },
     paradigmVerb: { game: 'paradigm', variant: 'verb' },
+    flashcardWord: { game: 'flashcard', variant: 'word' },
+    flashcardSentence: { game: 'flashcard', variant: 'sentence' },
   }
   const spec = GAMES[MODE] ?? GAMES.memory
   const selector = `[data-act="start-game"][data-game="${spec.game}"]${spec.variant ? `[data-variant="${spec.variant}"]` : ''}`
@@ -174,6 +176,26 @@ window.Audio = class {
     ok(`${MODE}: check + undo controls are visible`,
       Boolean($('[data-act="puzzle-check"]')) && Boolean($('[data-act="puzzle-undo"]')) &&
       inView($('[data-act="puzzle-check"]')))
+  } else if (spec.game === 'flashcard') {
+    const card = $('.flash-card')
+    ok(`${MODE}: card is visible`, Boolean(card) && inView(card))
+    ok(`${MODE}: answer stays hidden before flip`,
+      Boolean($('.flash-face.front.active')) && !$('.flash-face.back.active'))
+    if (spec.variant === 'word') {
+      const pic = $('.flash-pic')
+      ok(`${MODE}: artwork is a square WebP`, Boolean(pic) && /\.webp$/i.test(pic.getAttribute('src') ?? '') &&
+        Math.abs(box(pic).w - box(pic).h) <= 4,
+        JSON.stringify(pic ? [box(pic).w, box(pic).h, pic.getAttribute('src')] : null))
+    } else {
+      ok(`${MODE}: meaning is on the front`, Boolean($('.flash-prompt')))
+    }
+    click('[data-act="flash-flip"]')
+    ok(`${MODE}: back is revealed by a crossfade`,
+      Boolean($('.flash-face.back.active')) && !$('.flash-face.front.active'))
+    ok(`${MODE}: rating controls are visible and tappable`,
+      Boolean($('[data-act="flash-rate"][data-known="0"]')) &&
+      Boolean($('[data-act="flash-rate"][data-known="1"]')) &&
+      inView($('[data-act="flash-rate"][data-known="1"]')))
   }
 
   const imgSrcs = $$('.game-stage img').map((i) => i.getAttribute('src') ?? '')

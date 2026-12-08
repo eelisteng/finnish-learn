@@ -465,13 +465,15 @@ FI.Store.recordComplete(st3, roundSession)
 ok('completion event carries per-mode scores', st3.eventLog.at(-1).payload.modes.choice === 80 && st3.eventLog.at(-1).payload.modes.dictation === 60)
 
 console.log('Review games')
-ok('four review games registered', FI.GAMES.join(',') === 'memory,soundPic,sentencePuzzle,paradigm')
+ok('five review games registered', FI.GAMES.join(',') === 'memory,soundPic,sentencePuzzle,paradigm,flashcard')
 const gameOpts = { level: 'A1', seed: 12345, pack }
 for (const game of FI.GAMES) {
   const variant = FI.gameVariants(game)[0] ?? null
   const data = FI.buildGame(game, { ...gameOpts, variant })
   const again = FI.buildGame(game, { ...gameOpts, variant })
-  ok(`${game}: five rounds`, game === 'memory' ? data.cards.length === 10 : data.questions.length === 5)
+  ok(`${game}: five rounds`, game === 'memory' ? data.cards.length === 10
+    : game === 'flashcard' ? data.cards.length === 5
+      : data.questions.length === 5)
   ok(`${game}: deterministic for a seed`, JSON.stringify(data) === JSON.stringify(again))
 }
 const memGame = FI.buildMemoryGame({ ...gameOpts, variant: 'pic' })
@@ -516,8 +518,31 @@ ok('paradigm: every seed yields four distinct options',
       FI.buildParadigmGame({ ...gameOpts, seed, variant }).questions
         .filter((q) => q.options.length !== 4 || new Set(q.options.map((o) => o.text.toLowerCase())).size !== 4)
         .map((q) => ({ seed, variant, itemId: q.itemId, options: q.options.map((o) => o.text) }))))).slice(0, 200))
+for (const variant of ['word', 'sentence']) {
+  const deck = FI.buildFlashcards({ ...gameOpts, variant })
+  ok(`flashcard/${variant}: five unique self-rated cards`,
+    deck.cards.length === 5 && new Set(deck.cards.map((c) => c.itemId)).size === 5)
+  ok(`flashcard/${variant}: no multiple-choice options`, deck.cards.every((c) => !c.options))
+  ok(`flashcard/${variant}: both glosses present`, deck.cards.every((c) => c.meaning.zh && c.meaning.en))
+}
+const wordDeck = FI.buildFlashcards({ ...gameOpts, variant: 'word' })
+ok('flashcard/word: image and example ship with the card',
+  wordDeck.cards.every((c) => c.kind === 'word' && c.image?.path?.endsWith('.webp') && c.example?.fi))
+const sentenceDeck = FI.buildFlashcards({ ...gameOpts, variant: 'sentence' })
+ok('flashcard/sentence: the back holds the Finnish sentence',
+  sentenceDeck.cards.every((c) => c.kind === 'sentence' && c.label && c.audioText === c.label))
+const priorityId = wordDeck.cards.at(-1).itemId
+const seededDeck = FI.buildFlashcards({ ...gameOpts, variant: 'word', mistakeIds: [priorityId] })
+ok('flashcard: mistake-book ids are prioritised', seededDeck.cards[0].itemId === priorityId)
 ok('games: bilingual names resolve',
-  FI.gameName('memory', 'en') === 'Memory match' && FI.gameName('memory', 'zh') === '记忆翻牌')
+  FI.gameName('memory', 'en') === 'Memory match' && FI.gameName('memory', 'zh') === '记忆翻牌' &&
+  FI.gameName('flashcard', 'en') === 'Flashcards' && FI.gameName('flashcard', 'zh') === '单词卡')
+for (const lang of ['zh', 'en']) {
+  ok(`flashcard copy is complete in ${lang}`,
+    ['game.flashcard.hint', 'game.flashcard.flip', 'game.flashcard.known',
+      'game.flashcard.again', 'game.flashcard.result', 'game.flashcard.hub']
+      .every((key) => typeof FI.I18N[lang][key] === 'string' && FI.I18N[lang][key].length > 0))
+}
 
 const gameState = FI.Store.load()
 const gameBest = FI.Store.recordGame(gameState, 'memory', 'pic', {
@@ -530,6 +555,14 @@ ok('a weaker game round never lowers the best',
 ok('game mistakes enter the shared mistake book', gameState.mistakes['talo']?.groupId === 'memory:pic')
 ok('game round emits a game_round event',
   gameState.eventLog.at(-1).type === 'game_round' && gameState.eventLog.at(-1).payload.game === 'memory')
+const flashRec = FI.Store.recordGame(gameState, 'flashcard', 'word', {
+  total: 5, correct: 3, percent: 60, wrongIds: ['koti'], reviewed: 5,
+})
+ok('flashcard record counts reviewed cards', flashRec.reviewed === 5 &&
+  gameState.games['flashcard:word'].reviewed === 5 && gameState.mistakes['koti']?.groupId === 'flashcard:word')
+FI.Store.recordGame(gameState, 'flashcard', 'word', { total: 5, correct: 5, percent: 100, wrongIds: [], reviewed: 5 })
+ok('reviewed card counts accumulate across rounds', gameState.games['flashcard:word'].reviewed === 10 &&
+  gameState.games['flashcard:word'].best === 100)
 const gameExport = await FI.Store.buildExport(gameState)
 ok('game scores travel with the portable file', gameExport.file.data.games['memory:pic'].best === 80)
 const gameFresh = FI.Store.reset()

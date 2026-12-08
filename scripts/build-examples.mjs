@@ -71,13 +71,14 @@ function formsOf(row) {
 function pickToken(row, text, loose = false) {
   const tokens = tokensOf(text)
   const forms = formsOf(row).sort((a, b) => b.length - a.length)
+  // Only an exact paradigm form counts. Matching a lemma as a substring of a
+  // longer token used to be allowed for compounds, but it also matched
+  // unrelated words that merely contain the lemma (maa inside samaa, kana
+  // inside kaukana, pasta inside kaupasta, musta inside kokemusta), which
+  // produced examples that teach the wrong word. A compound token is no
+  // longer accepted here; such rows get a template example instead.
   for (const f of forms) {
     const hit = tokens.find((t) => lower(t) === lower(f))
-    if (hit) return hit
-  }
-  // e.g. bussi -> bussipysäkki in the workbook example
-  for (const f of forms) {
-    const hit = tokens.find((t) => lower(t).includes(lower(f)))
     if (hit) return hit
   }
   if (loose) {
@@ -105,6 +106,11 @@ function templateExample(row) {
     return { fi: `Minä ${form}.`, zh: `我${zh}。`, en: `I ${verbEn(en)}.`, token: form }
   }
   if (row.pos === 'noun') {
+    // Pluralia tantum (housut, kasvot, uutiset...) are grammatically plural, so
+    // the singular frame "Tämä on X." would be ungrammatical.
+    if (/pluralia tantum/.test(String(row.declensionClass ?? ''))) {
+      return { fi: `Nämä ovat ${lemma}.`, zh: `这些是「${zh}」。`, en: `These are “${en}”.`, token: lemma }
+    }
     return { fi: `Tämä on ${lemma}.`, zh: `这是「${zh}」。`, en: `This is “${en}”.`, token: lemma }
   }
   if (row.pos === 'adjective') {

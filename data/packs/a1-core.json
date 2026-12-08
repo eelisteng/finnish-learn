@@ -1968,7 +1968,7 @@
         "zh": "我的家人住在另一个城市。",
         "en": "My family lives in another city.",
         "token": "Perheeni",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       }
     },
@@ -2196,7 +2196,7 @@
         "zh": "你做什么工作？",
         "en": "What do you do for a living?",
         "token": "työksesi",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       }
     },
@@ -6506,7 +6506,7 @@
         "zh": "我叫李。你呢？",
         "en": "My name is Li. What about you?",
         "token": "nimeni",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -6838,12 +6838,12 @@
       },
       "topicId": "personal-info",
       "example": {
-        "fi": "Mikä teitä vaivaa?",
-        "zh": "您哪里不舒服？",
-        "en": "What's wrong with you?",
-        "token": "Mikä",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on ikä.",
+        "zh": "这是「年龄」。",
+        "en": "This is “age”.",
+        "token": "ikä",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "ikä",
@@ -7510,12 +7510,12 @@
       },
       "topicId": "personal-info",
       "example": {
-        "fi": "Olen samaa mieltä.",
-        "zh": "我同意。",
-        "en": "I agree.",
-        "token": "samaa",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on maa.",
+        "zh": "这是「国家/土地」。",
+        "en": "This is “country / land”.",
+        "token": "maa",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "maa",
@@ -8182,12 +8182,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Viikonloppuna tapaan ystäviäni.",
-        "zh": "周末我会见朋友。",
-        "en": "I meet friends on weekends.",
-        "token": "Viikonloppuna",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on viikko.",
+        "zh": "这是「周」。",
+        "en": "This is “week”.",
+        "token": "viikko",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "viikko",
@@ -8746,7 +8746,7 @@
         "zh": "早上我喝咖啡、吃面包。",
         "en": "I drink coffee and eat bread in the morning.",
         "token": "Aamulla",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -8970,7 +8970,7 @@
         "zh": "我们下午去商店。",
         "en": "We're going to the store in the afternoon.",
         "token": "iltapäivällä",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -9078,12 +9078,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Menemme kauppaan iltapäivällä.",
-        "zh": "我们下午去商店。",
-        "en": "We're going to the store in the afternoon.",
-        "token": "iltapäivällä",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on ilta.",
+        "zh": "这是「晚上」。",
+        "en": "This is “evening”.",
+        "token": "ilta",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "ilta",
@@ -9190,12 +9190,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Mitä teet työksesi?",
-        "zh": "你做什么工作？",
-        "en": "What do you do for a living?",
-        "token": "työksesi",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on yö.",
+        "zh": "这是「夜晚」。",
+        "en": "This is “night”.",
+        "token": "yö",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "yö",
@@ -13446,11 +13446,11 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Jos sataa, jäämme kotiin.",
-        "zh": "如果下雨，我们就待在家里。",
-        "en": "If it rains, we'll stay at home.",
-        "token": "sataa",
-        "source": "sentence",
+        "fi": "Tämä maksaa sata euroa.",
+        "zh": "这个一百欧元。",
+        "en": "This costs a hundred euros.",
+        "token": "sata",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -13578,7 +13578,7 @@
         "gradation": null,
         "harmony": "back",
         "kotusType": 46,
-        "declensionClass": "pluralia tantum (paradigm pending)",
+        "declensionClass": "paradigm pending",
         "caseForms": [
           {
             "case": "nom",
@@ -14118,12 +14118,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on monta.",
-        "zh": "这是「许多」。",
-        "en": "This is “many”.",
+        "fi": "Minulla on monta ystävää.",
+        "zh": "我有许多朋友。",
+        "en": "I have many friends.",
         "token": "monta",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": {
         "singular": "monta",
@@ -14342,12 +14342,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on vähän.",
-        "zh": "这是「少」。",
-        "en": "This is “few”.",
+        "fi": "Puhun vähän suomea.",
+        "zh": "我会说一点芬兰语。",
+        "en": "I speak a little Finnish.",
         "token": "vähän",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": {
         "singular": "vähän",
@@ -14566,12 +14566,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on jokainen.",
-        "zh": "这是「每一个」。",
-        "en": "This is “every”.",
-        "token": "jokainen",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "fi": "Jokainen ihminen on erilainen.",
+        "zh": "每个人都不一样。",
+        "en": "Every person is different.",
+        "token": "Jokainen",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": {
         "singular": "jokainen",
@@ -14682,7 +14682,7 @@
         "zh": "我认为它既有优点也有缺点。",
         "en": "I think it has both advantages and disadvantages.",
         "token": "puolia",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -15537,7 +15537,7 @@
     },
     {
       "id": "xw-wc",
-      "lemma": "wc",
+      "lemma": "WC",
       "pos": "noun",
       "posZh": "名词",
       "cefr": "A1",
@@ -15574,15 +15574,15 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on wc.",
+        "fi": "Tämä on WC.",
         "zh": "这是「厕所」。",
-        "en": "This is “toilet”.",
-        "token": "wc",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "en": "This is “WC”.",
+        "token": "WC",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": {
-        "singular": "wc",
+        "singular": "WC",
         "plural": "—",
         "note": "主格单复数；其他格另有复数形式，见完整变格表"
       },
@@ -15598,7 +15598,7 @@
         "caseForms": [
           {
             "case": "nom",
-            "form": "wc",
+            "form": "WC",
             "suffix": "—",
             "stemUsed": "strong",
             "cefr": "A1",
@@ -18150,11 +18150,11 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Mitä sä teet?",
-        "zh": "你在做什么？（口语）",
-        "en": "What are you doing? (Colloquial)",
-        "token": "teet",
-        "source": "sentence",
+        "fi": "Juon teetä.",
+        "zh": "我喝茶。",
+        "en": "I drink tea.",
+        "token": "teetä",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -18374,11 +18374,11 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Se säästää työmatka-aikaa, mutta yhteistyö voi olla vaikeampaa.",
-        "zh": "它节省通勤时间，但协作可能更困难。",
-        "en": "It saves commuting time, but collaboration may be more difficult.",
-        "token": "voi",
-        "source": "sentence",
+        "fi": "Laitoin leivälle voita.",
+        "zh": "我在面包上抹了黄油。",
+        "en": "I put butter on the bread.",
+        "token": "voita",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -18934,12 +18934,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Onko se kaukana?",
-        "zh": "远吗？",
-        "en": "Is it far?",
-        "token": "kaukana",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on kana.",
+        "zh": "这是「鸡肉」。",
+        "en": "This is “chicken”.",
+        "token": "kana",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "kana",
@@ -19270,12 +19270,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Minä tulen kaupasta.",
-        "zh": "我从商店来。",
-        "en": "I come from the shop.",
-        "token": "kaupasta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on pasta.",
+        "zh": "这是「意大利面」。",
+        "en": "This is “pasta”.",
+        "token": "pasta",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "pasta",
@@ -22406,9 +22406,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on housut.",
-        "zh": "这是「裤子」。",
-        "en": "This is “pants”.",
+        "fi": "Nämä ovat housut.",
+        "zh": "这些是「裤子」。",
+        "en": "These are “pants”.",
         "token": "housut",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -22518,9 +22518,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on farkut.",
-        "zh": "这是「牛仔裤」。",
-        "en": "This is “jeans”.",
+        "fi": "Nämä ovat farkut.",
+        "zh": "这些是「牛仔裤」。",
+        "en": "These are “jeans”.",
         "token": "farkut",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23078,9 +23078,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on sukat.",
-        "zh": "这是「袜子」。",
-        "en": "This is “socks”.",
+        "fi": "Nämä ovat sukat.",
+        "zh": "这些是「袜子」。",
+        "en": "These are “socks”.",
         "token": "sukat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23190,9 +23190,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on kengät.",
-        "zh": "这是「鞋子」。",
-        "en": "This is “shoes”.",
+        "fi": "Nämä ovat kengät.",
+        "zh": "这些是「鞋子」。",
+        "en": "These are “shoes”.",
         "token": "kengät",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23302,9 +23302,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on saappaat.",
-        "zh": "这是「靴子」。",
-        "en": "This is “boots”.",
+        "fi": "Nämä ovat saappaat.",
+        "zh": "这些是「靴子」。",
+        "en": "These are “boots”.",
         "token": "saappaat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23638,9 +23638,9 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on hanskat.",
-        "zh": "这是「手套」。",
-        "en": "This is “gloves”.",
+        "fi": "Nämä ovat hanskat.",
+        "zh": "这些是「手套」。",
+        "en": "These are “gloves”.",
         "token": "hanskat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23826,8 +23826,8 @@
     {
       "id": "xw-punainen",
       "lemma": "punainen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈpunɑinen/",
       "senses": [
@@ -23848,7 +23848,7 @@
           },
           "zh": "红色",
           "en": "red",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -23863,8 +23863,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on punainen.",
-        "zh": "这是「红色」。",
-        "en": "This is “red”.",
+        "zh": "这是红色的。",
+        "en": "This is red.",
         "token": "punainen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -23938,8 +23938,8 @@
     {
       "id": "xw-sininen",
       "lemma": "sininen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈsininen/",
       "senses": [
@@ -23960,7 +23960,7 @@
           },
           "zh": "蓝色",
           "en": "blue",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -23975,8 +23975,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on sininen.",
-        "zh": "这是「蓝色」。",
-        "en": "This is “blue”.",
+        "zh": "这是蓝色的。",
+        "en": "This is blue.",
         "token": "sininen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24050,8 +24050,8 @@
     {
       "id": "xw-vihrea",
       "lemma": "vihreä",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈʋihreæ/",
       "senses": [
@@ -24072,7 +24072,7 @@
           },
           "zh": "绿色",
           "en": "green",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24087,8 +24087,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on vihreä.",
-        "zh": "这是「绿色」。",
-        "en": "This is “green”.",
+        "zh": "这是绿色的。",
+        "en": "This is green.",
         "token": "vihreä",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24162,8 +24162,8 @@
     {
       "id": "xw-keltainen",
       "lemma": "keltainen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈkeltɑinen/",
       "senses": [
@@ -24184,7 +24184,7 @@
           },
           "zh": "黄色",
           "en": "yellow",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24199,8 +24199,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on keltainen.",
-        "zh": "这是「黄色」。",
-        "en": "This is “yellow”.",
+        "zh": "这是黄色的。",
+        "en": "This is yellow.",
         "token": "keltainen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24274,8 +24274,8 @@
     {
       "id": "xw-musta",
       "lemma": "musta",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈmustɑ/",
       "senses": [
@@ -24296,7 +24296,7 @@
           },
           "zh": "黑色",
           "en": "black",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24310,12 +24310,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "kokemusta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on musta.",
+        "zh": "这是黑色的。",
+        "en": "This is black.",
+        "token": "musta",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "musta",
@@ -24386,8 +24386,8 @@
     {
       "id": "xw-valkoinen",
       "lemma": "valkoinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈʋɑlkoinen/",
       "senses": [
@@ -24408,7 +24408,7 @@
           },
           "zh": "白色",
           "en": "white",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24423,8 +24423,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on valkoinen.",
-        "zh": "这是「白色」。",
-        "en": "This is “white”.",
+        "zh": "这是白色的。",
+        "en": "This is white.",
         "token": "valkoinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24498,8 +24498,8 @@
     {
       "id": "xw-harmaa",
       "lemma": "harmaa",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈhɑrmɑː/",
       "senses": [
@@ -24520,7 +24520,7 @@
           },
           "zh": "灰色",
           "en": "gray",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24535,8 +24535,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on harmaa.",
-        "zh": "这是「灰色」。",
-        "en": "This is “gray”.",
+        "zh": "这是灰色的。",
+        "en": "This is gray.",
         "token": "harmaa",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24610,8 +24610,8 @@
     {
       "id": "xw-ruskea",
       "lemma": "ruskea",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈruskeɑ/",
       "senses": [
@@ -24632,7 +24632,7 @@
           },
           "zh": "棕色",
           "en": "brown",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24647,8 +24647,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on ruskea.",
-        "zh": "这是「棕色」。",
-        "en": "This is “brown”.",
+        "zh": "这是棕色的。",
+        "en": "This is brown.",
         "token": "ruskea",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24722,8 +24722,8 @@
     {
       "id": "xw-oranssi",
       "lemma": "oranssi",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈorɑnsːi/",
       "senses": [
@@ -24744,7 +24744,7 @@
           },
           "zh": "橙色",
           "en": "orange",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24759,8 +24759,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on oranssi.",
-        "zh": "这是「橙色」。",
-        "en": "This is “orange”.",
+        "zh": "这是橙色的。",
+        "en": "This is orange.",
         "token": "oranssi",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24834,8 +24834,8 @@
     {
       "id": "xw-violetti",
       "lemma": "violetti",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈʋioletːi/",
       "senses": [
@@ -24856,7 +24856,7 @@
           },
           "zh": "紫色",
           "en": "purple",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24871,8 +24871,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on violetti.",
-        "zh": "这是「紫色」。",
-        "en": "This is “purple”.",
+        "zh": "这是紫色的。",
+        "en": "This is purple.",
         "token": "violetti",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -24946,8 +24946,8 @@
     {
       "id": "xw-vaalea",
       "lemma": "vaalea",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈʋɑːleɑ/",
       "senses": [
@@ -24968,7 +24968,7 @@
           },
           "zh": "浅色的",
           "en": "light",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -24983,8 +24983,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on vaalea.",
-        "zh": "这是「浅色的」。",
-        "en": "This is “light”.",
+        "zh": "这是浅色的的。",
+        "en": "This is light.",
         "token": "vaalea",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -25058,8 +25058,8 @@
     {
       "id": "xw-tumma",
       "lemma": "tumma",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈtumːɑ/",
       "senses": [
@@ -25080,7 +25080,7 @@
           },
           "zh": "深色的",
           "en": "dark",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -25095,8 +25095,8 @@
       "topicId": "clothing",
       "example": {
         "fi": "Tämä on tumma.",
-        "zh": "这是「深色的」。",
-        "en": "This is “dark”.",
+        "zh": "这是深色的的。",
+        "en": "This is dark.",
         "token": "tumma",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -25170,8 +25170,8 @@
     {
       "id": "xw-uusi",
       "lemma": "uusi",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈuːsi/",
       "senses": [
@@ -25192,7 +25192,7 @@
           },
           "zh": "新的",
           "en": "new",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -25282,8 +25282,8 @@
     {
       "id": "xw-vanha",
       "lemma": "vanha",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A1",
       "ipa": "/ˈʋɑnhɑ/",
       "senses": [
@@ -25304,7 +25304,7 @@
           },
           "zh": "旧的",
           "en": "old",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -25654,9 +25654,9 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Tämä on hiukset.",
-        "zh": "这是「头发」。",
-        "en": "This is “hair”.",
+        "fi": "Nämä ovat hiukset.",
+        "zh": "这些是「头发」。",
+        "en": "These are “hair”.",
         "token": "hiukset",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -25766,9 +25766,9 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Tämä on kasvot.",
-        "zh": "这是「脸」。",
-        "en": "This is “face”.",
+        "fi": "Nämä ovat kasvot.",
+        "zh": "这些是「脸」。",
+        "en": "These are “face”.",
         "token": "kasvot",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -25990,12 +25990,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Haluaisin kahvin ja korvapuustin.",
-        "zh": "我想要一杯咖啡和一个肉桂卷。",
-        "en": "I'd like a cup of coffee and a cinnamon roll.",
-        "token": "korvapuustin",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on korva.",
+        "zh": "这是「耳朵」。",
+        "en": "This is “ears”.",
+        "token": "korva",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "korva",
@@ -26214,12 +26214,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Vaikutus on suuri.",
-        "zh": "影响很大。",
-        "en": "The impact is significant.",
-        "token": "suuri",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on suu.",
+        "zh": "这是「嘴」。",
+        "en": "This is “mouth”.",
+        "token": "suu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "suu",
@@ -26662,12 +26662,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Käsite on ilmiössä.",
-        "zh": "概念体现在现象之中。",
-        "en": "The concept is present in the phenomenon.",
-        "token": "Käsite",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on käsi.",
+        "zh": "这是「手/胳膊」。",
+        "en": "This is “hand / arm”.",
+        "token": "käsi",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "käsi",
@@ -27670,12 +27670,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Terveyskeskus, hyvää päivää.",
-        "zh": "健康中心，您好。",
-        "en": "Health Center, hello.",
-        "token": "Terveyskeskus",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on terveys.",
+        "zh": "这是「健康」。",
+        "en": "This is “health”.",
+        "token": "terveys",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "terveys",
@@ -30614,7 +30614,7 @@
         "zh": "我们找到了问题的解决办法。",
         "en": "We found a solution to the problem.",
         "token": "Löysimme",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": null,
@@ -31579,12 +31579,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Mä en tiedä.",
-        "zh": "我不知道。（口语）",
-        "en": "I don't know. (Colloquial)",
-        "token": "tiedä",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on tie.",
+        "zh": "这是「道路」。",
+        "en": "This is “road”.",
+        "token": "tie",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "tie",
@@ -31803,12 +31803,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Anteeksi, missä rautatieasema on?",
-        "zh": "打扰一下，火车站在哪里？",
-        "en": "Excuse me, where is the train station?",
-        "token": "rautatieasema",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on asema.",
+        "zh": "这是「车站」。",
+        "en": "This is “station”.",
+        "token": "asema",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "asema",
@@ -32363,11 +32363,11 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Missä bussipysäkki on?",
-        "zh": "公交车站在哪里？",
-        "en": "Where is the bus stop?",
-        "token": "bussipysäkki",
-        "source": "workbook",
+        "fi": "Bussi tulee viiden minuutin kuluttua.",
+        "zh": "公交车五分钟后到。",
+        "en": "The bus comes in five minutes.",
+        "token": "Bussi",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -33483,12 +33483,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Ei, noin viiden minuutin kävelymatkan päässä.",
-        "zh": "不远，步行大约五分钟。",
-        "en": "Not far. It's about a five-minute walk.",
-        "token": "kävelymatkan",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on matka.",
+        "zh": "这是「旅行/路程」。",
+        "en": "This is “trip/journey”.",
+        "token": "matka",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "matka",
@@ -35275,12 +35275,12 @@
       },
       "topicId": "pronouns",
       "example": {
-        "fi": "Hyvää huomenta!",
-        "zh": "早上好！",
-        "en": "Good morning!",
-        "token": "huomenta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “me” on tärkeä.",
+        "zh": "「me」这个词很重要。",
+        "en": "The word “me” is important.",
+        "token": "me",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "me",
@@ -35499,12 +35499,12 @@
       },
       "topicId": "pronouns",
       "example": {
-        "fi": "Hei!",
-        "zh": "你好！",
-        "en": "Hello!",
-        "token": "Hei",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “he” on tärkeä.",
+        "zh": "「he」这个词很重要。",
+        "en": "The word “he” is important.",
+        "token": "he",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "he",
@@ -38468,12 +38468,12 @@
       },
       "topicId": "conjunctions",
       "example": {
-        "fi": "Vastaus on monitulkintainen.",
-        "zh": "这个回答可作多种解读。",
-        "en": "The answer is open to multiple interpretations.",
-        "token": "monitulkintainen",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “tai” on tärkeä.",
+        "zh": "「tai」这个词很重要。",
+        "en": "The word “tai” is important.",
+        "token": "tai",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "tai",
@@ -43571,12 +43571,12 @@
       },
       "topicId": "work",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "asiakaspalvelusta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on asiakas.",
+        "zh": "这是「客户」。",
+        "en": "This is “client”.",
+        "token": "asiakas",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "asiakas",
@@ -48226,12 +48226,12 @@
       },
       "topicId": "shops-services",
       "example": {
-        "fi": "Voisitko kertoa, missä kokous pidetään?",
-        "zh": "你能告诉我会议在哪里举行吗？",
-        "en": "Can you tell me where the meeting is being held?",
-        "token": "kokous",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on koko.",
+        "zh": "这是「尺寸/大小」。",
+        "en": "This is “size”.",
+        "token": "koko",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "koko",
@@ -48898,12 +48898,12 @@
       },
       "topicId": "shops-services",
       "example": {
-        "fi": "Ennen kuin teet päätöksen, kannattaa vertailla eri vaihtoehtoja.",
-        "zh": "做决定之前，最好比较不同的选择。",
-        "en": "It's best to compare different options before making a decision.",
-        "token": "vaihtoehtoja",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on vaihto.",
+        "zh": "这是「更换」。",
+        "en": "This is “exchange”.",
+        "token": "vaihto",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "vaihto",
@@ -50242,12 +50242,12 @@
       },
       "topicId": "shops-services",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "asiakaspalvelusta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on palvelu.",
+        "zh": "这是「服务」。",
+        "en": "This is “service”.",
+        "token": "palvelu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "palvelu",
@@ -50939,8 +50939,8 @@
     {
       "id": "xw-kallis",
       "lemma": "kallis",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈkɑlːis/",
       "senses": [
@@ -50961,7 +50961,7 @@
           },
           "zh": "贵的",
           "en": "expensive",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -51051,8 +51051,8 @@
     {
       "id": "xw-halpa",
       "lemma": "halpa",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈhɑlpɑ/",
       "senses": [
@@ -51073,7 +51073,7 @@
           },
           "zh": "便宜的",
           "en": "cheap",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -51088,8 +51088,8 @@
       "topicId": "shops-services",
       "example": {
         "fi": "Tämä on halpa.",
-        "zh": "这是「便宜的」。",
-        "en": "This is “cheap”.",
+        "zh": "这是便宜的的。",
+        "en": "This is cheap.",
         "token": "halpa",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -51163,8 +51163,8 @@
     {
       "id": "xw-ilmainen",
       "lemma": "ilmainen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈilmɑinen/",
       "senses": [
@@ -51185,7 +51185,7 @@
           },
           "zh": "免费的",
           "en": "free",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -51200,8 +51200,8 @@
       "topicId": "shops-services",
       "example": {
         "fi": "Tämä on ilmainen.",
-        "zh": "这是「免费的」。",
-        "en": "This is “free”.",
+        "zh": "这是免费的的。",
+        "en": "This is free.",
         "token": "ilmainen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -51311,12 +51311,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Tämä ratkaisu säästää sekä aikaa että rahaa.",
-        "zh": "这个方案既节省时间又省钱。",
-        "en": "This plan saves both time and money.",
-        "token": "säästää",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on sää.",
+        "zh": "这是「天气」。",
+        "en": "This is “weather”.",
+        "token": "sää",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "sää",
@@ -51535,12 +51535,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Mitä kuuluu?",
-        "zh": "你好吗？",
-        "en": "How are you?",
-        "token": "kuuluu",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on kuu.",
+        "zh": "这是「月亮」。",
+        "en": "This is “moon”.",
+        "token": "kuu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "kuu",
@@ -52207,12 +52207,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Jos sataa, jäämme kotiin.",
-        "zh": "如果下雨，我们就待在家里。",
-        "en": "If it rains, we'll stay at home.",
-        "token": "jäämme",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on jää.",
+        "zh": "这是「冰」。",
+        "en": "This is “ice”.",
+        "token": "jää",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "jää",
@@ -52319,12 +52319,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Ulkona on kylmä ja tuulista.",
-        "zh": "外面很冷而且有风。",
-        "en": "It's cold and windy outside.",
-        "token": "tuulista",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on tuuli.",
+        "zh": "这是「风」。",
+        "en": "This is “wind”.",
+        "token": "tuuli",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "tuuli",
@@ -53775,12 +53775,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Se riippuu tilanteesta.",
-        "zh": "这取决于情况。",
-        "en": "It depends on the situation.",
-        "token": "riippuu",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on puu.",
+        "zh": "这是「树/木头」。",
+        "en": "This is “tree/wood”.",
+        "token": "puu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "puu",
@@ -54671,12 +54671,12 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Kaupunki aikoo parantaa pyöräilymahdollisuuksia keskustassa.",
-        "zh": "市政府计划改善市中心的骑行条件。",
-        "en": "The city government plans to improve cycling conditions in the city center.",
-        "token": "parantaa",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on ranta.",
+        "zh": "这是「海滩/岸边」。",
+        "en": "This is “beach/shore”.",
+        "token": "ranta",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "ranta",
@@ -56129,11 +56129,11 @@
       },
       "topicId": "weather-nature",
       "example": {
-        "fi": "Ulkona on kylmä ja tuulista.",
-        "zh": "外面很冷而且有风。",
-        "en": "It's cold and windy outside.",
-        "token": "tuulista",
-        "source": "sentence",
+        "fi": "Ulkona tuulee.",
+        "zh": "外面在刮风。",
+        "en": "It is windy outside.",
+        "token": "tuulee",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": null,
@@ -57944,8 +57944,8 @@
     {
       "id": "xw-onnellinen",
       "lemma": "onnellinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈonːelːinen/",
       "senses": [
@@ -57966,7 +57966,7 @@
           },
           "zh": "幸福的",
           "en": "happy",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -57981,8 +57981,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on onnellinen.",
-        "zh": "这是「幸福的」。",
-        "en": "This is “happy”.",
+        "zh": "这是幸福的的。",
+        "en": "This is happy.",
         "token": "onnellinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58056,8 +58056,8 @@
     {
       "id": "xw-iloinen",
       "lemma": "iloinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈiloinen/",
       "senses": [
@@ -58078,7 +58078,7 @@
           },
           "zh": "高兴的",
           "en": "joyful",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58093,8 +58093,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on iloinen.",
-        "zh": "这是「高兴的」。",
-        "en": "This is “joyful”.",
+        "zh": "这是高兴的的。",
+        "en": "This is joyful.",
         "token": "iloinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58168,8 +58168,8 @@
     {
       "id": "xw-surullinen",
       "lemma": "surullinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈsurulːinen/",
       "senses": [
@@ -58190,7 +58190,7 @@
           },
           "zh": "悲伤的",
           "en": "sad",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58205,8 +58205,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on surullinen.",
-        "zh": "这是「悲伤的」。",
-        "en": "This is “sad”.",
+        "zh": "这是悲伤的的。",
+        "en": "This is sad.",
         "token": "surullinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58280,8 +58280,8 @@
     {
       "id": "xw-vihainen",
       "lemma": "vihainen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈʋihɑinen/",
       "senses": [
@@ -58302,7 +58302,7 @@
           },
           "zh": "生气的",
           "en": "angry",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58317,8 +58317,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on vihainen.",
-        "zh": "这是「生气的」。",
-        "en": "This is “angry”.",
+        "zh": "这是生气的的。",
+        "en": "This is angry.",
         "token": "vihainen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58392,8 +58392,8 @@
     {
       "id": "xw-pelokas",
       "lemma": "pelokas",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈpelokɑs/",
       "senses": [
@@ -58414,7 +58414,7 @@
           },
           "zh": "害怕的",
           "en": "scared",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58429,8 +58429,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on pelokas.",
-        "zh": "这是「害怕的」。",
-        "en": "This is “scared”.",
+        "zh": "这是害怕的的。",
+        "en": "This is scared.",
         "token": "pelokas",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58504,8 +58504,8 @@
     {
       "id": "xw-rauhallinen",
       "lemma": "rauhallinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈrɑuhɑlːinen/",
       "senses": [
@@ -58526,7 +58526,7 @@
           },
           "zh": "平静的",
           "en": "calm",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58541,8 +58541,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on rauhallinen.",
-        "zh": "这是「平静的」。",
-        "en": "This is “calm”.",
+        "zh": "这是平静的的。",
+        "en": "This is calm.",
         "token": "rauhallinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58616,8 +58616,8 @@
     {
       "id": "xw-hermostunut",
       "lemma": "hermostunut",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈhermostunut/",
       "senses": [
@@ -58638,7 +58638,7 @@
           },
           "zh": "紧张的",
           "en": "nervous",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58653,8 +58653,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on hermostunut.",
-        "zh": "这是「紧张的」。",
-        "en": "This is “nervous”.",
+        "zh": "这是紧张的的。",
+        "en": "This is nervous.",
         "token": "hermostunut",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58728,8 +58728,8 @@
     {
       "id": "xw-innostunut",
       "lemma": "innostunut",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈinːostunut/",
       "senses": [
@@ -58750,7 +58750,7 @@
           },
           "zh": "兴奋的",
           "en": "excited",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58764,12 +58764,12 @@
       },
       "topicId": "emotions",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "kiinnostunut",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on innostunut.",
+        "zh": "这是兴奋的的。",
+        "en": "This is excited.",
+        "token": "innostunut",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "innostunut",
@@ -58840,8 +58840,8 @@
     {
       "id": "xw-pettynyt",
       "lemma": "pettynyt",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈpetːynyt/",
       "senses": [
@@ -58862,7 +58862,7 @@
           },
           "zh": "失望的",
           "en": "disappointed",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58877,8 +58877,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on pettynyt.",
-        "zh": "这是「失望的」。",
-        "en": "This is “disappointed”.",
+        "zh": "这是失望的的。",
+        "en": "This is disappointed.",
         "token": "pettynyt",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -58952,8 +58952,8 @@
     {
       "id": "xw-ylpea",
       "lemma": "ylpeä",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈylpeæ/",
       "senses": [
@@ -58974,7 +58974,7 @@
           },
           "zh": "骄傲的",
           "en": "proud",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -58989,8 +58989,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on ylpeä.",
-        "zh": "这是「骄傲的」。",
-        "en": "This is “proud”.",
+        "zh": "这是骄傲的的。",
+        "en": "This is proud.",
         "token": "ylpeä",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59064,8 +59064,8 @@
     {
       "id": "xw-ujo",
       "lemma": "ujo",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈujo/",
       "senses": [
@@ -59086,7 +59086,7 @@
           },
           "zh": "害羞的",
           "en": "shy",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59101,8 +59101,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on ujo.",
-        "zh": "这是「害羞的」。",
-        "en": "This is “shy”.",
+        "zh": "这是害羞的的。",
+        "en": "This is shy.",
         "token": "ujo",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59176,8 +59176,8 @@
     {
       "id": "xw-rohkea",
       "lemma": "rohkea",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈrohkeɑ/",
       "senses": [
@@ -59198,7 +59198,7 @@
           },
           "zh": "勇敢的",
           "en": "brave",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59213,8 +59213,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on rohkea.",
-        "zh": "这是「勇敢的」。",
-        "en": "This is “brave”.",
+        "zh": "这是勇敢的的。",
+        "en": "This is brave.",
         "token": "rohkea",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59288,8 +59288,8 @@
     {
       "id": "xw-rehellinen",
       "lemma": "rehellinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈrehelːinen/",
       "senses": [
@@ -59310,7 +59310,7 @@
           },
           "zh": "诚实的",
           "en": "honest",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59325,8 +59325,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on rehellinen.",
-        "zh": "这是「诚实的」。",
-        "en": "This is “honest”.",
+        "zh": "这是诚实的的。",
+        "en": "This is honest.",
         "token": "rehellinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59400,8 +59400,8 @@
     {
       "id": "xw-ahkera",
       "lemma": "ahkera",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈɑhkerɑ/",
       "senses": [
@@ -59422,7 +59422,7 @@
           },
           "zh": "勤奋的",
           "en": "diligent",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59437,8 +59437,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on ahkera.",
-        "zh": "这是「勤奋的」。",
-        "en": "This is “diligent”.",
+        "zh": "这是勤奋的的。",
+        "en": "This is diligent.",
         "token": "ahkera",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59512,8 +59512,8 @@
     {
       "id": "xw-laiska",
       "lemma": "laiska",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈlɑiskɑ/",
       "senses": [
@@ -59534,7 +59534,7 @@
           },
           "zh": "懒惰的",
           "en": "lazy",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59549,8 +59549,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on laiska.",
-        "zh": "这是「懒惰的」。",
-        "en": "This is “lazy”.",
+        "zh": "这是懒惰的的。",
+        "en": "This is lazy.",
         "token": "laiska",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59624,8 +59624,8 @@
     {
       "id": "xw-avulias",
       "lemma": "avulias",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈɑʋuliɑs/",
       "senses": [
@@ -59646,7 +59646,7 @@
           },
           "zh": "乐于助人的",
           "en": "helpful",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59661,8 +59661,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on avulias.",
-        "zh": "这是「乐于助人的」。",
-        "en": "This is “helpful”.",
+        "zh": "这是乐于助人的的。",
+        "en": "This is helpful.",
         "token": "avulias",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59736,8 +59736,8 @@
     {
       "id": "xw-kohtelias",
       "lemma": "kohtelias",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈkohteliɑs/",
       "senses": [
@@ -59758,7 +59758,7 @@
           },
           "zh": "有礼貌的",
           "en": "polite",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59773,8 +59773,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on kohtelias.",
-        "zh": "这是「有礼貌的」。",
-        "en": "This is “polite”.",
+        "zh": "这是有礼貌的的。",
+        "en": "This is polite.",
         "token": "kohtelias",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59848,8 +59848,8 @@
     {
       "id": "xw-karsivallinen",
       "lemma": "kärsivällinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈkærsiʋælːinen/",
       "senses": [
@@ -59870,7 +59870,7 @@
           },
           "zh": "有耐心的",
           "en": "patient",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59885,8 +59885,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on kärsivällinen.",
-        "zh": "这是「有耐心的」。",
-        "en": "This is “patient”.",
+        "zh": "这是有耐心的的。",
+        "en": "This is patient.",
         "token": "kärsivällinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -59960,8 +59960,8 @@
     {
       "id": "xw-luotettava",
       "lemma": "luotettava",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈluotetːɑʋɑ/",
       "senses": [
@@ -59982,7 +59982,7 @@
           },
           "zh": "可靠的",
           "en": "reliable",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -59997,8 +59997,8 @@
       "topicId": "emotions",
       "example": {
         "fi": "Tämä on luotettava.",
-        "zh": "这是「可靠的」。",
-        "en": "This is “reliable”.",
+        "zh": "这是可靠的的。",
+        "en": "This is reliable.",
         "token": "luotettava",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -61849,9 +61849,9 @@
       },
       "topicId": "household",
       "example": {
-        "fi": "Tämä on jätteet.",
-        "zh": "这是「废弃物」。",
-        "en": "This is “waste”.",
+        "fi": "Nämä ovat jätteet.",
+        "zh": "这些是「废弃物」。",
+        "en": "These are “waste”.",
         "token": "jätteet",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -63493,8 +63493,8 @@
     {
       "id": "xw-puhdas",
       "lemma": "puhdas",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈpuhdɑs/",
       "senses": [
@@ -63515,7 +63515,7 @@
           },
           "zh": "干净的",
           "en": "clean",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -63530,8 +63530,8 @@
       "topicId": "household",
       "example": {
         "fi": "Tämä on puhdas.",
-        "zh": "这是「干净的」。",
-        "en": "This is “clean”.",
+        "zh": "这是干净的的。",
+        "en": "This is clean.",
         "token": "puhdas",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -63605,8 +63605,8 @@
     {
       "id": "xw-likainen",
       "lemma": "likainen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈlikɑinen/",
       "senses": [
@@ -63627,7 +63627,7 @@
           },
           "zh": "脏的",
           "en": "dirty",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -63642,8 +63642,8 @@
       "topicId": "household",
       "example": {
         "fi": "Tämä on likainen.",
-        "zh": "这是「脏的」。",
-        "en": "This is “dirty”.",
+        "zh": "这是脏的的。",
+        "en": "This is dirty.",
         "token": "likainen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -63717,8 +63717,8 @@
     {
       "id": "xw-siisti",
       "lemma": "siisti",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈsiːsti/",
       "senses": [
@@ -63739,7 +63739,7 @@
           },
           "zh": "整洁的",
           "en": "tidy",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -63754,8 +63754,8 @@
       "topicId": "household",
       "example": {
         "fi": "Tämä on siisti.",
-        "zh": "这是「整洁的」。",
-        "en": "This is “tidy”.",
+        "zh": "这是整洁的的。",
+        "en": "This is tidy.",
         "token": "siisti",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -63829,8 +63829,8 @@
     {
       "id": "xw-sotkuinen",
       "lemma": "sotkuinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "A2",
       "ipa": "/ˈsotkuinen/",
       "senses": [
@@ -63851,7 +63851,7 @@
           },
           "zh": "凌乱的",
           "en": "messy",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -63866,8 +63866,8 @@
       "topicId": "household",
       "example": {
         "fi": "Tämä on sotkuinen.",
-        "zh": "这是「凌乱的」。",
-        "en": "This is “messy”.",
+        "zh": "这是凌乱的的。",
+        "en": "This is messy.",
         "token": "sotkuinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -64710,12 +64710,12 @@
       },
       "topicId": "pronouns",
       "example": {
-        "fi": "Tarvitsen apua.",
-        "zh": "我需要帮助。",
-        "en": "I need help.",
-        "token": "Tarvitsen",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “itse” on tärkeä.",
+        "zh": "「itse」这个词很重要。",
+        "en": "The word “itse” is important.",
+        "token": "itse",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "itse",
@@ -66278,12 +66278,12 @@
       },
       "topicId": "conjunctions",
       "example": {
-        "fi": "Vaikutus on suuri.",
-        "zh": "影响很大。",
-        "en": "The impact is significant.",
-        "token": "Vaikutus",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “vai” on tärkeä.",
+        "zh": "「vai」这个词很重要。",
+        "en": "The word “vai” is important.",
+        "token": "vai",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "vai",
@@ -67286,12 +67286,12 @@
       },
       "topicId": "society-public",
       "example": {
-        "fi": "Yhteiskunta muuttuu.",
-        "zh": "社会在变化。",
-        "en": "Society is changing.",
-        "token": "Yhteiskunta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on kunta.",
+        "zh": "这是「市镇」。",
+        "en": "This is “municipality”.",
+        "token": "kunta",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "kunta",
@@ -67958,9 +67958,9 @@
       },
       "topicId": "society-public",
       "example": {
-        "fi": "Tämä on vaalit.",
-        "zh": "这是「选举」。",
-        "en": "This is “election”.",
+        "fi": "Nämä ovat vaalit.",
+        "zh": "这些是「选举」。",
+        "en": "These are “election”.",
         "token": "vaalit",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -68687,12 +68687,12 @@
       },
       "topicId": "society-public",
       "example": {
-        "fi": "Olen vastuullinen, joustava ja opin nopeasti.",
-        "zh": "我有责任心、灵活，而且学习很快。",
-        "en": "I am responsible, flexible, and a quick learner.",
-        "token": "vastuullinen",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on vastuu.",
+        "zh": "这是「责任」。",
+        "en": "This is “responsibility”.",
+        "token": "vastuu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "vastuu",
@@ -70379,7 +70379,7 @@
         "zh": "新系统的引入需要对员工进行培训。",
         "en": "The introduction of the new system requires training for employees.",
         "token": "vaatii",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": null,
@@ -70489,12 +70489,12 @@
       },
       "topicId": "economy",
       "example": {
-        "fi": "Ympäristöystävälliset valinnat voivat vähentää kotitalouden kustannuksia.",
-        "zh": "环保选择可以降低家庭开支。",
-        "en": "Environmentally friendly choices can reduce household expenses.",
-        "token": "kotitalouden",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on talous.",
+        "zh": "这是「经济」。",
+        "en": "This is “economy”.",
+        "token": "talous",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "talous",
@@ -70601,9 +70601,9 @@
       },
       "topicId": "economy",
       "example": {
-        "fi": "Tämä on raha-asiat.",
-        "zh": "这是「财务」。",
-        "en": "This is “finance”.",
+        "fi": "Nämä ovat raha-asiat.",
+        "zh": "这些是「财务」。",
+        "en": "These are “finance”.",
         "token": "raha-asiat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -72281,9 +72281,9 @@
       },
       "topicId": "economy",
       "example": {
-        "fi": "Tämä on menot.",
-        "zh": "这是「支出」。",
-        "en": "This is “expenditure”.",
+        "fi": "Nämä ovat menot.",
+        "zh": "这些是「支出」。",
+        "en": "These are “expenditure”.",
         "token": "menot",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -72841,9 +72841,9 @@
       },
       "topicId": "economy",
       "example": {
-        "fi": "Tämä on markkinat.",
-        "zh": "这是「市场」。",
-        "en": "This is “market”.",
+        "fi": "Nämä ovat markkinat.",
+        "zh": "这些是「市场」。",
+        "en": "These are “market”.",
         "token": "markkinat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -73813,8 +73813,8 @@
     {
       "id": "xw-kannattava",
       "lemma": "kannattava",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "B1",
       "ipa": "/ˈkɑnːɑtːɑʋɑ/",
       "senses": [
@@ -73835,7 +73835,7 @@
           },
           "zh": "有利可图的",
           "en": "profitable",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -73850,8 +73850,8 @@
       "topicId": "economy",
       "example": {
         "fi": "Tämä on kannattava.",
-        "zh": "这是「有利可图的」。",
-        "en": "This is “profitable”.",
+        "zh": "这是有利可图的的。",
+        "en": "This is profitable.",
         "token": "kannattava",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -73925,8 +73925,8 @@
     {
       "id": "xw-taloudellinen",
       "lemma": "taloudellinen",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "adjective",
+      "posZh": "形容词",
       "cefr": "B1",
       "ipa": "/ˈtɑloudelːinen/",
       "senses": [
@@ -73947,7 +73947,7 @@
           },
           "zh": "经济的",
           "en": "economic",
-          "posZh": "名词"
+          "posZh": "形容词"
         }
       ],
       "provenance": {
@@ -73962,8 +73962,8 @@
       "topicId": "economy",
       "example": {
         "fi": "Tämä on taloudellinen.",
-        "zh": "这是「经济的」。",
-        "en": "This is “economic”.",
+        "zh": "这是经济的的。",
+        "en": "This is economic.",
         "token": "taloudellinen",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -74130,12 +74130,12 @@
       },
       "topicId": "economy",
       "example": {
-        "fi": "Minä haluan maksaa takaisin.",
-        "zh": "我想偿还。",
-        "en": "I want to pay back.",
+        "fi": "Yritän maksaa takaisin ensi kuussa.",
+        "zh": "我争取下个月还清。",
+        "en": "I'll try to pay it back next month.",
         "token": "maksaa takaisin",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": null,
       "verb": {
@@ -74639,9 +74639,9 @@
       },
       "topicId": "media-tech",
       "example": {
-        "fi": "Tämä on uutiset.",
-        "zh": "这是「新闻节目」。",
-        "en": "This is “news program”.",
+        "fi": "Nämä ovat uutiset.",
+        "zh": "这些是「新闻节目」。",
+        "en": "These are “news program”.",
         "token": "uutiset",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -80412,9 +80412,9 @@
       },
       "topicId": "travel",
       "example": {
-        "fi": "Tämä on matkatavarat.",
-        "zh": "这是「行李」。",
-        "en": "This is “luggage”.",
+        "fi": "Nämä ovat matkatavarat.",
+        "zh": "这些是「行李」。",
+        "en": "These are “luggage”.",
         "token": "matkatavarat",
         "source": "template",
         "reviewStatus": "auto-derived"
@@ -83273,12 +83273,12 @@
       },
       "topicId": "healthy-living",
       "example": {
-        "fi": "Mitä kuuluu?",
-        "zh": "你好吗？",
-        "en": "How are you?",
-        "token": "kuuluu",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on luu.",
+        "zh": "这是「骨头」。",
+        "en": "This is “bones”.",
+        "token": "luu",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "luu",
@@ -83609,12 +83609,12 @@
       },
       "topicId": "healthy-living",
       "example": {
-        "fi": "Yhteiskunta muuttuu.",
-        "zh": "社会在变化。",
-        "en": "Society is changing.",
-        "token": "Yhteiskunta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on uni.",
+        "zh": "这是「睡眠」。",
+        "en": "This is “sleep”.",
+        "token": "uni",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "uni",
@@ -86077,12 +86077,12 @@
       },
       "topicId": "healthy-living",
       "example": {
-        "fi": "Tutkimus on mahdollisuus.",
-        "zh": "这项研究是一个机会。",
-        "en": "The study is an opportunity.",
-        "token": "Tutkimus",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Minä tutkin.",
+        "zh": "我检查/研究。",
+        "en": "I examine.",
+        "token": "tutkin",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": null,
       "verb": {
@@ -86586,7 +86586,7 @@
         "zh": "做决定之前，最好比较不同的选择。",
         "en": "It's best to compare different options before making a decision.",
         "token": "vaihtoehtoja",
-        "source": "sentence",
+        "source": "manual",
         "reviewStatus": "human-reviewed"
       },
       "number": {
@@ -87702,12 +87702,12 @@
       },
       "topicId": "connectors",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "asiakaspalvelusta",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on asia.",
+        "zh": "这是「事情」。",
+        "en": "This is “matter”.",
+        "token": "asia",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "asia",
@@ -88486,12 +88486,12 @@
       },
       "topicId": "connectors",
       "example": {
-        "fi": "Minä perustelen vastausta.",
-        "zh": "我为这个回答说明理由。",
-        "en": "I justify the answer.",
-        "token": "perustelen",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Tämä on peruste.",
+        "zh": "这是「依据」。",
+        "en": "This is “basis”.",
+        "token": "peruste",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "peruste",
@@ -90614,12 +90614,12 @@
       },
       "topicId": "connectors",
       "example": {
-        "fi": "Tämä on sen vuoksi.",
-        "zh": "这是「因此」。",
-        "en": "This is “therefore”.",
+        "fi": "Sää on huono, ja sen vuoksi jäämme kotiin.",
+        "zh": "天气不好，因此我们待在家里。",
+        "en": "The weather is bad, and therefore we are staying home.",
         "token": "sen vuoksi",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "number": {
         "singular": "sen vuoksi",
@@ -96365,8 +96365,8 @@
     {
       "id": "xw-riippua",
       "lemma": "riippua",
-      "pos": "noun",
-      "posZh": "名词",
+      "pos": "verb",
+      "posZh": "动词",
       "cefr": "B1",
       "ipa": "/ˈriːpːuɑ/",
       "senses": [
@@ -96387,7 +96387,7 @@
           },
           "zh": "取决于",
           "en": "depend on",
-          "posZh": "名词"
+          "posZh": "动词"
         }
       ],
       "provenance": {
@@ -96401,77 +96401,22 @@
       },
       "topicId": "extended-verbs",
       "example": {
-        "fi": "Tämä on riippua.",
-        "zh": "这是「取决于」。",
-        "en": "This is “depend on”.",
-        "token": "riippua",
-        "source": "template",
-        "reviewStatus": "auto-derived"
+        "fi": "Se riippuu tilanteesta.",
+        "zh": "这取决于情况。",
+        "en": "It depends on the situation.",
+        "token": "riippuu",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
-      "number": {
-        "singular": "riippua",
-        "plural": "riipuat",
-        "note": "主格单复数；其他格另有复数形式，见完整变格表"
-      },
-      "nominal": {
-        "stems": {
-          "strong": "riippua-",
-          "weak": "riipua-"
-        },
-        "gradation": "pp~p",
-        "harmony": "back",
-        "kotusType": null,
-        "declensionClass": "Kotus 52 型",
-        "caseForms": [
-          {
-            "case": "nom",
-            "form": "riippua",
-            "suffix": "—",
-            "stemUsed": "strong",
-            "cefr": "A1",
-            "label": "主格 nominatiivi"
-          },
-          {
-            "case": "gen",
-            "form": "riipuan",
-            "suffix": "-n",
-            "stemUsed": "weak",
-            "cefr": "A1",
-            "label": "属格 genetiivi"
-          },
-          {
-            "case": "par",
-            "form": "riippuata",
-            "suffix": "-ta",
-            "stemUsed": "strong",
-            "cefr": "A1",
-            "label": "部分格 partitiivi"
-          },
-          {
-            "case": "ine",
-            "form": "riipuassa",
-            "suffix": "-ssa",
-            "stemUsed": "weak",
-            "cefr": "A1",
-            "label": "内格 inessiivi"
-          },
-          {
-            "case": "ela",
-            "form": "riipuasta",
-            "suffix": "-sta",
-            "stemUsed": "weak",
-            "cefr": "A1",
-            "label": "出格 elatiivi"
-          },
-          {
-            "case": "ill",
-            "form": "riippuahan",
-            "suffix": "-hVn",
-            "stemUsed": "strong",
-            "cefr": "A1",
-            "label": "入格 illatiivi"
-          }
-        ]
+      "number": null,
+      "verb": {
+        "verbType": 1,
+        "kotusType": 52,
+        "infinitiveEnding": "元音 + -a/-ä",
+        "presentStem": "riippu-",
+        "present1sg": "riipun",
+        "past3sg": "riippui",
+        "nutParticiple": "riippunut"
       }
     },
     {
@@ -97254,12 +97199,12 @@
       },
       "topicId": "extended-verbs",
       "example": {
-        "fi": "Milloin juna lähtee?",
-        "zh": "火车什么时候出发？",
-        "en": "When does the train depart?",
-        "token": "Milloin",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Minä luon.",
+        "zh": "我创造。",
+        "en": "I create.",
+        "token": "luon",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": null,
       "verb": {
@@ -97881,12 +97826,12 @@
       },
       "topicId": "extended-verbs",
       "example": {
-        "fi": "Minun mielestäni…",
-        "zh": "在我看来……",
-        "en": "In my opinion...",
-        "token": "mielestäni",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Minä estän.",
+        "zh": "我阻止。",
+        "en": "I prevent.",
+        "token": "estän",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": null,
       "verb": {
@@ -98451,12 +98396,12 @@
       },
       "topicId": "extended-verbs",
       "example": {
-        "fi": "Olen kiinnostunut tehtävästä, koska minulla on kokemusta asiakaspalvelusta.",
-        "zh": "我对这个职位感兴趣，因为我有客户服务经验。",
-        "en": "I am interested in this position because I have customer service experience.",
-        "token": "kiinnostunut",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Minä innostun.",
+        "zh": "我兴奋。",
+        "en": "I get excited.",
+        "token": "innostun",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": null,
       "verb": {
@@ -99349,12 +99294,12 @@
       },
       "topicId": "conjunctions",
       "example": {
-        "fi": "Kieli on vivahteinen.",
-        "zh": "语言充满细微差别。",
-        "en": "Language is nuanced.",
-        "token": "Kieli",
-        "source": "sentence",
-        "reviewStatus": "human-reviewed"
+        "fi": "Sana “eli” on tärkeä.",
+        "zh": "「eli」这个词很重要。",
+        "en": "The word “eli” is important.",
+        "token": "eli",
+        "source": "template",
+        "reviewStatus": "auto-derived"
       },
       "number": {
         "singular": "eli",

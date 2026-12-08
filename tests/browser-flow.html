@@ -178,7 +178,11 @@
     // The A1-B1 workbook import produces dozens of groups per level; keep the
     // reviewed demo group as the first card instead of pinning a demo count.
     ok('home: A1 shows the reviewed first group', $$('.gcard').length >= 5 && $$('.gcard .gid')[0]?.textContent === 'A1-W-01')
-    ok('home: lean hero has no descriptive paragraph', $('.hero p') === null)
+    ok('home: lean hero has no heading or descriptive paragraph', $('.hero h2') === null && $('.hero p') === null)
+    ok('home: study-days stat carries a star icon', (() => {
+      const stat = $$('.stat').find((s) => s.textContent.includes('累计学习'))
+      return !!stat?.querySelector('svg.star')
+    })())
     ok('home: no level hint or section descriptions', $('.levelhint') === null &&
       $$('.section-head span').length === 0)
     ok('home: no marketing subtitle or long footnote',
@@ -587,8 +591,8 @@
     ok('uiLang: preference persisted', window.FI.Store.load().preferences.uiLang === 'en')
     ok('uiLang: html lang attribute follows', document.documentElement.lang === 'en')
     ok('uiLang: document title translated', document.title.includes('One word, one picture'))
-    ok('uiLang: home chrome is English', $('.hero h2')?.textContent.includes('CEFR levels') &&
-      !$('.hero h2')?.textContent.includes('按'))
+    ok('uiLang: home chrome is English', $('[data-act="games"]')?.textContent.includes('Review games') &&
+      !$('[data-act="games"]')?.textContent.includes('游戏'))
     ok('uiLang: group titles are English', $('.gcard h4')?.textContent.includes('Places & objects'))
     click('[data-act="settings"]')
     ok('uiLang: settings preferences line is English', $('.modal')?.textContent.includes('Current: interface'))
@@ -605,7 +609,7 @@
     click('[data-act="discard"]')
     setPref('uiLang', 'zh')
     ok('uiLang: settings toggle returns to Chinese',
-      window.FI.Store.load().preferences.uiLang === 'zh' && $('.hero h2')?.textContent.includes('按 CEFR 分级'))
+      window.FI.Store.load().preferences.uiLang === 'zh' && $('[data-act="games"]')?.textContent.includes('游戏复习'))
     click('[data-act="start-group"][data-id="A1-W-01"]')
     click('[data-act="pause"]')
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length

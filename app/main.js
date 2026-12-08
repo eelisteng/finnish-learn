@@ -1261,11 +1261,10 @@
       </div>
 
       <div class="hero">
-        <h2>${th('home.hero.title')}</h2>
         <div class="stats">
           <div class="stat"><span>${th('home.stat.completed')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
           <div class="stat"><span>${th('home.stat.items')}</span><b>${pack.words.length + pack.sentences.length}<small>${th('home.stat.itemsUnit')}</small></b></div>
-          <div class="stat"><span>${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></div>
+          <div class="stat"><span class="stat-star">${starSvg()}${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></div>
           <button class="stat stat-btn" data-act="mistakes" title="${th('mistake.entry.title')}"><span>${th('home.stat.mistakes')}</span><b>${mistakes}<small>${th('home.stat.unit')}</small></b></button>
         </div>
       </div>

@@ -35,7 +35,8 @@ window.Audio = class {
   constructor() { this._src = '' }
   set src(v) { this._src = v } get src() { return this._src }
   set currentTime(v) {} get currentTime() { return 0 }
-  pause() {} play() { return Promise.resolve() }
+  pause() {}
+  play() { (window.__clipCalls ||= []).push(this._src); return Promise.resolve() }
 }
 </script>
 <script src="app/data.js"></script>
@@ -327,10 +328,15 @@ window.Audio = class {
       acted && $('#slots input.slot.cursor')?.dataset.slot !== cursorBefore,
       `before=${cursorBefore} after=${$('#slots input.slot.cursor')?.dataset.slot}`)
     if (MODE === 'dictation') {
-      const firstWord = FI.Store.load().session.round.questions[0].audioText
-      ok('dictation: prompt auto-plays once on entry',
-        (window.__speakCalls || []).length === 1 && window.__speakCalls[0] === firstWord,
-        JSON.stringify(window.__speakCalls || []))
+      const q0 = FI.Store.load().session.round.questions[0]
+      const clips = window.__clipCalls || []
+      const spoken = window.__speakCalls || []
+      // A produced clip wins over browser TTS, so "auto-plays once" must hold
+      // for whichever source the item actually uses.
+      const plays = clips.length + spoken.length
+      const rightOne = clips.length ? clips[0] === q0.audioFile : spoken[0] === q0.audioText
+      ok('dictation: prompt auto-plays once on entry', plays === 1 && rightOne,
+        JSON.stringify({ clips, spoken, audioFile: q0.audioFile, audioText: q0.audioText }))
     }
     const hint = $('.answer-row [data-act="hint"]')
     if (hint) hint.click()

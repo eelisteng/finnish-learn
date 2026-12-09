@@ -19,13 +19,17 @@
    card flips over to its illustration and the word is read aloud once. */
 (function () {
   const FI = window.FI
-  const { pack, groups: groupIndex } = window.FI_DATA
+  const { pack, groups: groupIndex, topics: topicTable } = window.FI_DATA
   const maps = FI.itemMaps(pack)
   const groupById = new Map(groupIndex.groups.map((g) => [g.id, g]))
   const app = document.getElementById('app')
   const modalRoot = document.getElementById('modal-root')
   const celebrateRoot = document.getElementById('celebrate-root')
   const toastEl = document.getElementById('toast')
+
+  // Codex cards are rendered in pages. 980 words with 980 WebP illustrations
+  // would otherwise build one enormous DOM in a single innerHTML write.
+  const CODEX_PAGE = 60
 
   // Browser regression sets FI_FAST_TEST to collapse every transition timer.
   const FAST = Boolean(window.FI_FAST_TEST)
@@ -56,6 +60,11 @@
     view: 'home', level: state.preferences.targetLevel ?? 'A1', timer: null, token: 0,
     transition: false, modal: false,
     mistakeKind: 'word', mistakeLevel: 'all', mistakeSelected: [], confirmMistakeClear: false,
+    // Codex (图鉴): a read-only browse layer over every word in the pack. It
+    // never touches practice progress, the mistake book or the fixed pipeline.
+    // `shown` caps the flat (ungrouped) list; `shownBy` caps each group
+    // separately so one group's "more" never expands the others.
+    codex: { q: '', level: 'all', topic: 'all', group: 'level', detailId: null, shown: CODEX_PAGE, shownBy: {} },
   }
   let pendingImport = null
   let lastSlot = null
@@ -237,12 +246,13 @@
      shown as-is in both light and dark themes (the art carries its own
      background), so no theme-dependent src rewrite is needed. Any other
      format kept for reference is also displayed unchanged. */
-  function picture(image, seed, cls, alt) {
+  function picture(image, seed, cls, alt, lazy) {
     const label = esc(alt ?? imageAlt(image) ?? t('mem.imageFallback'))
     if (image?.path) {
-      // A missing illustration must degrade to the geometric placeholder
-      // instead of leaking long alt text into the card.
-      return `<img class="${cls}" src="${esc(image.path)}" alt="${label}" data-motif="${esc(image.motif ?? 'idea')}" data-seed="${esc(seed)}">`
+      // `lazy` is for long grids (the codex): without it every illustration in
+      // the list is fetched up front, including the ones far below the fold.
+      const defer = lazy ? ' loading="lazy" decoding="async"' : ''
+      return `<img class="${cls}" src="${esc(image.path)}" alt="${label}" data-motif="${esc(image.motif ?? 'idea')}" data-seed="${esc(seed)}"${defer}>`
     }
     return `<div class="${cls}" role="img" aria-label="${label}">${FI.motifSVG(image?.motif ?? 'idea', seed)}</div>`
   }
@@ -1323,6 +1333,237 @@
     return out
   }
 
+  /* ── codex (图鉴) ───────────────────────────────────────────
+     A read-only browse layer over every word in the pack: picture, lemma,
+     meaning, level and topic. It writes nothing to state, so it can never
+     disturb group progress, the mistake book or the fixed pipeline.       */
+
+  /** Fold the Finnish vowel letters so a search for "syoda" finds "syödä" and
+      "a" finds "ä". Searches are otherwise plain case-insensitive substring. */
+  function foldSearch(s) {
+    return String(s ?? '')
+      .toLocaleLowerCase('fi')
+      .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/å/g, 'a')
+      .replace(/é/g, 'e').replace(/ü/g, 'u')
+      .trim()
+  }
+
+  /** Every word matching the current search / level / topic filter, in a
+      stable order: the pack order, which is already level-then-source. */
+  function codexWords() {
+    const c = ui.codex
+    const needle = foldSearch(c.q)
+    return pack.words.filter((w) => {
+      if (c.level !== 'all' && w.cefr !== c.level) return false
+      if (c.topic !== 'all' && w.topicId !== c.topic) return false
+      if (!needle) return true
+      const m = FI.itemMeaning(w, 'word')
+      return foldSearch(w.lemma).includes(needle) ||
+        foldSearch(m.zh).includes(needle) ||
+        foldSearch(m.en).includes(needle)
+    })
+  }
+
+  /** Topic ids present in the pack, ordered by how many words they hold so the
+      biggest subjects sit at the top of the picker. */
+  function codexTopics() {
+    const counts = new Map()
+    for (const w of pack.words) {
+      if (!w.topicId) continue
+      counts.set(w.topicId, (counts.get(w.topicId) ?? 0) + 1)
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([id, n]) => ({ id, n, label: FI.topicLabel(topicTable, id, uiLang()) }))
+  }
+
+  /** Split the filtered words into headed sections. `none` returns a single
+      unnamed section so the grid markup stays identical in all three modes. */
+  function codexSections(words) {
+    const mode = ui.codex.group
+    if (mode === 'none') return [{ key: '', label: '', items: words }]
+    const by = new Map()
+    for (const w of words) {
+      const key = mode === 'level' ? w.cefr : (w.topicId ?? '')
+      if (!by.has(key)) by.set(key, [])
+      by.get(key).push(w)
+    }
+    const order = mode === 'level'
+      ? FI.CEFR
+      : codexTopics().map((x) => x.id)
+    const keys = [...by.keys()].sort((a, b) => {
+      const ia = order.indexOf(a), ib = order.indexOf(b)
+      if (ia !== ib) return (ia < 0 ? order.length : ia) - (ib < 0 ? order.length : ib)
+      return a.localeCompare(b)
+    })
+    return keys.map((key) => ({
+      key,
+      label: mode === 'level' ? key : FI.topicLabel(topicTable, key, uiLang()),
+      items: by.get(key),
+    }))
+  }
+
+  /** Any filter change invalidates every page cap, otherwise a narrowed
+      result set would keep the old (larger) caps and defeat paging. */
+  function resetCodexPaging() {
+    ui.codex.shown = CODEX_PAGE
+    ui.codex.shownBy = {}
+  }
+
+  /** The filtered words in the exact order the grid renders them. Prev/next in
+      the detail view walk this, so "next" is always the next card on screen —
+      paging and grouping must never make the arrows skip or repeat a word. */
+  function codexOrder() {
+    return codexSections(codexWords()).flatMap((s) => s.items)
+  }
+
+  function codexCard(w) {
+    const m = FI.itemMeaning(w, 'word')
+    const topic = FI.topicLabel(topicTable, w.topicId, uiLang())
+    // The whole card is the button: the picture is the obvious target, but a
+    // learner tapping the lemma or the gloss means the same thing.
+    return `<button class="ccard" data-act="codex-open" data-id="${esc(w.id)}" title="${th('codex.card.open')}">
+      ${picture(w.senses[0].image, w.id, 'ccard-pic', w.lemma, true)}
+      <span class="ccard-body">
+        <b class="ccard-lemma fi">${esc(w.lemma)}</b>
+        <span class="ccard-meaning">${meaningLines(m.zh, m.en)}</span>
+        <span class="ccard-meta"><span class="badge blue">${esc(w.cefr)}</span>${topic ? `<span class="badge">${esc(topic)}</span>` : ''}</span>
+      </span>
+    </button>`
+  }
+
+  /** Only the grid + count, so typing can refresh results without replacing
+      the search input (replacing it would break IME composition on phones). */
+  function codexResultsHTML() {
+    const c = ui.codex
+    const words = codexWords()
+    const sections = codexSections(words)
+    const grouped = c.group !== 'none'
+    const unfiltered = c.level === 'all' && c.topic === 'all' && !c.q
+    const count = `<p class="codex-count">${th(unfiltered ? 'codex.count' : 'codex.count.filtered', { n: words.length })}</p>`
+    if (!words.length) return `${count}<div class="empty">${th('codex.search.none')}</div>`
+
+    // Ungrouped: one flat list, paged. Grouped: EVERY group gets a heading and
+    // its own page, so "by level" really shows all six levels and "by topic"
+    // really shows every topic. A single global cap would fill the page with
+    // the first group and bury all the others behind "load more", which is the
+    // opposite of what grouping is for.
+    if (!grouped) {
+      const visible = words.slice(0, c.shown)
+      const remaining = words.length - visible.length
+      return `${count}
+        <div class="codex-grid">${visible.map(codexCard).join('')}</div>
+        ${remaining > 0 ? `<div class="codex-more"><button class="btn" data-act="codex-more">${th('codex.more', { n: remaining })}</button></div>` : ''}`
+    }
+    const body = sections.map((sec) => {
+      const cap = c.shownBy[sec.key] ?? CODEX_PAGE
+      const items = sec.items.slice(0, cap)
+      const rest = sec.items.length - items.length
+      return `<h4 class="codex-sec">${esc(sec.label)}<span>${sec.items.length}</span></h4>
+        <div class="codex-grid">${items.map(codexCard).join('')}</div>
+        ${rest > 0 ? `<div class="codex-more"><button class="btn sm ghost" data-act="codex-more" data-key="${esc(sec.key)}">${th('codex.more', { n: rest })}</button></div>` : ''}`
+    }).join('')
+    return `${count}${body}`
+  }
+
+  function renderCodex() {
+    const c = ui.codex
+    const topics = codexTopics()
+    const levelTabs = ['all', ...FI.CEFR].map((l) =>
+      `<button class="leveltab ${l === c.level ? 'active' : ''}" data-act="codex-level" data-level="${l}">${l === 'all' ? esc(t('codex.level.all')) : esc(l)}</button>`).join('')
+    const topicOptions = [`<option value="all">${esc(t('codex.topic.all'))}</option>`]
+      .concat(topics.map((x) => `<option value="${esc(x.id)}" ${x.id === c.topic ? 'selected' : ''}>${esc(x.label)} · ${x.n}</option>`))
+      .join('')
+    const groupTabs = [['none', t('codex.group.none')], ['level', t('codex.group.level')], ['topic', t('codex.group.topic')]]
+      .map(([v, label]) => `<button class="leveltab ${v === c.group ? 'active' : ''}" data-act="codex-group" data-group="${v}">${esc(label)}</button>`).join('')
+
+    app.innerHTML = `<div class="wrap">
+      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('codex.title')}</p></div></div>
+        <button class="btn sm" data-act="codex-back">${th('codex.back')}</button></div>
+      <div class="hero"><h2>${th('codex.title')}</h2><p>${th('codex.desc', { n: pack.words.length })}</p>
+        <div class="codex-search">
+          <input type="search" id="codex-q" value="${esc(c.q)}" placeholder="${th('codex.search')}" autocomplete="off" spellcheck="false">
+          <button class="btn sm ghost" data-act="codex-clear" id="codex-clear" ${c.q ? '' : 'hidden'}>${th('codex.search.clear')}</button>
+        </div>
+        <div class="leveltabs">${levelTabs}</div>
+        <div class="codex-filters">
+          <label class="codex-pick"><span>${th('codex.topic')}</span>
+            <select id="codex-topic" data-act="codex-topic">${topicOptions}</select></label>
+          <div class="codex-groups"><span>${th('codex.group.label')}</span>${groupTabs}</div>
+        </div>
+      </div>
+      <div id="codex-results">${codexResultsHTML()}</div>
+    </div>`
+  }
+
+  /** Refresh only the results region, keeping the search box (and the caret)
+      exactly where the learner left it. */
+  function refreshCodexResults() {
+    const box = document.getElementById('codex-results')
+    if (!box) { renderCodex(); return }
+    box.innerHTML = codexResultsHTML()
+    const clear = document.getElementById('codex-clear')
+    if (clear) clear.hidden = !ui.codex.q
+  }
+
+  /** The word detail reuses the memorise card so a codex entry and a practice
+      card can never drift apart in what they show. */
+  function renderCodexDetail() {
+    const id = ui.codex.detailId
+    const item = maps.words.get(id)
+    if (!item) { ui.codex.detailId = null; renderCodex(); return }
+    // A word can be opened from a filter it no longer matches (a deep link, or
+    // a filter change while the detail is open). Keep it viewable, but fall
+    // back to the whole pack for prev/next so the arrows still do something.
+    const order = codexOrder()
+    const list = order.some((w) => w.id === id) ? order : pack.words
+    const pos = list.findIndex((w) => w.id === id)
+    const prev = pos > 0 ? list[pos - 1] : null
+    const next = pos >= 0 && pos < list.length - 1 ? list[pos + 1] : null
+    const topic = FI.topicLabel(topicTable, item.topicId, uiLang())
+    app.innerHTML = `<div class="wrap">
+      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('codex.title')}</p></div></div>
+        <button class="btn sm" data-act="codex-detail-back">${th('codex.detail.back')}</button></div>
+      <div class="stage">
+        <div class="stage-head"><h3>${esc(item.lemma)}</h3>
+          <span class="pill">${th('codex.detail.pos', { pos: pos + 1, total: list.length })}</span>
+          ${topic ? `<span class="pill teal">${esc(topic)}</span>` : ''}</div>
+        ${memorizeWord(item)}
+        <div class="stage-foot">
+          <button class="btn sm" data-act="codex-prev" data-id="${esc(prev?.id ?? '')}" ${prev ? '' : 'disabled'}>← ${th('codex.detail.prev')}</button>
+          <span class="spacer"></span><span class="tip">${th('codex.detail.keys')}</span>
+          <button class="btn sm" data-act="codex-next" data-id="${esc(next?.id ?? '')}" ${next ? '' : 'disabled'}>${th('codex.detail.next')} →</button>
+        </div>
+      </div>
+    </div>`
+    autoSpeakCodex()
+  }
+
+  /** Read the lemma and then its example sentence, exactly like a memorise
+      card. Keyed per word so a re-render of the same entry never repeats. */
+  function autoSpeakCodex() {
+    const id = ui.codex.detailId
+    if (!id || !AUTOPLAY) return
+    const item = maps.words.get(id)
+    if (!item) return
+    const key = `codex:${id}`
+    if (ui.codex._spoken === key) return
+    ui.codex._spoken = key
+    const steps = [{ text: item.lemma, path: FI.itemAudio(item), sec: FI.itemAudioSec(item) }]
+    const ex = item.example
+    if (ex?.fi) steps.push({ text: ex.fi, path: ex.audio?.path ?? null, sec: FI.itemAudioSec(ex) })
+    speakSequence(steps)
+  }
+
+  function openCodexDetail(id) {
+    if (!maps.words.has(id)) return
+    ui.codex.detailId = id
+    ui.codex._spoken = null
+    ui.view = 'codexDetail'
+    stopTimers()
+    render()
+  }
+
   function renderMistakes() {
     const all = mistakeEntries()
     const filtered = all.filter((x) =>
@@ -1440,6 +1681,7 @@
     app.innerHTML = `<div class="wrap">
       <div class="topbar">
         <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
+        <button class="btn sm" data-act="codex">${th('codex.entry')}</button>
         <button class="btn sm" data-act="games">${th('game.entry')}</button>
         <button class="btn sm" data-act="settings">${th('home.settings')}</button>
       </div>
@@ -1842,6 +2084,8 @@
     else if (ui.view === 'games') renderGames()
     else if (ui.view === 'gameplay') renderGameplay()
     else if (ui.view === 'mistakes') renderMistakes()
+    else if (ui.view === 'codex') renderCodex()
+    else if (ui.view === 'codexDetail') renderCodexDetail()
     else renderLearn()
   }
 
@@ -2024,6 +2268,30 @@
       case 'level': ui.level = el.dataset.level; persist(); render(); break
       case 'start-group': startGroup(el.dataset.id); break
       case 'games': gameSession = null; ui.view = 'games'; render(); break
+      case 'codex': ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); break
+      case 'codex-back': ui.codex.detailId = null; ui.codexFocus = false; ui.view = 'home'; stopTimers(); render(); break
+      case 'codex-level': ui.codex.level = el.dataset.level; resetCodexPaging(); refreshCodexResults(); break
+      case 'codex-group': ui.codex.group = el.dataset.group; resetCodexPaging(); refreshCodexResults(); break
+      case 'codex-more': {
+        const key = el.dataset.key
+        // Grouped: grow only the group that was tapped. Flat: grow the list.
+        if (key) ui.codex.shownBy[key] = (ui.codex.shownBy[key] ?? CODEX_PAGE) + CODEX_PAGE
+        else ui.codex.shown += CODEX_PAGE
+        refreshCodexResults()
+        break
+      }
+      case 'codex-clear': {
+        ui.codex.q = ''; resetCodexPaging()
+        const box = document.getElementById('codex-q')
+        if (box) { box.value = ''; box.focus() }
+        refreshCodexResults()
+        break
+      }
+      case 'codex-open': openCodexDetail(el.dataset.id); break
+      case 'codex-detail-back': ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); break
+      case 'codex-prev': case 'codex-next':
+        if (el.dataset.id) openCodexDetail(el.dataset.id)
+        break
       case 'mistakes': ui.confirmMistakeClear = false; ui.view = 'mistakes'; render(); break
       case 'mistakes-back': ui.confirmMistakeClear = false; ui.view = 'home'; render(); break
       case 'mistake-kind': ui.mistakeKind = el.dataset.kind; ui.confirmMistakeClear = false; render(); break
@@ -2134,6 +2402,14 @@
     if (e.target?.dataset?.slot !== undefined) lastSlot = Number(e.target.dataset.slot)
   })
   app.addEventListener('input', (e) => {
+    // Codex search: refresh the grid only, never the input the learner is
+    // typing into (a re-render mid-composition breaks phone IMEs).
+    if (e.target?.id === 'codex-q') {
+      ui.codex.q = e.target.value
+      resetCodexPaging()
+      refreshCodexResults()
+      return
+    }
     const el = e.target.closest?.('[data-slot]')
     if (!el || !session || !LETTER_MODES.includes(session.phase)) return
     const r = session.round
@@ -2152,6 +2428,13 @@
     if (e.target.id === 'import-file' && e.target.files?.[0]) {
       handleImportFile(e.target.files[0]).catch(() => toast(t('toast.fileRead')))
       e.target.value = ''
+      return
+    }
+    // A <select> fires change, not click, so the topic picker is wired here.
+    if (e.target.id === 'codex-topic') {
+      ui.codex.topic = e.target.value || 'all'
+      resetCodexPaging()
+      refreshCodexResults()
     }
   })
   modalRoot.addEventListener('click', (e) => {
@@ -2196,6 +2479,18 @@
   })
   document.addEventListener('keydown', (e) => {
     if (ui.modal) { if (e.key === 'Escape') closeModal(); return }
+    // Codex detail: ← / → walk the current filtered list, Esc goes back.
+    if (ui.view === 'codexDetail') {
+      if (e.key === 'Escape') { ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); return }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const order = codexOrder()
+        const pool = order.some((w) => w.id === ui.codex.detailId) ? order : pack.words
+        const pos = pool.findIndex((w) => w.id === ui.codex.detailId)
+        const target = e.key === 'ArrowLeft' ? pool[pos - 1] : pool[pos + 1]
+        if (target) { e.preventDefault(); openCodexDetail(target.id) }
+      }
+      return
+    }
     if (ui.view === 'gameplay' && gameSession) {
       if (e.key === 'Escape') { exitGame(); return }
       if (/^[1-4]$/.test(e.key) && ['soundPic', 'paradigm'].includes(gameSession.game)) {

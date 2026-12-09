@@ -199,9 +199,10 @@
     ok('home: no marketing subtitle or long footnote',
       !$('.brand p')?.textContent.includes('免登录') &&
       !$('.brand p')?.textContent.includes('导入导出') && $('.footnote') === null)
-    ok('home: topbar keeps only games + settings (no study days)', (() => {
+    ok('home: topbar keeps only codex + games + settings (no study days)', (() => {
       const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
-      return acts.includes('games') && acts.includes('settings') && acts.length === 2 &&
+      return acts.includes('codex') && acts.includes('games') && acts.includes('settings') &&
+        acts.length === 3 && acts[0] === 'codex' &&
         !acts.includes('streak') && !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
         !acts.includes('bgm-toggle') && !acts.includes('export') && !acts.includes('import')
     })())
@@ -677,8 +678,9 @@
     ok('uiLang: preference persisted', window.FI.Store.load().preferences.uiLang === 'en')
     ok('uiLang: html lang attribute follows', document.documentElement.lang === 'en')
     ok('uiLang: document title translated', document.title.includes('One word, one picture'))
-    ok('uiLang: home chrome is English', $('[data-act="games"]')?.textContent.includes('Review games') &&
-      !$('[data-act="games"]')?.textContent.includes('游戏'))
+    ok('uiLang: home chrome is English', $('[data-act="games"]')?.textContent.trim() === 'Games' &&
+      $('[data-act="codex"]')?.textContent.trim() === 'Codex' &&
+      !$('.topbar')?.textContent.includes('游戏'))
     ok('uiLang: group titles are English', $('.gcard h4')?.textContent.includes('Places & objects'))
     click('[data-act="settings"]')
     ok('uiLang: settings preferences line is English', $('.modal')?.textContent.includes('Current: interface'))
@@ -695,7 +697,8 @@
     click('[data-act="discard"]')
     setPref('uiLang', 'zh')
     ok('uiLang: settings toggle returns to Chinese',
-      window.FI.Store.load().preferences.uiLang === 'zh' && $('[data-act="games"]')?.textContent.includes('游戏复习'))
+      window.FI.Store.load().preferences.uiLang === 'zh' && $('[data-act="games"]')?.textContent.trim() === '游戏' &&
+      $('[data-act="codex"]')?.textContent.trim() === '图鉴')
     click('[data-act="start-group"][data-id="A1-W-01"]')
     click('[data-act="pause"]')
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length
@@ -951,6 +954,122 @@
       afterGames.games['paradigm:verb'].best === 100)
     ok('games: group progress is never touched',
       JSON.stringify(afterGames.groups) === groupsBeforeGames)
+
+    /* ── codex (图鉴): browse every word, never touch progress ── */
+    click('[data-act="home"]')
+    const codexStateBefore = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('codex: entry sits to the left of games', (() => {
+      const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
+      return acts.indexOf('codex') >= 0 && acts.indexOf('codex') < acts.indexOf('games')
+    })())
+    click('[data-act="codex"]')
+    ok('codex: grid opens with a search box', Boolean($('#codex-q')))
+    ok('codex: every level gets a heading', $$('.codex-sec').length === 6, 'n=' + $$('.codex-sec').length)
+    ok('codex: A1 heading reports its full count', $$('.codex-sec')[0]?.textContent.includes('342'),
+      $$('.codex-sec')[0]?.textContent)
+    const codexCards = $$('.ccard')
+    ok('codex: cards carry picture, lemma, meaning and level', codexCards.length > 0 &&
+      codexCards.every((c) => c.querySelector('.ccard-pic') && c.querySelector('.ccard-lemma') &&
+        c.querySelector('.ccard-meaning') && c.querySelector('.badge.blue')))
+    ok('codex: artwork is lazy-loaded WebP', codexCards.every((c) => {
+      const img = c.querySelector('.ccard-pic')
+      return img?.tagName === 'IMG' && img.getAttribute('loading') === 'lazy' &&
+        /\.webp$/.test(img.getAttribute('src') ?? '')
+    }))
+    ok('codex: every topic in the pack is offered', $$('#codex-topic option').length === 48,
+      'n=' + $$('#codex-topic option').length)
+
+    // Search folds the Finnish vowel letters, so an ASCII query still finds it.
+    const typeCodex = (v) => {
+      const box = $('#codex-q')
+      box.value = v
+      box.dispatchEvent(new Event('input', { bubbles: true }))
+    }
+    typeCodex('syoda')
+    ok('codex: search matches a lemma without its diacritics',
+      $$('.ccard').length === 1 && $('.ccard-lemma')?.textContent === 'syödä',
+      `n=${$$('.ccard').length} first=${$('.ccard-lemma')?.textContent}`)
+    ok('codex: typing does not replace the search box', Boolean($('#codex-q')) && $('#codex-q').value === 'syoda')
+    typeCodex('房子')
+    ok('codex: search matches a Chinese meaning',
+      $$('.ccard-lemma').some((e) => e.textContent === 'talo'), 'n=' + $$('.ccard').length)
+    typeCodex('house')
+    ok('codex: search matches an English meaning',
+      $$('.ccard-lemma').some((e) => e.textContent === 'talo'), 'n=' + $$('.ccard').length)
+    typeCodex('zzzzzz')
+    ok('codex: a miss explains itself', Boolean($('.empty')) && $$('.ccard').length === 0)
+    click('[data-act="codex-clear"]')
+    ok('codex: clear restores the full grid', $$('.codex-sec').length === 6 && $('#codex-q').value === '')
+
+    click('[data-act="codex-level"][data-level="B2"]')
+    ok('codex: level filter narrows to that level',
+      $$('.ccard').length === 5 && $$('.ccard .badge.blue').every((b) => b.textContent === 'B2'),
+      'n=' + $$('.ccard').length)
+    click('[data-act="codex-level"][data-level="all"]')
+    const topicSel = $('#codex-topic')
+    topicSel.value = 'study'
+    topicSel.dispatchEvent(new Event('change', { bubbles: true }))
+    ok('codex: topic filter narrows to that topic', $$('.ccard').length === 41, 'n=' + $$('.ccard').length)
+    topicSel.value = 'all'
+    topicSel.dispatchEvent(new Event('change', { bubbles: true }))
+    click('[data-act="codex-group"][data-group="topic"]')
+    ok('codex: grouping by topic heads every topic', $$('.codex-sec').length === 47,
+      'n=' + $$('.codex-sec').length)
+    click('[data-act="codex-group"][data-group="none"]')
+    ok('codex: ungrouped is one flat page', $$('.codex-sec').length === 0 && $$('.ccard').length === 60,
+      'n=' + $$('.ccard').length)
+    click('[data-act="codex-group"][data-group="level"]')
+
+    // Paging must expand only the group that was tapped.
+    const a1Before = $$('.codex-grid')[0].querySelectorAll('.ccard').length
+    click('.codex-more [data-act="codex-more"][data-key="A1"]')
+    ok('codex: a group page grows on its own',
+      $$('.codex-grid')[0].querySelectorAll('.ccard').length === a1Before + 60 &&
+      $$('.codex-grid')[1].querySelectorAll('.ccard').length === 60,
+      `a1=${$$('.codex-grid')[0].querySelectorAll('.ccard').length} a2=${$$('.codex-grid')[1].querySelectorAll('.ccard').length}`)
+
+    // Detail view: the lemma and its example are both read, then prev/next walk
+    // the same order the grid rendered.
+    const codexOrder = $$('.ccard').map((c) => c.dataset.id)
+    const playsBeforeCodex = window.__audioCalls.length
+    $$('.ccard')[0].click()
+    ok('codex/detail: the clicked word opens', $('.lemma')?.textContent === codexOrder[0],
+      `${$('.lemma')?.textContent} vs ${codexOrder[0]}`)
+    ok('codex/detail: shows the example sentence', Boolean($('.example-fi')))
+    ok('codex/detail: auto-reads the lemma then its example',
+      window.__audioCalls.length === playsBeforeCodex + 2,
+      `plays=${window.__audioCalls.length - playsBeforeCodex}`)
+    // Compare against the paths the pack declares right now: the memorise block
+    // above swaps talo's word clip for a stub, so a hardcoded path here would
+    // assert the fixture instead of the codex.
+    const opened = pack.words.find((w) => w.id === codexOrder[0])
+    ok('codex/detail: first clip is the word',
+      window.__audioCalls[playsBeforeCodex]?.src === FI.itemAudio(opened),
+      `${window.__audioCalls[playsBeforeCodex]?.src} vs ${FI.itemAudio(opened)}`)
+    ok('codex/detail: second clip is the example',
+      window.__audioCalls[playsBeforeCodex + 1]?.src === opened.example?.audio?.path,
+      `${window.__audioCalls[playsBeforeCodex + 1]?.src} vs ${opened.example?.audio?.path}`)
+    ok('codex/detail: previous is disabled on the first word', $('[data-act="codex-prev"]').disabled)
+    const playsBeforeNext = window.__audioCalls.length
+    click('[data-act="codex-next"]')
+    ok('codex/detail: next walks the grid order', $('.lemma')?.textContent === codexOrder[1],
+      `${$('.lemma')?.textContent} vs ${codexOrder[1]}`)
+    ok('codex/detail: switching words replays the audio',
+      window.__audioCalls.length === playsBeforeNext + 2, `plays=${window.__audioCalls.length - playsBeforeNext}`)
+    click('[data-act="codex-prev"]')
+    ok('codex/detail: previous walks back', $('.lemma')?.textContent === codexOrder[0])
+    click('[data-act="codex-detail-back"]')
+    ok('codex/detail: back keeps the filters', $$('.codex-sec').length === 6 && !$('.stage'))
+
+    const codexStateAfter = JSON.parse(localStorage.getItem('finnish-learn:v1'))
+    ok('codex: group progress is never touched',
+      JSON.stringify(codexStateAfter.groups) === JSON.stringify(codexStateBefore.groups))
+    ok('codex: nothing is added to the mistake book',
+      Object.keys(codexStateAfter.mistakes ?? {}).length === Object.keys(codexStateBefore.mistakes ?? {}).length)
+    click('[data-act="codex-back"]')
+    ok('codex: back home', Boolean($('.hero .stats')))
+    click('[data-act="games"]')
+    ok('games: still reachable after the codex', $$('.game-card').length === 5)
 
     /* ── mistake book: one shared review loop ────────────────── */
     click('[data-act="home"]')

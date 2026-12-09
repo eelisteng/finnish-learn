@@ -332,8 +332,8 @@
     'mistake.toast.removed': '已移出错词本',
     'mistake.toast.cleared': '错词本已清空',
 
-    'game.entry': '游戏复习',
-    'game.hub.title': '换个方式练：游戏复习',
+    'game.entry': '游戏',
+    'game.hub.title': '换个方式练：游戏',
     'game.hub.desc': '五分钟一局，不改分组进度；答错的词或句照常进入错词本。',
     'game.hub.back': '返回首页',
     'game.hub.best': '最佳 {{n}}%',
@@ -376,6 +376,31 @@
     'game.toast.miss': '不是一对',
     'game.toast.allMatched': '全部配对完成',
     'game.toast.needAll': '先把所有词块放进去',
+
+    'codex.entry': '图鉴',
+    'codex.title': '图鉴',
+    'codex.desc': '全部 {{n}} 个单词一词一卡：点开图片看详情，自动朗读单词和例句。',
+    'codex.back': '返回首页',
+    'codex.search': '搜索单词或释义',
+    'codex.search.clear': '清除',
+    'codex.search.none': '没有匹配的单词，换个关键词或筛选条件试试。',
+    'codex.count': '共 {{n}} 个词',
+    'codex.count.filtered': '筛选出 {{n}} 个词',
+    'codex.level.all': '全部等级',
+    'codex.topic.all': '全部话题',
+    'codex.topic': '话题',
+    'codex.group.label': '分组方式',
+    'codex.group.none': '不分组',
+    'codex.group.level': '按等级',
+    'codex.group.topic': '按话题',
+    'codex.card.open': '查看详情',
+    'codex.detail.back': '返回图鉴',
+    'codex.detail.prev': '上一个',
+    'codex.detail.next': '下一个',
+    'codex.detail.pos': '{{pos}} / {{total}}',
+    'codex.detail.keys': '← → 切换单词 · Esc 返回图鉴',
+    'codex.detail.topic': '话题',
+    'codex.more': '还有 {{n}} 个词，滚动或点此继续',
   }
 
   const EN = {
@@ -698,8 +723,8 @@
     'mistake.toast.removed': 'Removed from the mistake book',
     'mistake.toast.cleared': 'Mistake book cleared',
 
-    'game.entry': 'Review games',
-    'game.hub.title': 'Review in a different way',
+    'game.entry': 'Games',
+    'game.hub.title': 'Practise a different way: games',
     'game.hub.desc': 'Five rounds per game. Group progress stays untouched; wrong answers still go into the mistake book.',
     'game.hub.back': 'Back home',
     'game.hub.best': 'Best {{n}}%',
@@ -742,6 +767,31 @@
     'game.toast.miss': 'Not a pair',
     'game.toast.allMatched': 'All pairs matched',
     'game.toast.needAll': 'Place every chunk first',
+
+    'codex.entry': 'Codex',
+    'codex.title': 'Codex',
+    'codex.desc': 'All {{n}} words as picture cards: open a picture for the full entry, with the word and its example read aloud.',
+    'codex.back': 'Back home',
+    'codex.search': 'Search a word or a meaning',
+    'codex.search.clear': 'Clear',
+    'codex.search.none': 'No word matches. Try another keyword or filter.',
+    'codex.count': '{{n}} words',
+    'codex.count.filtered': '{{n}} words match',
+    'codex.level.all': 'All levels',
+    'codex.topic.all': 'All topics',
+    'codex.topic': 'Topic',
+    'codex.group.label': 'Group by',
+    'codex.group.none': 'No grouping',
+    'codex.group.level': 'By level',
+    'codex.group.topic': 'By topic',
+    'codex.card.open': 'Open entry',
+    'codex.detail.back': 'Back to codex',
+    'codex.detail.prev': 'Previous',
+    'codex.detail.next': 'Next',
+    'codex.detail.pos': '{{pos}} / {{total}}',
+    'codex.detail.keys': '← → switch word · Esc back to codex',
+    'codex.detail.topic': 'Topic',
+    'codex.more': '{{n}} more words — scroll or tap to continue',
   }
 
   FI.I18N = { zh: ZH, en: EN }
@@ -834,6 +884,15 @@
     // Imported groups carry a build-time titleEn derived from their dominant
     // topic; the 17 reviewed demo groups keep their hand-written names.
     return GROUP_TITLE_EN[g.id] ?? g.titleEn ?? `${g.level} ${g.kind === 'word' ? 'Words' : 'Sentences'} · ${g.index}`
+  }
+
+  /** Bilingual topic name from the bundled data/topics.json table. An id with
+      no entry falls back to the raw id so nothing ever renders as "undefined". */
+  FI.topicLabel = function (topics, id, lang) {
+    if (!id) return ''
+    const info = topics?.[id]
+    if (!info) return id
+    return (lang === 'en' ? info.en : info.zh) ?? info.zh ?? info.en ?? id
   }
 
   const POS_EN = { '名词': 'Noun', '动词': 'Verb', '形容词': 'Adjective', '副词': 'Adverb', '代词': 'Pronoun', '数词': 'Numeral' }

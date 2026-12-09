@@ -472,6 +472,33 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .mistake-thumb{width:56px;height:56px;flex:0 0 auto;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .mistake-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
 
+/* ── codex (图鉴) ─────────────────────────────────────────── */
+.codex-search{display:flex;gap:8px;align-items:center;margin-top:12px}
+.codex-search input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;font-size:15px;background:var(--surface);color:var(--text)}
+.codex-filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.codex-pick{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.codex-pick select{max-width:230px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:13px;background:var(--surface);color:var(--text)}
+.codex-groups{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.codex-groups .leveltab{padding:5px 11px;font-size:12px}
+.codex-count{font-size:12px;color:var(--muted);margin:16px 0 10px}
+.codex-sec{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:600;margin:20px 0 10px}
+.codex-sec span{font-size:11px;font-weight:400;color:var(--muted)}
+/* Four columns on desktop, two on a phone. The artwork is square so the card
+   keeps one predictable height and a long compound cannot stretch a row. */
+.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.ccard{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:9px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);text-align:left;transition:.12s;box-shadow:var(--shadow);min-width:0}
+.ccard:hover{border-color:var(--blue);background:var(--blue-soft)}
+.ccard-pic{width:100%;height:auto;aspect-ratio:1 / 1;border-radius:9px;background:var(--pic-bg);object-fit:cover;overflow:hidden;display:block}
+.ccard-pic svg{width:100%;height:100%;display:block}
+.ccard-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ccard-lemma{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ccard-meaning .zh{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.ccard-meaning .en{font-size:11px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.ccard-meaning .en.solo{font-size:13px;color:var(--text)}
+.ccard-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.ccard-meta .badge{font-size:10px;padding:2px 6px}
+.codex-more{display:flex;justify-content:center;margin:20px 0 8px}
+
 @media(max-width:640px){
   .wrap{padding:16px 12px 56px}
   .topbar{gap:8px}
@@ -516,4 +543,12 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   .bgm-track-main{flex:1 1 100%}
   .bgm-track .btn{margin-left:24px}
   .stage{padding:14px}
+  /* Two columns on a phone: the search box and the topic picker get the full
+     width, and the group tabs wrap instead of overflowing. */
+  .codex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .codex-pick{flex:1 1 100%}
+  .codex-pick select{flex:1;max-width:none}
+  .codex-groups{flex:1 1 100%}
+  .ccard{padding:7px;gap:6px}
+  .ccard-lemma{font-size:14px}
 }

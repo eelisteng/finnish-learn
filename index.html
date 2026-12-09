@@ -7,14 +7,18 @@
 <meta name="description" content="一词一画，边学边练。芬兰语学习：词干与基本格、动词类型、每词配图一目了然。">
 <title>Finnish Learn · 一词一画，边学边练</title>
 <script>
-/* Apply the saved theme before the stylesheet paints, so a dark-mode
-   reload never flashes a white page. */
+/* Apply the saved theme before the stylesheet paints, so a reload never
+   flashes the wrong palette. Four explicit palettes (light / dark / cool /
+   warm) plus the legacy "system" value, which resolves to light or dark. */
 try {
   var saved = JSON.parse(localStorage.getItem('finnish-learn:v1') || '{}')
-  var choice = (saved.preferences || {}).theme || 'system'
-  var dark = choice === 'dark' || (choice === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#101922' : '#F4F7FA')
+  var choice = (saved.preferences || {}).theme || 'light'
+  var systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  var resolved = choice === 'system' ? (systemDark ? 'dark' : 'light') : choice
+  if (['light', 'dark', 'cool', 'warm'].indexOf(resolved) < 0) resolved = 'light'
+  document.documentElement.dataset.theme = resolved
+  var bar = { light: '#F4F7FA', dark: '#0F1720', cool: '#EAF2FA', warm: '#FBF4E9' }[resolved]
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', bar)
   document.documentElement.lang = ((saved.preferences || {}).uiLang === 'en') ? 'en' : 'zh-CN'
 } catch (e) { document.documentElement.dataset.theme = 'light' }
 </script>
@@ -29,9 +33,12 @@ try {
 <script src="app/data.js"></script>
 <script src="app/grouping.js"></script>
 <script src="app/i18n.js"></script>
+<script src="app/icons.js"></script>
 <script src="app/games.js"></script>
 <script src="app/store.js"></script>
 <script src="app/bgm.js"></script>
+<script src="app/sfx.js"></script>
+<script src="app/shell.js"></script>
 <script src="app/main.js"></script>
 </body>
 </html>

@@ -94,10 +94,21 @@
         enabledModes: ['choice', 'listen', 'findImage', 'match', 'cloze', 'dictation'],
         meaningLang: 'both',
         uiLang: 'zh',
-        theme: 'system',
+        theme: 'light',
         bgm: false,
         bgmTrack: FI.DEFAULT_BGM_TRACK ?? 'mist',
+        // Auto-read the word when a card appears, show the daily splash and
+        // play interface sounds: all three are on unless explicitly turned off.
+        autoplay: true,
+        splash: true,
+        sfx: true,
       },
+      // The first-run feature tour has been seen (or skipped) on this device.
+      onboarded: false,
+      // Local day the splash animation was last shown, so it plays once a day.
+      splashDay: null,
+      // Groups finished on the current local day; reset when the day rolls over.
+      todayLog: { day: null, groups: [] },
       groups: {},
       games: {},
       mistakes: {},
@@ -124,6 +135,13 @@
     state.streak = normalizeStreak(state.streak)
     state.eventLog = Array.isArray(state.eventLog) ? state.eventLog : []
     if (!state.anonId) state.anonId = base.anonId
+    state.onboarded = state.onboarded === true
+    state.splashDay = /^\d{4}-\d{2}-\d{2}$/.test(String(state.splashDay ?? '')) ? state.splashDay : null
+    const log = state.todayLog
+    state.todayLog = {
+      day: /^\d{4}-\d{2}-\d{2}$/.test(String(log?.day ?? '')) ? log.day : null,
+      groups: Array.isArray(log?.groups) ? [...new Set(log.groups.map(String))] : [],
+    }
     state.preferences = FI.sanitizePrefs
       ? FI.sanitizePrefs(state.preferences)
       : base.preferences
@@ -293,6 +311,20 @@
     return ids
   }
 
+  /** Groups finished on the current local day. The log rolls over by itself,
+      so nothing has to be reset by a timer or by the learner. */
+  function todayGroups(state, day = localDay()) {
+    const log = state.todayLog
+    if (!log || log.day !== day) return []
+    return Array.isArray(log.groups) ? log.groups : []
+  }
+  function logToday(state, groupId, day = localDay()) {
+    const groups = todayGroups(state, day)
+    if (!groups.includes(groupId)) groups.push(groupId)
+    state.todayLog = { day, groups }
+    return groups
+  }
+
   function recordComplete(state, session) {
     if (!session.review) {
       const choiceBest = state.groups[session.groupId]?.bestScore ?? 0
@@ -304,6 +336,7 @@
         bestScore: Math.max(choiceBest, session.clozePercent ?? 0, ...percents),
         wrongIds: session.lastWrongIds ?? [],
       })
+      logToday(state, session.groupId)
       event(state, 'group_completed', {
         groupId: session.groupId,
         choicePercent: perMode.choice?.percent ?? session.choicePercent ?? 0,
@@ -321,6 +354,7 @@
   function portableData(state) {
     return {
       preferences: state.preferences,
+      onboarded: state.onboarded === true,
       groups: state.groups,
       games: state.games ?? {},
       mistakes: state.mistakes,
@@ -448,10 +482,11 @@
     state.preferences = FI.sanitizePrefs
       ? FI.sanitizePrefs({ ...state.preferences, ...(data.preferences ?? {}), targetLevel: state.preferences.targetLevel })
       : state.preferences
+    if (data.onboarded === true) state.onboarded = true
     state.session = null
     state.paused = false
     return state
   }
 
-  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, resolveMistakes, clearMistakes, recordComplete, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
+  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, resolveMistakes, clearMistakes, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
 })()

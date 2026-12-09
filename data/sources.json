@@ -73,6 +73,14 @@
       "caveat": "Images were copied and renamed only, with no visual edits. Numbers, pronouns, function words and grammatical terms use the closest available image; every source name, match method and SHA-256 is listed in data/import/atlas-image-report.json. All rows remain image_reviewStatus=pending until a person reviews them."
     },
     {
+      "id": "ai-ui-artwork",
+      "name": "AI-generated interface artwork (splash scene, article placeholder)",
+      "localCopy": "assets/ui/splash-scene.webp, assets/ui/articles-soon.webp",
+      "license": "own (generated for this project)",
+      "provides": ["full-bleed splash illustration: a Finnish lakeside at night under the aurora", "placeholder illustration for the not-yet-launched Articles tab"],
+      "caveat": "Decorative interface art only. It carries no learning content and is stylistically separate from the Word Atlas word illustrations. The generator's corner stamp was cropped out and the files were re-encoded as WebP (splash 1440x859, article 640x360)."
+    },
+    {
       "id": "lucide-icons",
       "name": "Lucide Icons v1.74.0 (lucide-static)",
       "url": "https://lucide.dev/",

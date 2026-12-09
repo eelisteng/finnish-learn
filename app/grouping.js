@@ -146,8 +146,12 @@
   /* ── display preferences ──────────────────────────────────── */
   FI.MEANING_LANGS = ['both', 'zh', 'en']
   FI.MEANING_LABEL = { both: '中英文都显示', zh: '只显示中文', en: '只显示英文' }
-  FI.THEMES = ['light', 'dark', 'system']
-  FI.THEME_LABEL = { light: '浅色', dark: '深色', system: '跟随系统' }
+  /* Four explicit palettes. The top-bar theme button cycles exactly these;
+     "system" stays a valid saved value (older saves have it) and is offered in
+     the appearance settings, but it is never produced by the cycle button. */
+  FI.THEMES = ['light', 'dark', 'cool', 'warm']
+  FI.THEME_OPTIONS = [...FI.THEMES, 'system']
+  FI.THEME_LABEL = { light: '亮色', dark: '暗色', cool: '冷色', warm: '暖色', system: '跟随系统' }
   FI.formatMeaning = function (zh, en, lang, sep = ' / ') {
     if (lang === 'zh') return String(zh ?? '')
     if (lang === 'en') return String(en ?? '')
@@ -163,9 +167,14 @@
       enabledModes: FI.sanitizeModes(p.enabledModes),
       meaningLang: FI.MEANING_LANGS.includes(p.meaningLang) ? p.meaningLang : 'both',
       uiLang: uiLangs.includes(p.uiLang) ? p.uiLang : 'zh',
-      theme: FI.THEMES.includes(p.theme) ? p.theme : 'system',
+      theme: FI.THEME_OPTIONS.includes(p.theme) ? p.theme : 'light',
       bgm: p.bgm === true,
       bgmTrack: FI.bgmTrackId(p.bgmTrack),
+      // Opt-out switches: anything that is not explicitly false counts as on,
+      // so an older save (or an imported file) gains the new defaults.
+      autoplay: p.autoplay !== false,
+      splash: p.splash !== false,
+      sfx: p.sfx !== false,
     }
   }
 

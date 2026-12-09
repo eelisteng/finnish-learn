@@ -352,14 +352,24 @@ ok('meaning language options', FI.MEANING_LANGS.join(',') === 'both,zh,en')
 ok('formatMeaning: both', FI.formatMeaning('房屋', 'a house', 'both') === '房屋 / a house')
 ok('formatMeaning: zh only', FI.formatMeaning('房屋', 'a home', 'zh') === '房屋')
 ok('formatMeaning: en only', FI.formatMeaning('房屋', 'a home', 'en') === 'a home')
-ok('theme options', FI.THEMES.join(',') === 'light,dark,system')
+ok('theme options', FI.THEMES.join(',') === 'light,dark,cool,warm')
+ok('theme options include the legacy system value', FI.THEME_OPTIONS.join(',') === 'light,dark,cool,warm,system')
 const cleanPrefs = FI.sanitizePrefs({
   meaningLang: 'bogus', theme: 'neon', bgm: 'yes', targetLevel: 'Z9', uiLang: 'fr',
   enabledModes: ['choice', 'spelling'],
 })
 ok('sanitizePrefs clamps invalid meaning/theme/level/bgm/uiLang',
-  cleanPrefs.meaningLang === 'both' && cleanPrefs.theme === 'system' && cleanPrefs.bgm === false &&
+  cleanPrefs.meaningLang === 'both' && cleanPrefs.theme === 'light' && cleanPrefs.bgm === false &&
   cleanPrefs.targetLevel === 'A1' && cleanPrefs.uiLang === 'zh' && cleanPrefs.bgmTrack === FI.DEFAULT_BGM_TRACK)
+ok('sanitizePrefs keeps an explicit system theme', FI.sanitizePrefs({ theme: 'system' }).theme === 'system')
+ok('sanitizePrefs keeps the new cool/warm themes',
+  FI.sanitizePrefs({ theme: 'cool' }).theme === 'cool' && FI.sanitizePrefs({ theme: 'warm' }).theme === 'warm')
+ok('sanitizePrefs defaults the opt-out switches to on',
+  cleanPrefs.autoplay === true && cleanPrefs.splash === true && cleanPrefs.sfx === true)
+ok('sanitizePrefs honours an explicit opt-out',
+  FI.sanitizePrefs({ autoplay: false, splash: false, sfx: false }).autoplay === false &&
+  FI.sanitizePrefs({ splash: false }).splash === false &&
+  FI.sanitizePrefs({ sfx: false }).sfx === false)
 ok('sanitizePrefs drops the removed spelling mode', cleanPrefs.enabledModes.join(',') === 'choice')
 ok('sanitizePrefs keeps a valid English interface', FI.sanitizePrefs({ uiLang: 'en' }).uiLang === 'en')
 ok('store defaults to a Chinese interface', st2.preferences.uiLang === 'zh')

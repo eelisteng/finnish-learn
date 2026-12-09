@@ -33,9 +33,13 @@
 
   // Browser regression sets FI_FAST_TEST to collapse every transition timer.
   const FAST = Boolean(window.FI_FAST_TEST)
-  // Autoplay is normally suppressed in the headless suite; FI_TEST_AUTOPLAY
-  // opts the regression page in so the memorise auto-read path is exercised.
-  const AUTOPLAY = !FAST || Boolean(window.FI_TEST_AUTOPLAY)
+  // The headless suites suppress auto-reading unless they opt in; a real
+  // learner follows the "自动播放发音" switch in the Me tab.
+  const AUTOPLAY_TEST = !FAST || Boolean(window.FI_TEST_AUTOPLAY)
+  const autoplayOn = () => pref().autoplay !== false && AUTOPLAY_TEST
+  const SHELL = window.FI.Shell ?? null
+  // Interface sounds are optional and must never break a flow.
+  const sfx = (name) => { try { FI.Sfx?.play(name) } catch { /* silence is fine */ } }
   // Mode order is always fixed. Only the item order is seeded. The browser
   // regression freezes the items during its deterministic walkthrough and
   // clears this hook afterwards to exercise real shuffled sessions.
@@ -56,15 +60,18 @@
   // Review games live in their own layer: they never replace the paused
   // practice session and never reorder the fixed seven-stage pipeline.
   let gameSession = null
+  // ui.level is only the level being browsed in the "all groups" list. The
+  // learning start level is preferences.targetLevel and never follows a browse.
   let ui = {
-    view: 'home', level: state.preferences.targetLevel ?? 'A1', timer: null, token: 0,
+    view: 'today', level: state.preferences.targetLevel ?? 'A1', timer: null, token: 0,
     transition: false, modal: false,
     mistakeKind: 'word', mistakeLevel: 'all', mistakeSelected: [], confirmMistakeClear: false,
     // Codex (图鉴): a read-only browse layer over every word in the pack. It
     // never touches practice progress, the mistake book or the fixed pipeline.
     // `shown` caps the flat (ungrouped) list; `shownBy` caps each group
-    // separately so one group's "more" never expands the others.
-    codex: { q: '', level: 'all', topic: 'all', group: 'level', detailId: null, shown: CODEX_PAGE, shownBy: {} },
+    // separately so one group's "more" never expands the others. `pool` is
+    // the ordered hit list when a word was opened from the top-bar search.
+    codex: { q: '', level: 'all', topic: 'all', group: 'level', detailId: null, shown: CODEX_PAGE, shownBy: {}, pool: null, returnView: 'codex' },
   }
   let pendingImport = null
   let lastSlot = null
@@ -164,9 +171,11 @@
       ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       : choice
     document.documentElement.dataset.theme = resolved
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', resolved === 'dark' ? '#101922' : '#F4F7FA')
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', THEME_COLOR[resolved] ?? THEME_COLOR.light)
   }
+  // Browser chrome colour per palette, so a phone status bar matches the page.
+  const THEME_COLOR = { light: '#F4F7FA', dark: '#0F1720', cool: '#EAF2FA', warm: '#FBF4E9' }
   function applyBgm() {
     if (!FI.Bgm) return
     FI.Bgm.setTrack(pref().bgmTrack)
@@ -177,7 +186,18 @@
     document.documentElement.lang = uiLang() === 'en' ? 'en' : 'zh-CN'
     document.title = t('app.title')
   }
-  function applyPrefs() { applyTheme(); applyBgm(); applyUiLang() }
+  function applyPrefs() {
+    applyTheme(); applyBgm(); applyUiLang()
+    FI.Sfx?.setEnabled(pref().sfx !== false)
+  }
+  /** One door for every preference change: validate, apply, save, repaint the
+      shell. Callers re-render their own view. */
+  function setPref(key, value) {
+    state.preferences = FI.sanitizePrefs({ ...state.preferences, [key]: value })
+    applyPrefs()
+    persist()
+    SHELL?.sync()
+  }
   window.matchMedia?.('(prefers-color-scheme: dark)')
     ?.addEventListener?.('change', () => { if (pref().theme === 'system') applyTheme() })
 
@@ -222,9 +242,10 @@
   }
 
   function persist() {
-    state.preferences.targetLevel = ui.level
-    // On the home screen keep the paused session untouched so the resume
-    // banner survives level switches, imports and exports.
+    // The start level is a preference and is only ever changed from the Me tab
+    // or the intro; browsing another level in the list must not touch it.
+    // While learning, keep the paused session untouched so the resume banner
+    // survives level switches, imports and exports.
     if (ui.view === 'learn') state.session = session && session.phase !== 'complete' ? session : null
     FI.Store.save(state)
   }
@@ -358,7 +379,7 @@
       Dictation has its own entry hook below so it can never be skipped by a
       phase-list change. Re-renders of the same card do not repeat the sound. */
   function autoSpeak() {
-    if (!AUTOPLAY || !session || ui.transition) return
+    if (!autoplayOn() || !session || ui.transition) return
     const p = session.phase
     if (!['memorize', 'listen'].includes(p)) return
     const r = session.round
@@ -388,7 +409,7 @@
       phase list can never silently drop it. Entry playback is always normal
       speed; the slow button stays opt-in. */
   function autoPlayDictation() {
-    if (!AUTOPLAY || !session || ui.transition || session.phase !== 'dictation') return
+    if (!autoplayOn() || !session || ui.transition || session.phase !== 'dictation') return
     const r = session.round
     if (!r || r.feedback) return
     const q = r.questions?.[r.index]
@@ -579,6 +600,7 @@
     session.clozePercent = session.results.cloze?.percent ?? 0
     FI.Store.recordComplete(state, session)
     const groupDay = FI.Streak.markStudyDay(state)
+    sfx('complete')
     showCelebration('group', { group: session, isNewDay: groupDay.isNewDay })
     if (session.review) {
       const cleared = FI.Store.resolveMistakes(state, session.reviewCorrect ?? [], 'review')
@@ -671,16 +693,25 @@
     toast(t('toast.retry', { n: ids.length, mode: modeLabel(mode) }))
   }
 
-  function goHome(msg) {
+  /** Park the running practice session in the store. Nothing is lost: the
+      resume banner on 今日 picks it up again. */
+  function pauseSession() {
     stopTimers()
     ui.transition = false
-    gameSession = null
     if (session && session.phase !== 'complete') {
       state.session = session
       state.paused = true
     }
+    // Persist while `session` is still live. persist() re-derives state.session
+    // from it for as long as the view is "learn", so clearing it first would
+    // wipe the very session the resume banner needs.
+    persist()
     session = null
-    ui.view = 'home'
+  }
+  function goHome(msg) {
+    pauseSession()
+    gameSession = null
+    ui.view = 'today'
     persist()
     render()
     if (msg) toast(msg)
@@ -718,6 +749,7 @@
     const correct = opt.id === q.itemId
     r.answers.push({ itemId: q.itemId, chosenId: opt.id, correct, hintUsed: false })
     r.feedback = { idx, correct, correctIdx: q.options.findIndex((o) => o.id === q.itemId) }
+    sfx(correct ? 'correct' : 'wrong')
     let hold = DELAY.feedback
     if (session.phase === 'choice') {
       // Choice is answered from meaning + picture, so the word is silent until
@@ -764,6 +796,7 @@
     r.lastInput = val
     r.answers.push({ itemId: q.itemId, correct, hintUsed: r.hintsUsed > 0 })
     r.feedback = { correct, answer: q.answer, val }
+    sfx(correct ? 'correct' : 'wrong')
     persist()
     render()
     let hold = DELAY.feedback
@@ -811,6 +844,7 @@
     const leftId = first.side === 'left' ? first.id : id
     const rightId = first.side === 'right' ? first.id : id
     r.selected = null
+    sfx(leftId === rightId ? 'correct' : 'wrong')
     if (leftId === rightId) {
       r.matched.push(leftId)
       r.answers.push({ itemId: leftId, correct: true, hintUsed: false })
@@ -970,7 +1004,7 @@
 
   function autoPlayGame() {
     const s = gameSession
-    if (!AUTOPLAY || !s || !['soundPic', 'flashcard'].includes(s.game) || ui.transition) return
+    if (!autoplayOn() || !s || !['soundPic', 'flashcard'].includes(s.game) || ui.transition) return
     const q = s.game === 'flashcard' ? s.data.cards[s.index] : s.data.questions[s.index]
     if (!q?.audioText) return
     const key = `${s.game}:${s.seed}:${s.index}`
@@ -1012,6 +1046,7 @@
       newBest: percent > prevBest, moves: s.moves, reviewed,
     }
     persist()
+    sfx('complete')
     render()
   }
 
@@ -1025,6 +1060,7 @@
     const correctIdx = q.options.findIndex((o) => s.game === 'soundPic' ? o.id === q.itemId : o.correct === true)
     s.answers.push({ itemId: q.itemId, correct })
     s.feedback = { idx, correct, correctIdx }
+    sfx(correct ? 'correct' : 'wrong')
     if (s.game === 'soundPic') speak(q.audioText, 'normal', q.audioFile)
     render()
     later(gameNext, DELAY.feedback)
@@ -1040,6 +1076,7 @@
     s.moves++
     const [a, b] = s.flips
     const ca = s.data.cards[a], cb = s.data.cards[b]
+    sfx(ca.id === cb.id && ca.side !== cb.side ? 'correct' : 'wrong')
     if (ca.id === cb.id && ca.side !== cb.side) {
       s.matched.push(ca.id)
       s.answers.push({ itemId: ca.id, correct: true })
@@ -1101,6 +1138,7 @@
     const correct = fold(built) === fold(q.text)
     s.answers.push({ itemId: q.itemId, correct })
     s.feedback = { correct, built, answer: q.text }
+    sfx(correct ? 'correct' : 'wrong')
     render()
     later(gameNext, DELAY.feedback)
   }
@@ -1134,9 +1172,7 @@
       </div>`
     }).join('')
     app.innerHTML = `<div class="wrap">
-      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div>
-        <button class="btn sm" data-act="home">${th('game.hub.back')}</button></div>
-      <div class="hero"><h2>${th('game.hub.title')}</h2><p>${th('game.hub.desc')}</p></div>
+      <div class="page-head"><h2>${th('game.hub.title')}</h2><span class="tip">${th('game.hub.desc')}</span></div>
       <div class="group-grid">${cards}</div>
     </div>`
   }
@@ -1302,7 +1338,7 @@
       stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
         <div class="stage-foot"><button class="btn ghost sm" data-act="game-exit">${th('game.exit')}</button></div></div>`
     }
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('game.entry')}</p></div></div></div>${stage}</div>`
+    app.innerHTML = `<div class="wrap">${stage}</div>`
   }
 
   /* ── mistake book ───────────────────────────────────────────
@@ -1412,6 +1448,8 @@
       the detail view walk this, so "next" is always the next card on screen —
       paging and grouping must never make the arrows skip or repeat a word. */
   function codexOrder() {
+    // Opened from the top-bar search: walk exactly that hit list.
+    if (ui.codex.pool?.length) return ui.codex.pool.map((id) => maps.words.get(id)).filter(Boolean)
     return codexSections(codexWords()).flatMap((s) => s.items)
   }
 
@@ -1476,9 +1514,8 @@
       .map(([v, label]) => `<button class="leveltab ${v === c.group ? 'active' : ''}" data-act="codex-group" data-group="${v}">${esc(label)}</button>`).join('')
 
     app.innerHTML = `<div class="wrap">
-      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('codex.title')}</p></div></div>
-        <button class="btn sm" data-act="codex-back">${th('codex.back')}</button></div>
-      <div class="hero"><h2>${th('codex.title')}</h2><p>${th('codex.desc', { n: pack.words.length })}</p>
+      <div class="page-head"><h2>${th('codex.title')}</h2><span class="tip">${th('codex.desc', { n: pack.words.length })}</span></div>
+      <div class="hero">
         <div class="codex-search">
           <input type="search" id="codex-q" value="${esc(c.q)}" placeholder="${th('codex.search')}" autocomplete="off" spellcheck="false">
           <button class="btn sm ghost" data-act="codex-clear" id="codex-clear" ${c.q ? '' : 'hidden'}>${th('codex.search.clear')}</button>
@@ -1520,12 +1557,14 @@
     const next = pos >= 0 && pos < list.length - 1 ? list[pos + 1] : null
     const topic = FI.topicLabel(topicTable, item.topicId, uiLang())
     app.innerHTML = `<div class="wrap">
-      <div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('codex.title')}</p></div></div>
-        <button class="btn sm" data-act="codex-detail-back">${th('codex.detail.back')}</button></div>
+      <div class="page-head">
+        <h2>${esc(item.lemma)}</h2>
+        <span class="pill">${th('codex.detail.pos', { pos: pos + 1, total: list.length })}</span>
+        ${topic ? `<span class="pill teal">${esc(topic)}</span>` : ''}
+        <span class="spacer"></span>
+        <button class="btn sm" data-act="codex-detail-back">${FI.icon('arrowLeft')}<span>${th('codex.detail.back')}</span></button>
+      </div>
       <div class="stage">
-        <div class="stage-head"><h3>${esc(item.lemma)}</h3>
-          <span class="pill">${th('codex.detail.pos', { pos: pos + 1, total: list.length })}</span>
-          ${topic ? `<span class="pill teal">${esc(topic)}</span>` : ''}</div>
         ${memorizeWord(item)}
         <div class="stage-foot">
           <button class="btn sm" data-act="codex-prev" data-id="${esc(prev?.id ?? '')}" ${prev ? '' : 'disabled'}>← ${th('codex.detail.prev')}</button>
@@ -1542,7 +1581,7 @@
       per word so a re-render of the same entry never repeats. */
   function autoSpeakCodex() {
     const id = ui.codex.detailId
-    if (!id || !AUTOPLAY) return
+    if (!id || !autoplayOn()) return
     const item = maps.words.get(id)
     if (!item) return
     const key = `codex:${id}`
@@ -1551,9 +1590,13 @@
     speakSequence([{ text: item.lemma, path: FI.itemAudio(item), sec: FI.itemAudioSec(item) }])
   }
 
-  function openCodexDetail(id) {
+  function openCodexDetail(id, pool) {
     if (!maps.words.has(id)) return
+    // Remember where the entry was opened from so "back" returns there: the
+    // codex grid, or whatever tab the top-bar search was used on.
+    if (ui.view !== 'codexDetail') ui.codex.returnView = ui.view === 'codex' ? 'codex' : ui.view
     ui.codex.detailId = id
+    ui.codex.pool = Array.isArray(pool) && pool.length ? pool.slice() : null
     ui.codex._spoken = null
     ui.view = 'codexDetail'
     stopTimers()
@@ -1599,11 +1642,11 @@
 
     const tooMany = selected.length > FI.GROUP_SIZE
     app.innerHTML = `<div class="wrap">
-      <div class="topbar">
-        <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('mistake.title')}</p></div></div>
-        <button class="btn sm" data-act="mistakes-back">${th('mistake.back')}</button>
+      <div class="page-head">
+        <h2>${th('mistake.title')}</h2>
+        <button class="btn sm" data-act="mistakes-back">${FI.icon('arrowLeft')}<span>${th('mistake.back')}</span></button>
       </div>
-      <div class="hero"><h2>${th('mistake.title')}</h2><p>${th('mistake.desc', { size: FI.GROUP_SIZE })}</p></div>
+      <div class="hero"><p>${th('mistake.desc', { size: FI.GROUP_SIZE })}</p></div>
       <div class="mistake-tabs">${kindTabs}</div>
       <div class="mistake-tabs">${levelTabs}</div>
       ${all.length ? (filtered.length
@@ -1619,92 +1662,340 @@
     </div>`
   }
 
-  /* ── home view ────────────────────────────────────────────── */
-  function renderHome() {
-    const completed = Object.values(state.groups).filter((g) => g.status === 'completed').length
+  /* ── shared pieces of the tab views ───────────────────────── */
+  function completedGroupCount() {
+    return Object.values(state.groups).filter((g) => g.status === 'completed').length
+  }
+  /** Distinct words inside every completed word group — "words learned". */
+  function learnedWordCount() {
+    const ids = new Set()
+    for (const [gid, rec] of Object.entries(state.groups)) {
+      if (rec?.status !== 'completed') continue
+      const g = groupById.get(gid)
+      if (!g || g.kind !== 'word') continue
+      for (const id of g.itemIds) ids.add(id)
+    }
+    return ids.size
+  }
+  /** The group "今日" recommends: the first unfinished word group at the
+      learner's start level, or the first group again once all are done. */
+  function todayTarget() {
+    const level = pref().targetLevel
+    const groups = groupIndex.groups.filter((g) => g.level === level && g.kind === 'word')
+    if (!groups.length) return null
+    const next = groups.find((g) => (state.groups[g.id]?.status ?? 'not-started') !== 'completed')
+    return { level, group: next ?? groups[0], allDone: !next }
+  }
+  function resumeBanner() {
+    if (!state.session) return ''
+    const s = state.session
+    const g = currentGroup(s)
+    if (!g || !Array.isArray(s.pipeline)) return ''
+    const phase = modeLabel(s.phase)
+    const total = s.round?.questions?.length || s.round?.pairs?.left.length || s.scopeIds.length
+    const pos = s.phase === 'result' ? total : Math.min((s.round?.index ?? 0) + 1, total)
+    return `<div class="resume">
+      <p>${th('home.resume.line', {
+        state: t(state.paused ? 'home.resume.paused' : 'home.resume.interrupted'),
+        id: g.id, title: groupTitle(g), phase, pos, total,
+      })}</p>
+      <button class="btn primary sm" data-act="resume">${th('home.resume.continue')}</button>
+      <button class="btn ghost sm" data-act="discard">${th('home.resume.discard')}</button>
+    </div>`
+  }
+  function groupCard(g) {
+    const p = state.groups[g.id] ?? {}
+    const status = p.status ?? 'not-started'
+    const label = status === 'completed' ? t('home.card.completed')
+      : status === 'in-progress' ? t('home.card.inProgress') : t('home.card.notStarted')
+    const button = status === 'completed' ? t('home.card.relearn')
+      : status === 'in-progress' ? t('home.card.continue') : t('home.card.start')
+    const items = g.itemIds.map((id) => {
+      const item = source(g.kind).get(id)
+      return `<span class="chip fi">${esc(FI.itemLabel(item, g.kind))}</span>`
+    }).join('')
+    const foot = th('home.card.size', { n: g.size })
+      + (p.bestScore ? th('home.card.best', { n: p.bestScore }) : '')
+      + (p.attempts ? th('home.card.attempts', { n: p.attempts }) : '')
+    return `<div class="gcard ${status === 'completed' ? 'done' : ''}">
+      <div class="gcard-head"><span class="gid">${esc(g.id)}</span><span class="status ${status === 'completed' ? 'done' : status === 'in-progress' ? 'active' : ''}">${label}</span></div>
+      <h4>${esc(groupTitle(g))}</h4>
+      <div class="chips">${items}</div>
+      <div class="gcard-foot">
+        <small>${foot}</small>
+        <button class="btn sm primary" data-act="start-group" data-id="${esc(g.id)}">${button}</button>
+      </div>
+    </div>`
+  }
+  function streakDots(days = 14) {
+    const set = new Set(FI.Streak.streakStats(state).days)
+    const dots = []
+    let day = today()
+    for (let i = 0; i < days; i++) { dots.unshift(day); day = FI.Streak.dayBefore(day) }
+    return dots.map((d) => `<i class="${set.has(d) ? 'on' : ''}" title="${esc(d)}"></i>`).join('')
+  }
+
+  /* ── 今日 tab ─────────────────────────────────────────────── */
+  function renderToday() {
+    const target = todayTarget()
+    const doneToday = FI.Store.todayGroups(state)
     const streakInfo = FI.Streak.streakStats(state)
+    const completed = completedGroupCount()
     const mistakes = Object.keys(state.mistakes).length
+    const words = learnedWordCount()
     const wordGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'word')
     const sentenceGroups = groupIndex.groups.filter((g) => g.level === ui.level && g.kind === 'sentence')
-
-    const resume = state.session ? (() => {
-      const s = state.session
-      const g = currentGroup(s)
-      if (!g || !Array.isArray(s.pipeline)) return ''
-      const phase = modeLabel(s.phase)
-      const total = s.round?.questions?.length || s.round?.pairs?.left.length || s.scopeIds.length
-      const pos = s.phase === 'result' ? total : Math.min((s.round?.index ?? 0) + 1, total)
-      return `<div class="resume">
-        <p>${th('home.resume.line', {
-          state: t(state.paused ? 'home.resume.paused' : 'home.resume.interrupted'),
-          id: g.id, title: groupTitle(g), phase, pos, total,
-        })}</p>
-        <button class="btn primary sm" data-act="resume">${th('home.resume.continue')}</button>
-        <button class="btn ghost sm" data-act="discard">${th('home.resume.discard')}</button>
-      </div>`
-    })() : ''
 
     const levelTabs = FI.CEFR.map((l) => {
       const info = groupIndex.levels.find((x) => x.level === l)
       return `<button class="leveltab ${l === ui.level ? 'active' : ''}" data-act="level" data-level="${l}">${l}<span style="opacity:.7;font-size:11px">${th('home.levelTab', { n: info.wordGroups })}</span></button>`
     }).join('')
 
-    const card = (g) => {
-      const p = state.groups[g.id] ?? {}
-      const status = p.status ?? 'not-started'
-      const label = status === 'completed' ? t('home.card.completed')
-        : status === 'in-progress' ? t('home.card.inProgress') : t('home.card.notStarted')
-      const button = status === 'completed' ? t('home.card.relearn')
-        : status === 'in-progress' ? t('home.card.continue') : t('home.card.start')
-      const items = g.itemIds.map((id) => {
-        const item = source(g.kind).get(id)
-        return `<span class="chip fi">${esc(FI.itemLabel(item, g.kind))}</span>`
+    let task = ''
+    if (target) {
+      const g = target.group
+      const thumbs = g.itemIds.map((id) => {
+        const item = maps.words.get(id)
+        if (!item) return ''
+        const s = item.senses[0]
+        return `<div class="tword">${picture(s.image, item.id, 'tword-pic', imageAlt(s.image))}<b class="fi">${esc(item.lemma)}</b></div>`
       }).join('')
-      const foot = th('home.card.size', { n: g.size })
-        + (p.bestScore ? th('home.card.best', { n: p.bestScore }) : '')
-        + (p.attempts ? th('home.card.attempts', { n: p.attempts }) : '')
-      return `<div class="gcard ${status === 'completed' ? 'done' : ''}">
-        <div class="gcard-head"><span class="gid">${esc(g.id)}</span><span class="status ${status === 'completed' ? 'done' : status === 'in-progress' ? 'active' : ''}">${label}</span></div>
-        <h4>${esc(groupTitle(g))}</h4>
-        <div class="chips">${items}</div>
-        <div class="gcard-foot">
-          <small>${foot}</small>
-          <button class="btn sm primary" data-act="start-group" data-id="${esc(g.id)}">${button}</button>
+      const paused = state.session && currentGroup(state.session)?.id === g.id
+      const cta = paused ? t('today.task.continue')
+        : target.allDone ? t('today.task.relearn')
+          : doneToday.length ? t('today.task.next') : t('today.task.start')
+      const act = paused ? 'resume' : 'start-group'
+      task = `<section class="today-card">
+        <div class="today-head">
+          <div>
+            <p class="today-kicker">${th('today.hello')}</p>
+            <h2>${th('today.task.title')}</h2>
+            <p class="today-meta">${th('today.task.meta', { level: g.level, id: g.id, title: groupTitle(g) })}</p>
+          </div>
+          <div class="today-chips">
+            <button class="chip-pill" data-act="go-level" title="${th('today.changeLevel')}">${FI.icon('target')}<span>${th('today.level', { level: target.level })}</span></button>
+            <button class="chip-pill amber" data-act="streak">${starSvg()}<span>${th('today.streak', { n: streakInfo.current })}</span></button>
+          </div>
         </div>
-      </div>`
+        <div class="today-words">${thumbs}</div>
+        ${target.allDone ? `<p class="tip">${th('today.task.allDone', { level: target.level })}</p>` : ''}
+        <div class="today-foot">
+          <div class="today-progress">
+            <b>${doneToday.length ? th('today.done', { n: doneToday.length }) : th('today.done.none')}</b>
+            <div class="streak-week">${streakDots(7)}</div>
+          </div>
+          <button class="btn primary lg" data-act="${act}" ${paused ? '' : `data-id="${esc(g.id)}"`}>${FI.icon('play')}<span>${esc(cta)}</span></button>
+        </div>
+      </section>`
     }
 
     app.innerHTML = `<div class="wrap">
-      <div class="topbar">
-        <div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${th('brand.subtitle')}</p></div></div>
-        <button class="btn sm" data-act="codex">${th('codex.entry')}</button>
-        <button class="btn sm" data-act="games">${th('game.entry')}</button>
-        <button class="btn sm" data-act="settings">${th('home.settings')}</button>
-      </div>
-
-      <div class="hero">
-        <div class="stats">
-          <div class="stat"><span>${th('home.stat.completed')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
-          <div class="stat"><span>${th('home.stat.items')}</span><b>${pack.words.length + pack.sentences.length}<small>${th('home.stat.itemsUnit')}</small></b></div>
-          <button class="stat stat-btn" data-act="streak" title="${th('streak.stat.title', streakInfo)}"><span>${th('streak.stat')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></button>
-          <button class="stat stat-btn" data-act="mistakes" title="${th('mistake.entry.title')}"><span>${th('home.stat.mistakes')}</span><b>${mistakes}<small>${th('home.stat.unit')}</small></b></button>
-        </div>
-      </div>
-
       ${state.contentMismatch ? `<div class="resume"><p>${th('home.mismatch', { from: state.contentVersion, to: pack.version })}</p></div>` : ''}
-      ${resume}
+      ${task}
+      ${resumeBanner()}
 
+      <div class="stats">
+        <div class="stat"><span>${th('today.stat.groups')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
+        <div class="stat"><span>${th('today.stat.words')}</span><b>${words}<small> / ${pack.words.length}</small></b></div>
+        <button class="stat stat-btn" data-act="streak" title="${th('streak.stat.title', streakInfo)}"><span>${th('today.stat.days')}</span><b>${streakInfo.total}<small>${th('streak.stat.unit')}</small></b></button>
+        <button class="stat stat-btn" data-act="mistakes" title="${th('mistake.entry.title')}"><span>${th('today.stat.mistakes')}</span><b>${mistakes}<small>${th('home.stat.unit')}</small></b></button>
+      </div>
+
+      <div class="section-head"><h3>${th('today.all.title')}</h3><span>${th('today.all.tip')}</span></div>
       <div class="leveltabs">${levelTabs}</div>
 
-      <div class="section-head"><h3>${th('home.section.words')}</h3></div>
-      <div class="group-grid">${wordGroups.map(card).join('')}</div>
+      <div class="section-head sub"><h4>${th('today.words')}</h4></div>
+      <div class="group-grid">${wordGroups.map(groupCard).join('')}</div>
 
-      <div class="section-head"><h3>${th('home.section.sentences')}</h3></div>
+      <div class="section-head sub"><h4>${th('today.sentences')}</h4></div>
       ${sentenceGroups.length
-        ? `<div class="group-grid">${sentenceGroups.map(card).join('')}</div>`
+        ? `<div class="group-grid">${sentenceGroups.map(groupCard).join('')}</div>`
         : `<div class="empty">${th('home.empty', { level: ui.level, size: FI.GROUP_SIZE })}</div>`}
+    </div>`
+  }
 
-      <input type="file" id="import-file" accept=".json,application/json" class="hidden">
+  /* ── 短文 tab (coming soon) ───────────────────────────────── */
+  function renderArticles() {
+    app.innerHTML = `<div class="wrap">
+      <div class="page-head"><h2>${th('articles.title')}</h2><span class="pill amber">${th('articles.soon')}</span></div>
+      <div class="soon">
+        <div class="soon-art" aria-hidden="true">
+          <img src="assets/ui/articles-soon.webp" alt="" loading="lazy" decoding="async" width="640" height="360">
+        </div>
+        <h3>${th('articles.soon')}</h3>
+        <p>${th('articles.desc')}</p>
+        <ul class="soon-list">
+          <li>${FI.icon('check')}<span>${th('articles.plan1')}</span></li>
+          <li>${FI.icon('check')}<span>${th('articles.plan2')}</span></li>
+          <li>${FI.icon('check')}<span>${th('articles.plan3')}</span></li>
+        </ul>
+        <p class="tip">${th('articles.notify')}</p>
+      </div>
+    </div>`
+  }
+
+  /* ── 我的 tab ─────────────────────────────────────────────── */
+  function renderMe() {
+    const p = pref()
+    const streakInfo = FI.Streak.streakStats(state)
+    const completed = completedGroupCount()
+    const words = learnedWordCount()
+    const mistakes = Object.keys(state.mistakes).length
+    const doneToday = FI.Store.todayGroups(state)
+    const levels = groupIndex.levels
+    const seg = (key, list, labels) => list.map((v) =>
+      `<button class="segbtn${v === p[key] ? ' on' : ''}" data-act="me-pref" data-key="${key}" data-value="${v}" aria-pressed="${v === p[key]}">${esc(labels[v])}</button>`).join('')
+    const toggle = (key, labelKey, descKey) =>
+      `<button class="switch-row" role="switch" aria-checked="${p[key] === true}" data-act="me-toggle" data-key="${key}">
+        <span class="switch-ui"><i></i></span>
+        <span class="switch-txt"><b>${th(labelKey)}</b><small>${th(descKey)}</small></span>
+      </button>`
+    const modeChips = FI.PRACTICE_MODES.map((m) => {
+      const on = p.enabledModes.includes(m)
+      const scope = t(FI.MODE_META[m].word && FI.MODE_META[m].sentence ? 'settings.scope.both' : 'settings.scope.wordOnly')
+      return `<button class="modechip${on ? ' on' : ''}" data-act="me-mode" data-mode="${m}" aria-pressed="${on}">
+        <b>${esc(modeLabel(m))}</b><small>${esc(modeDesc(m))}</small><em class="tip">${scope}</em></button>`
+    }).join('')
+    const tracks = FI.BGM_TRACKS.map((track) => {
+      const on = p.bgmTrack === track.id
+      const previewing = FI.Bgm?.previewTrack?.() === track.id
+      return `<div class="bgm-track${on ? ' active' : ''}">
+        <button class="bgm-track-main" data-act="me-bgm-track" data-track="${esc(track.id)}" aria-pressed="${on}">
+          <span><b>${esc(bgmName(track.id))}</b><small>${esc(bgmDesc(track.id))}</small></span>
+        </button>
+        <button type="button" class="btn sm${previewing ? ' on' : ''}" data-act="me-bgm-preview" data-track="${esc(track.id)}">${th(previewing ? 'settings.bgm.stopPreview' : 'settings.bgm.preview')}</button>
+      </div>`
+    }).join('')
+
+    app.innerHTML = `<div class="wrap">
+      <div class="page-head"><h2>${th('me.title')}</h2></div>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('flame')}<h3>${th('me.status.title')}</h3></div>
+        ${completed || streakInfo.total
+          ? `<div class="me-stats">
+              <div><span>${th('me.status.streak')}</span><b>${streakInfo.current}</b></div>
+              <div><span>${th('me.status.longest')}</span><b>${streakInfo.longest}</b></div>
+              <div><span>${th('me.status.days')}</span><b>${streakInfo.total}</b></div>
+              <div><span>${th('me.status.groups')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
+              <div><span>${th('me.status.words')}</span><b>${words}<small> / ${pack.words.length}</small></b></div>
+              <div><span>${th('me.status.mistakes')}</span><b>${mistakes}</b></div>
+            </div>
+            <div class="me-streak"><div class="streak-week">${streakDots(14)}</div><span class="tip">${th('today.done', { n: doneToday.length })}</span></div>`
+          : `<p class="tip">${th('me.status.empty')}</p>`}
+      </section>
+
+      <section class="card" id="me-level">
+        <div class="card-title">${FI.icon('target')}<h3>${th('me.level.title')}</h3></div>
+        <div class="lvgrid compact">${FI.CEFR.map((l) => {
+          const info = levels.find((x) => x.level === l)
+          return `<button class="lvcard${l === p.targetLevel ? ' on' : ''}" data-act="me-level" data-level="${l}" aria-pressed="${l === p.targetLevel}">
+            <b>${l}</b><span>${th('intro.level.words', { n: info?.wordCount ?? 0 })}</span></button>`
+        }).join('')}</div>
+        <p class="tip">${th('me.level.desc')}</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('globe')}<h3>${th('me.ui.title')}</h3></div>
+        <div class="seg">${seg('uiLang', FI.UI_LANGS, FI.UI_LANG_LABEL)}</div>
+        <div class="card-title tight">${FI.icon('book')}<h3>${th('me.meaning.title')}</h3></div>
+        <div class="seg">${seg('meaningLang', FI.MEANING_LANGS, Object.fromEntries(FI.MEANING_LANGS.map((v) => [v, t(`meaningLang.${v}`)])))}</div>
+        <p class="tip">${th('settings.meaning.tip')}</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('theme')}<h3>${th('me.appearance.title')}</h3></div>
+        <div class="themes">${FI.THEME_OPTIONS.map((v) => `
+          <button class="themecard${v === p.theme ? ' on' : ''}" data-act="me-pref" data-key="theme" data-value="${v}" aria-pressed="${v === p.theme}">
+            <span class="swatch sw-${v}" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>${esc(t('theme.' + v))}</b>
+          </button>`).join('')}</div>
+        <p class="tip">${th('me.appearance.desc')}</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('sliders')}<h3>${th('me.pref.title')}</h3></div>
+        ${toggle('autoplay', 'me.autoplay.label', 'me.autoplay.desc')}
+        ${toggle('splash', 'me.splash.label', 'me.splash.desc')}
+        ${toggle('sfx', 'me.sfx.label', 'me.sfx.desc')}
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('music')}<h3>${th('me.bgm.title')}</h3></div>
+        ${toggle('bgm', 'settings.bgm.label', 'me.bgm.desc')}
+        <div class="bgm-tracks">${tracks}</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('layers')}<h3>${th('me.flow.title')}</h3></div>
+        <p class="tip">${th('me.flow.tip')}</p>
+        <div class="modechips">${modeChips}</div>
+        <div class="actions">
+          <button class="btn sm" data-act="me-preset" data-preset="full">${th('settings.presetFull')}</button>
+          <button class="btn sm" data-act="me-preset" data-preset="slim">${th('settings.presetSlim')}</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('sparkles')}<h3>${th('me.tour.title')}</h3></div>
+        <p class="tip">${th('me.tour.desc')}</p>
+        <div class="actions"><button class="btn" data-act="me-tour">${FI.icon('refresh')}<span>${th('me.tour.btn')}</span></button></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('download')}<h3>${th('me.data.title')}</h3></div>
+        <p class="tip">${th('me.data.desc')}</p>
+        <p class="tip">${th('me.data.lastExport', { date: state.lastExportedAt ? state.lastExportedAt.slice(0, 16).replace('T', ' ') : t('me.data.never') })}</p>
+        <div class="actions">
+          <button class="btn sm" data-act="me-export">${FI.icon('download')}<span>${th('me.data.export')}</span></button>
+          <button class="btn sm" data-act="me-import">${FI.icon('upload')}<span>${th('me.data.import')}</span></button>
+          <button class="btn sm danger" data-act="me-clear">${FI.icon('trash')}<span>${th('me.data.clear')}</span></button>
+        </div>
+        <input type="file" id="import-file" accept=".json,application/json" class="hidden">
+      </section>
+
+      <section class="card">
+        <div class="card-title">${FI.icon('info')}<h3>${th('me.about.title')}</h3></div>
+        <p class="tip">${th('about.desc')}</p>
+        <div class="actions"><button class="btn sm" data-act="me-github">${FI.icon('github')}<span>${th('about.title')}</span></button></div>
+      </section>
+    </div>`
+  }
+
+  /* ── tour artwork: real cards from the pack, never fake screenshots ── */
+  function tourArt(step) {
+    const words = pack.words
+    if (step === 0) {
+      const w = words.find((x) => x.id === 'talo') ?? words[0]
+      const s = w.senses[0]
+      return `<div class="mock-card">
+        ${picture(s.image, w.id, 'mock-pic', imageAlt(s.image))}
+        <div class="mock-body">
+          <p class="lemma">${esc(w.lemma)}</p>
+          <p class="ipa">${esc(w.ipa)}</p>
+          <div class="gloss-box">${meaningLines(s.zh, s.en)}</div>
+        </div>
+      </div>`
+    }
+    if (step === 1) {
+      const flow = ['memorize', ...FI.PRACTICE_MODES]
+      return `<div class="mock-flow">${flow.map((m, i) =>
+        `<span class="mock-step"><i>${i + 1}</i>${esc(modeShort(m))}</span>`).join('<b class="mock-arrow" aria-hidden="true">›</b>')}</div>`
+    }
+    if (step === 2) {
+      return `<div class="mock-grid">${words.slice(0, 4).map((w) => `
+        <div class="mock-tile">${picture(w.senses[0].image, w.id, 'mock-tile-pic', imageAlt(w.senses[0].image))}
+          <b class="fi">${esc(w.lemma)}</b><small>${esc(w.cefr)}</small></div>`).join('')}</div>`
+    }
+    if (step === 3) {
+      return `<div class="mock-memory">${words.slice(0, 5).map((w, i) => (i === 1
+        ? `<div class="mock-mcard up">${picture(w.senses[0].image, w.id, 'mock-mcard-pic', imageAlt(w.senses[0].image))}<b class="fi">${esc(w.lemma)}</b></div>`
+        : `<div class="mock-mcard"><span>?</span></div>`)).join('')}</div>`
+    }
+    return `<div class="mock-today">
+      <div class="mock-row"><span class="pill">${th('today.task.title')}</span><span class="pill teal">A1 · 5</span></div>
+      <div class="mock-bar"><i style="width:62%"></i></div>
+      <div class="mock-row"><b>${th('today.done', { n: 2 })}</b><span class="chip-pill amber">${starSvg()}<span>${th('today.streak', { n: 3 })}</span></span></div>
     </div>`
   }
 
@@ -2067,22 +2358,53 @@
     else if (p === 'match') stage = renderMatch(g)
     else if (LETTER_MODES.includes(p)) stage = renderLetters(g, p)
     else stage = renderComplete(g)
-    const brandSub = th('learn.brandSub', { level: g.level, kind: groupKindName(g.kind), mode: modeLabel(p) })
-    app.innerHTML = `<div class="wrap"><div class="topbar"><div class="brand"><div class="brand-mark">FL</div><div><h1>Finnish Learn</h1><p>${brandSub}</p></div></div></div>${renderHead(g)}${stage}</div>`
+    app.innerHTML = `<div class="wrap">${renderHead(g)}${stage}</div>`
     // No automatic focus in letter modes: on a phone that opens the IME and
     // covers the letter keyboard. The active blank is marked by CSS instead.
     autoSpeak()
     autoPlayDictation()
   }
 
+  /* Which tab owns a view. Practice and games are "focus" views: the shell
+     hides the tab bar and the search box so a stray tap cannot leave a round. */
+  const TAB_OF_VIEW = {
+    today: 'today', mistakes: 'today', learn: 'today',
+    codex: 'codex', codexDetail: 'codex',
+    articles: 'articles',
+    games: 'games', gameplay: 'games',
+    me: 'me',
+  }
+  const FOCUS_VIEWS = ['learn', 'gameplay']
+
   function render() {
-    if (ui.view === 'home') renderHome()
-    else if (ui.view === 'games') renderGames()
-    else if (ui.view === 'gameplay') renderGameplay()
-    else if (ui.view === 'mistakes') renderMistakes()
-    else if (ui.view === 'codex') renderCodex()
-    else if (ui.view === 'codexDetail') renderCodexDetail()
+    const view = ui.view
+    if (view === 'today') renderToday()
+    else if (view === 'games') renderGames()
+    else if (view === 'gameplay') renderGameplay()
+    else if (view === 'mistakes') renderMistakes()
+    else if (view === 'codex') renderCodex()
+    else if (view === 'codexDetail') renderCodexDetail()
+    else if (view === 'articles') renderArticles()
+    else if (view === 'me') renderMe()
     else renderLearn()
+    SHELL?.setActive(TAB_OF_VIEW[view] ?? 'today')
+    SHELL?.setMode(FOCUS_VIEWS.includes(view) ? 'focus' : 'browse')
+  }
+
+  /** Leave the current view for a tab. A practice round is paused, never
+      dropped: the session stays in the store and the resume banner returns. */
+  function navigate(tab) {
+    if (!SHELL?.TABS.includes(tab)) return
+    if (ui.view === 'learn') pauseSession()
+    gameSession = null
+    ui.transition = false
+    ui.codex.detailId = null
+    ui.codex.pool = null
+    ui.codex._spoken = null
+    ui.view = tab
+    stopTimers()
+    persist()
+    render()
   }
 
   /* ── import / export / modal ──────────────────────────────── */
@@ -2109,113 +2431,6 @@
     modalRoot.innerHTML = ''
     ui.modal = false
     pendingImport = null
-  }
-  /** Only the preview buttons are repainted: a full modal re-render would
-      discard unsaved radio choices the learner already made. */
-  function refreshBgmPreviewUI() {
-    const active = FI.Bgm?.previewTrack?.() ?? null
-    modalRoot.querySelectorAll('[data-modal^="bgm-preview:"]').forEach((btn) => {
-      const on = active === btn.dataset.modal.slice('bgm-preview:'.length)
-      btn.textContent = t(on ? 'settings.bgm.stopPreview' : 'settings.bgm.preview')
-      btn.classList.toggle('on', on)
-    })
-  }
-  function showSettings() {
-    const p = pref()
-    const enabled = p.enabledModes
-    const rows = FI.PRACTICE_MODES.map((m) => {
-      const meta = FI.MODE_META[m]
-      const scope = t(meta.word && meta.sentence ? 'settings.scope.both' : 'settings.scope.wordOnly')
-      return `<label class="mode-row">
-        <input type="checkbox" data-mode="${m}" ${enabled.includes(m) ? 'checked' : ''}>
-        <span><b>${esc(modeLabel(m))}</b><small>${esc(modeDesc(m))}</small></span>
-        <em class="tip">${scope}</em>
-      </label>`
-    }).join('')
-    const segment = (name, list, labels, current) => `<div class="seg">${list.map((v) => `
-      <label class="${v === current ? 'active' : ''}"><input type="radio" name="${name}" value="${v}" ${v === current ? 'checked' : ''}><span>${esc(labels[v])}</span></label>`).join('')}</div>`
-    const labelsFor = (prefix, list) => Object.fromEntries(list.map((v) => [v, t(`${prefix}.${v}`)]))
-    const itemCount = pack.words.length + pack.sentences.length
-    const clipCount = [...pack.words, ...pack.sentences].filter((x) => x.audio?.path).length
-    const voiceStatus = clipCount > 0
-      ? th('settings.audio.clips', { n: clipCount, total: itemCount })
-      : (finnishVoice() ? th('settings.audio.voiceOk') : th('settings.audio.voiceMissing'))
-    showModal(`<h3>${th('settings.title')}</h3>
-      <p>${th('settings.intro')}</p>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.ui.title')}</div>
-        ${segment('uiLang', FI.UI_LANGS, FI.UI_LANG_LABEL, p.uiLang)}
-        <p class="tip">${th('settings.ui.tip')}</p>
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.meaning.title')}</div>
-        ${segment('meaningLang', FI.MEANING_LANGS, labelsFor('meaningLang', FI.MEANING_LANGS), p.meaningLang)}
-        <p class="tip">${th('settings.meaning.tip')}</p>
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.theme.title')}</div>
-        ${segment('theme', FI.THEMES, labelsFor('theme', FI.THEMES), p.theme)}
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.bgm.title')}</div>
-        <label class="switch-row">
-          <input type="checkbox" data-bgm ${p.bgm ? 'checked' : ''}>
-          <span><b>${th('settings.bgm.label')}</b><small>${th('settings.bgm.desc')}</small></span>
-        </label>
-        <p class="tip" style="margin:8px 0 6px">${th('settings.bgm.trackTip')}</p>
-        <div class="bgm-tracks">${FI.BGM_TRACKS.map((track) => `
-          <div class="bgm-track ${p.bgmTrack === track.id ? 'active' : ''}" data-track="${esc(track.id)}">
-            <label class="bgm-track-main">
-              <input type="radio" name="bgmTrack" value="${esc(track.id)}" ${p.bgmTrack === track.id ? 'checked' : ''}>
-              <span><b>${esc(bgmName(track.id))}</b><small>${esc(bgmDesc(track.id))}</small></span>
-            </label>
-            <button type="button" class="btn sm" data-modal="bgm-preview:${esc(track.id)}">${th('settings.bgm.preview')}</button>
-          </div>`).join('')}</div>
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.audio.title')}</div>
-        <p class="tip" style="margin:0 0 6px">${th('settings.audio.tip')}</p>
-        <p class="tip" style="margin:0 0 6px">${th('settings.audio.autoplay')}</p>
-        <p class="tip" style="margin:0">${voiceStatus}</p>
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.data.title')}</div>
-        <p class="tip" style="margin:0 0 6px">${th('settings.data.desc')}</p>
-        <p class="tip" style="margin:0 0 6px">${th('home.foot.line1', {
-          ui: uiName(), meaning: meaningName(), theme: themeName(p.theme),
-          bgm: t(p.bgm ? 'common.bgmOn' : 'common.bgmOff'), track: bgmName(p.bgmTrack),
-        })}</p>
-        <p class="tip" style="margin:0 0 8px">${th('home.foot.line2', {
-          date: state.lastExportedAt ? state.lastExportedAt.slice(0, 16).replace('T', ' ') : t('home.foot.never'),
-        })}</p>
-        <div class="actions">
-          <button class="btn sm" data-modal="export-progress">${th('home.tools.export')}</button>
-          <button class="btn sm" data-modal="import-progress">${th('home.tools.merge')}</button>
-          <button class="btn sm danger" data-modal="clear-data">${th('home.tools.clear')}</button>
-        </div>
-      </div>
-
-      <div class="pref-group">
-        <div class="pref-title">${th('settings.about.title')}</div>
-        <p class="tip" style="margin:0">${th('home.foot.line3')}</p>
-      </div>
-
-      <div class="pref-title">${th('settings.flow.title')}</div>
-      <p class="tip" style="margin:0 0 8px">${th('settings.flow.tip')}</p>
-      <div class="mode-list">${rows}</div>
-      <p class="tip" style="margin:10px 0">${th('settings.flow.note')}</p>
-      <div class="actions">
-        <button class="btn primary" data-modal="settings-save">${th('settings.save')}</button>
-        <button class="btn sm" data-modal="preset-full">${th('settings.presetFull')}</button>
-        <button class="btn sm" data-modal="preset-slim">${th('settings.presetSlim')}</button>
-        <button class="btn ghost" data-modal="cancel">${th('common.cancel')}</button>
-      </div>`)
   }
   async function handleImportFile(file) {
     const text = await file.text()
@@ -2261,11 +2476,11 @@
     if (!el || el.disabled) return
     const act = el.dataset.act
     switch (act) {
-      case 'level': ui.level = el.dataset.level; persist(); render(); break
+      case 'level': ui.level = el.dataset.level; render(); break
       case 'start-group': startGroup(el.dataset.id); break
-      case 'games': gameSession = null; ui.view = 'games'; render(); break
-      case 'codex': ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); break
-      case 'codex-back': ui.codex.detailId = null; ui.codexFocus = false; ui.view = 'home'; stopTimers(); render(); break
+      case 'games': navigate('games'); break
+      case 'codex': navigate('codex'); break
+      case 'codex-back': navigate('today'); break
       case 'codex-level': ui.codex.level = el.dataset.level; resetCodexPaging(); refreshCodexResults(); break
       case 'codex-group': ui.codex.group = el.dataset.group; resetCodexPaging(); refreshCodexResults(); break
       case 'codex-more': {
@@ -2284,12 +2499,17 @@
         break
       }
       case 'codex-open': openCodexDetail(el.dataset.id); break
-      case 'codex-detail-back': ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); break
+      case 'codex-detail-back': {
+        ui.codex.detailId = null; ui.codex.pool = null; ui.codex._spoken = null
+        ui.view = ui.codex.returnView ?? 'codex'
+        stopTimers(); render()
+        break
+      }
       case 'codex-prev': case 'codex-next':
         if (el.dataset.id) openCodexDetail(el.dataset.id)
         break
       case 'mistakes': ui.confirmMistakeClear = false; ui.view = 'mistakes'; render(); break
-      case 'mistakes-back': ui.confirmMistakeClear = false; ui.view = 'home'; render(); break
+      case 'mistakes-back': ui.confirmMistakeClear = false; navigate('today'); break
       case 'mistake-kind': ui.mistakeKind = el.dataset.kind; ui.confirmMistakeClear = false; render(); break
       case 'mistake-level': ui.mistakeLevel = el.dataset.level; ui.confirmMistakeClear = false; render(); break
       case 'mistake-toggle': {
@@ -2329,7 +2549,9 @@
         break
       }
       case 'mistake-speak': speak(el.dataset.text, 'normal', el.dataset.audio || null); break
-      case 'home': gameSession = null; ui.view = 'home'; render(); break
+      case 'home': navigate('today'); break
+      case 'settings': navigate('me'); break
+      case 'go-level': navigate('me'); requestAnimationFrame(() => document.getElementById('me-level')?.scrollIntoView({ block: 'center' })); break
       case 'start-game': startGame(el.dataset.game, el.dataset.variant || (FI.gameVariants(el.dataset.game)[0] ?? null)); break
       case 'game-exit': exitGame(); break
       case 'game-retry': if (gameSession) startGame(gameSession.game, gameSession.variant); break
@@ -2341,7 +2563,7 @@
       case 'puzzle-pick': puzzlePick(Number(el.dataset.i)); break
       case 'puzzle-undo': puzzleUndo(); break
       case 'puzzle-check': puzzleCheck(); break
-      case 'settings': showSettings(); break
+      case 'settings': navigate('me'); break
       case 'streak': showStreak(); break
       case 'resume': {
         if (!state.session) break
@@ -2373,6 +2595,47 @@
       case 'result-retry': retryRound(); break
       case 'complete-next': startGroup(el.dataset.id); break
       case 'complete-pause': goHome(t('toast.completePause')); break
+      /* ── 我的 tab ── */
+      case 'me-pref': {
+        setPref(el.dataset.key, el.dataset.value)
+        if (el.dataset.key === 'theme') toast(t('toast.theme', { name: themeName(el.dataset.value) }))
+        if (el.dataset.key === 'uiLang') toast(t('toast.uiLang', { name: uiName() }))
+        sfx('tap'); render()
+        break
+      }
+      case 'me-toggle': {
+        const key = el.dataset.key
+        setPref(key, !(pref()[key] === true))
+        if (key === 'bgm') toast(t(pref().bgm ? 'toast.bgmOn' : 'toast.bgmOff'))
+        sfx('tap'); render()
+        break
+      }
+      case 'me-level':
+        setPref('targetLevel', el.dataset.level)
+        ui.level = el.dataset.level
+        sfx('tap'); render()
+        break
+      case 'me-mode': {
+        const mode = el.dataset.mode
+        const picked = new Set(pref().enabledModes)
+        if (picked.has(mode)) picked.delete(mode); else picked.add(mode)
+        // An empty pipeline is impossible: sanitizeModes falls back to choice.
+        setPref('enabledModes', [...picked])
+        sfx('tap'); render()
+        break
+      }
+      case 'me-preset':
+        setPref('enabledModes', (el.dataset.preset === 'slim' ? FI.SLIM_MODES : FI.DEFAULT_MODES).slice())
+        toast(t(el.dataset.preset === 'slim' ? 'toast.presetSlim' : 'toast.presetFull'))
+        render()
+        break
+      case 'me-bgm-track': setPref('bgmTrack', el.dataset.track); sfx('tap'); render(); break
+      case 'me-bgm-preview': FI.Bgm?.preview(el.dataset.track, () => render()); render(); break
+      case 'me-tour': SHELL?.replayIntro(); break
+      case 'me-export': doExport(); break
+      case 'me-import': document.getElementById('import-file')?.click(); break
+      case 'me-clear': confirmClear(); break
+      case 'me-github': SHELL?.showAbout(); break
       case 'speak': {
         const speed = el.dataset.speed === 'slow' ? 'slow' : 'normal'
         if (session?.round && ['listen', 'dictation'].includes(session.phase)) {
@@ -2439,29 +2702,10 @@
     const act = el.dataset.modal
     if (act === 'cancel') { closeModal(); return }
     if (act === 'clear-yes') {
-      state = FI.Store.reset(); session = null; ui.view = 'home'
+      // A full reset also drops the intro flags, so the next visit starts
+      // from the splash and the tour again, exactly like a first run.
+      state = FI.Store.reset(); session = null; ui.view = 'today'
       FI.Store.save(state); applyPrefs(); closeModal(); render(); toast(t('toast.cleared')); return
-    }
-    if (act === 'settings-save') {
-      const picked = [...modalRoot.querySelectorAll('[data-mode]')].filter((x) => x.checked).map((x) => x.dataset.mode)
-      const meaningLang = modalRoot.querySelector('input[name="meaningLang"]:checked')?.value ?? 'both'
-      const uiLangValue = modalRoot.querySelector('input[name="uiLang"]:checked')?.value ?? 'zh'
-      const theme = modalRoot.querySelector('input[name="theme"]:checked')?.value ?? 'system'
-      const bgm = modalRoot.querySelector('[data-bgm]')?.checked === true
-      const bgmTrack = modalRoot.querySelector('input[name="bgmTrack"]:checked')?.value ?? FI.DEFAULT_BGM_TRACK
-      state.preferences = FI.sanitizePrefs({
-        ...state.preferences, enabledModes: picked, meaningLang, uiLang: uiLangValue, theme, bgm, bgmTrack,
-      })
-      applyPrefs(); persist(); closeModal(); render(); toast(t('toast.settingsSaved')); return
-    }
-    if (act === 'preset-full' || act === 'preset-slim') {
-      state.preferences.enabledModes = (act === 'preset-full' ? FI.DEFAULT_MODES : FI.SLIM_MODES).slice()
-      persist(); closeModal(); render(); toast(t(act === 'preset-full' ? 'toast.presetFull' : 'toast.presetSlim')); return
-    }
-    if (act.startsWith('bgm-preview:')) {
-      FI.Bgm?.preview(act.slice('bgm-preview:'.length), refreshBgmPreviewUI)
-      refreshBgmPreviewUI()
-      return
     }
     if (act === 'export-progress') { doExport(); return }
     if (act === 'import-progress') { document.getElementById('import-file')?.click(); return }
@@ -2475,9 +2719,14 @@
   })
   document.addEventListener('keydown', (e) => {
     if (ui.modal) { if (e.key === 'Escape') closeModal(); return }
-    // Codex detail: ← / → walk the current filtered list, Esc goes back.
+    // Codex detail: ← / → walk the current list, Esc goes back to where the
+    // entry was opened from.
     if (ui.view === 'codexDetail') {
-      if (e.key === 'Escape') { ui.codex.detailId = null; ui.codex._spoken = null; ui.view = 'codex'; stopTimers(); render(); return }
+      if (e.key === 'Escape') {
+        ui.codex.detailId = null; ui.codex.pool = null; ui.codex._spoken = null
+        ui.view = ui.codex.returnView ?? 'codex'
+        stopTimers(); render(); return
+      }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         const order = codexOrder()
         const pool = order.some((w) => w.id === ui.codex.detailId) ? order : pack.words
@@ -2553,6 +2802,38 @@
     render()
   })
 
+  /* ── shell wiring ─────────────────────────────────────────── */
+  // The shell owns the top bar, the tabs, the global search and the intro.
+  // Everything below is the small contract it needs from the learning layer.
+  if (SHELL) {
+    SHELL.init({
+      state: () => state,
+      persist: () => persist(),
+      navigate,
+      setPref,
+      /** Open a word entry from the top-bar search; prev/next walk the hits. */
+      openWord: (id, pool) => openCodexDetail(id, pool),
+      /** "See all results": hand the query to the codex grid. */
+      searchAll: (q) => {
+        ui.codex.q = String(q ?? '')
+        ui.codex.detailId = null
+        ui.codex.pool = null
+        resetCodexPaging()
+        if (ui.view === 'learn') pauseSession()
+        ui.view = 'codex'
+        stopTimers(); render()
+      },
+      setLevel: (level) => {
+        state.preferences = FI.sanitizePrefs({ ...state.preferences, targetLevel: level })
+        ui.level = level
+        applyPrefs(); persist()
+      },
+      onboarded: () => { state.onboarded = true; persist() },
+      tourArt,
+    })
+  }
+
   applyPrefs()
   render()
+  SHELL?.maybeIntro()
 })()

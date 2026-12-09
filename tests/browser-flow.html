@@ -40,9 +40,12 @@
 <script src="../app/data.js"></script>
 <script src="../app/grouping.js"></script>
 <script src="../app/i18n.js"></script>
+<script src="../app/icons.js"></script>
 <script src="../app/games.js"></script>
 <script src="../app/store.js"></script>
 <script src="../app/bgm.js"></script>
+<script src="../app/sfx.js"></script>
+<script src="../app/shell.js"></script>
 <script src="../app/main.js"></script>
 <script>
 (async function () {
@@ -175,126 +178,203 @@
       right.click()
     }
   }
-  // Open the settings modal, click a radio/checkbox, then save.
+  // Preferences live on the 我的 tab now: tap the segmented control there.
+  const tab = (id) => click(`.shell-tabs [data-tab="${id}"]`)
   function setPref(name, value) {
-    click('[data-act="settings"]')
-    const radio = $(`input[name="${name}"][value="${value}"]`)
-    if (radio) radio.click()
-    click('[data-modal="settings-save"]')
+    tab('me')
+    click(`[data-act="me-pref"][data-key="${name}"][data-value="${value}"]`)
+    tab('today')
+  }
+  function typeSearch(q) {
+    const box = $('#shell-q')
+    box.focus()
+    box.value = q
+    box.dispatchEvent(new Event('input', { bubbles: true }))
   }
 
   try {
-    /* ── home & settings ───────────────────────────────────── */
-    ok('home: 6 level tabs', $$('.leveltab').length === 6)
-    // The A1-B1 workbook import produces dozens of groups per level; keep the
-    // reviewed demo group as the first card instead of pinning a demo count.
-    ok('home: A1 shows the reviewed first group', $$('.gcard').length >= 5 && $$('.gcard .gid')[0]?.textContent === 'A1-W-01')
-    ok('home: lean hero has no heading or descriptive paragraph', $('.hero h2') === null && $('.hero p') === null)
-    ok('home: study-days stat is plain text, no star icon', (() => {
-      const stat = $$('.stat').find((s) => s.textContent.includes('累计学习'))
-      return !!stat && stat.querySelector('svg.star') === null
-    })())
-    ok('home: no level hint or section descriptions', $('.levelhint') === null &&
-      $$('.section-head span').length === 0)
-    ok('home: no marketing subtitle or long footnote',
-      !$('.brand p')?.textContent.includes('免登录') &&
-      !$('.brand p')?.textContent.includes('导入导出') && $('.footnote') === null)
-    ok('home: topbar keeps only codex + games + settings (no study days)', (() => {
-      const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
-      return acts.includes('codex') && acts.includes('games') && acts.includes('settings') &&
-        acts.length === 3 && acts[0] === 'codex' &&
-        !acts.includes('streak') && !acts.includes('ui-toggle') && !acts.includes('theme-toggle') &&
-        !acts.includes('bgm-toggle') && !acts.includes('export') && !acts.includes('import')
-    })())
-    ok('home: no star badge anywhere in the topbar', $('.topbar .streak-badge') === null &&
-      $('.topbar svg.star') === null)
-    click('.stat[data-act="streak"]')
-    ok('streak: study-days stat opens the day panel', $('.modal')?.textContent.includes('学习天数') &&
-      $$('.streak-week .streak-dot').length === 14)
-    click('[data-modal="cancel"]')
-    ok('home: export/import/clear are not on the homepage',
-      !$('[data-act="export"]') && !$('[data-act="import"]') && !$('[data-act="clear"]'))
-    ok('home: B1 has both word and sentence groups', (() => { $$('.leveltab').find((b) => b.dataset.level === 'B1').click(); const ids = $$('.gid').map((x) => x.textContent); return ids.some((x) => x === 'B1-S-01') && ids.some((x) => x?.startsWith('B1-W-')) })())
-    $$('.leveltab').find((b) => b.dataset.level === 'A1').click()
+    /* ── shell: sticky top bar, five tabs, right-hand tools ─── */
+    ok('shell: five tabs in the documented order',
+      $$('.shell-tabs .tab').map((b) => b.dataset.tab).join(',') === 'today,codex,articles,games,me',
+      $$('.shell-tabs .tab').map((b) => b.dataset.tab).join(','))
+    ok('shell: the mobile tab bar mirrors the same five tabs',
+      $$('#shell-tabs .tab').map((b) => b.dataset.tab).join(',') === 'today,codex,articles,games,me')
+    ok('shell: logo and project name', Boolean($('.shell-top .brand-mark svg')) &&
+      $('.brand-text b')?.textContent === 'Finnish Learn' && ($('#shell-sub')?.textContent ?? '').length > 0)
+    ok('shell: right-hand tools are search, music, theme and GitHub',
+      Boolean($('#shell-q')) && Boolean($('#shell-bgm')) && Boolean($('#shell-theme')) && Boolean($('#shell-github')))
+    ok('shell: the bar stays pinned while the page scrolls',
+      getComputedStyle($('.shell-top')).position === 'sticky' &&
+      getComputedStyle($('.shell-top')).top === '0px')
+    ok('shell: the active tab is marked', $('.shell-tabs .tab.active')?.dataset.tab === 'today' &&
+      document.body.dataset.tab === 'today')
+    ok('shell: the top bar carries no streak badge', $('.shell-top svg.star') === null)
 
-    click('[data-act="settings"]')
-    ok('settings: six modes listed', $$('.mode-list .mode-row').length === 6)
-    ok('settings: spelling mode removed', !$('.mode-list')?.textContent.includes('单词拼写'))
-    ok('settings: word-only modes flagged', $('.mode-list')?.textContent.includes('仅单词组'))
-    ok('settings: dictation enabled by default', $('[data-mode="dictation"]')?.checked === true)
-    ok('settings: three meaning-language options', $$('input[name="meaningLang"]').length === 3)
-    ok('settings: two interface-language options', $$('input[name="uiLang"]').length === 2 &&
-      $('input[name="uiLang"][value="zh"]')?.checked === true)
-    ok('settings: interface language section explains the split', $('.modal')?.textContent.includes('界面语言') &&
-      $('.modal')?.textContent.includes('与界面语言互不影响'))
-    ok('settings: three theme options', $$('input[name="theme"]').length === 3)
-    ok('settings: background music switch', $('[data-bgm]') !== null && $('[data-bgm]').checked === false)
-    ok('music: five ambient tracks listed', $$('input[name="bgmTrack"]').length === 5)
-    ok('music: default track is 薄雾', $('input[name="bgmTrack"][value="mist"]')?.checked === true)
-    ok('music: every track has a preview button', $$('[data-modal^="bgm-preview:"]').length === 5)
-    ok('music: all five Chinese track names shown',
+    /* ── global search: candidates, then the word page ──────── */
+    typeSearch('talo')
+    const hits = $$('#shell-pop .pop-item').map((b) => b.dataset.id)
+    ok('search: typing opens a candidate list', !$('#shell-pop').hidden && hits.length >= 2, `hits=${hits.length}`)
+    ok('search: the exact lemma ranks first', $('#shell-pop .pop-item b')?.textContent === 'talo')
+    ok('search: candidates carry a meaning and a level',
+      $$('#shell-pop .pop-item').every((b) => b.querySelector('b.fi') && b.querySelector('span') && b.querySelector('em')))
+    typeSearch('syoda')
+    ok('search: the Finnish vowel letters are folded',
+      $$('#shell-pop .pop-item b').some((b) => b.textContent === 'syödä'))
+    typeSearch('房子')
+    ok('search: a Chinese meaning matches', $$('#shell-pop .pop-item b').some((b) => b.textContent === 'talo'))
+    typeSearch('zzzzzz')
+    ok('search: a miss explains itself', Boolean($('#shell-pop .pop-empty')) && $$('#shell-pop .pop-item').length === 0)
+    typeSearch('talo')
+    click('#shell-pop .pop-item')
+    ok('search: picking a candidate opens the word page',
+      $('.page-head h2')?.textContent === 'talo' && Boolean($('.stage .example-fi')))
+    ok('search: the entry belongs to the codex tab', $('.shell-tabs .tab.active')?.dataset.tab === 'codex')
+    click('[data-act="codex-next"]')
+    ok('search: next walks the hit list', $('.page-head h2')?.textContent === wordById(hits[1]).lemma,
+      `${$('.page-head h2')?.textContent} vs ${wordById(hits[1]).lemma}`)
+    click('[data-act="codex-detail-back"]')
+    ok('search: back returns to the tab the search started on',
+      Boolean($('.today-card')) && $('.shell-tabs .tab.active')?.dataset.tab === 'today')
+    ok('search: the query survives a re-render', $('#shell-q')?.value === 'talo')
+
+    /* ── theme: the top-bar icon cycles the four palettes ───── */
+    ok('theme: a fresh install starts on the light palette', document.documentElement.dataset.theme === 'light')
+    const cycled = []
+    for (let i = 0; i < 4; i++) { click('#shell-theme'); cycled.push(document.documentElement.dataset.theme) }
+    ok('theme: the icon cycles light → dark → cool → warm → light',
+      cycled.join(',') === 'dark,cool,warm,light', cycled.join(','))
+    ok('theme: the palette is persisted', window.FI.Store.load().preferences.theme === 'light')
+
+    /* ── GitHub icon: project info, licence, word bank ──────── */
+    click('#shell-github')
+    ok('about: the GitHub icon opens the project dialog', Boolean($('.modal.about')))
+    ok('about: the MIT licence is stated', $('.modal.about')?.textContent.includes('MIT'))
+    ok('about: the repository URL is shown',
+      $('.about-repo')?.getAttribute('href') === 'https://github.com/eelisteng/finnish-learn')
+    ok('about: the word bank is downloadable',
+      $$('.about-links a[download]').map((a) => a.getAttribute('href')).join(',') === 'data/words.csv,data/sentences.csv,app/data.js')
+    ok('about: the download labels carry the real counts',
+      $('.about-links')?.textContent.includes(String(pack.words.length)) &&
+      $('.about-links')?.textContent.includes(String(pack.sentences.length)))
+    click('.modal.about button[data-shell="modal-close"]')
+    ok('about: the dialog closes', window.FI.Shell.isAboutOpen() === false && $('.modal.about') === null)
+
+    /* ── 今日: the home tab ─────────────────────────────────── */
+    ok('today: the task card names the recommended group', $('.today-meta')?.textContent.includes('A1-W-01'),
+      $('.today-meta')?.textContent)
+    ok('today: the five words of the group are previewed', $$('.today-words .tword').length === 5)
+    ok('today: the primary action starts that group',
+      $('.today-foot [data-act="start-group"]')?.dataset.id === 'A1-W-01' &&
+      $('.today-foot [data-act="start-group"]')?.textContent.includes('开始学习'))
+    ok('today: level and streak chips are shown', $$('.today-chips .chip-pill').length === 2)
+    ok('today: four statistics', $$('.stats .stat').length === 4)
+    ok('today: six level tabs', $$('.leveltab').length === 6)
+    ok('today: A1 lists the reviewed first group', $$('.gcard').length >= 5 && $$('.gcard .gid')[0]?.textContent === 'A1-W-01')
+    ok('today: data management is not on the homepage',
+      !$('[data-act="me-export"]') && !$('[data-act="me-import"]') && !$('[data-act="me-clear"]'))
+    ok('today: the streak chip opens the day panel', (() => {
+      click('.today-chips [data-act="streak"]')
+      const good = $('.modal')?.textContent.includes('学习天数') && $$('.streak-week .streak-dot').length === 14
+      click('[data-modal="cancel"]')
+      return good && $('.modal') === null
+    })())
+    ok('today: browsing another level leaves the start level alone', (() => {
+      const before = window.FI.Store.load().preferences.targetLevel
+      $$('.leveltab').find((b) => b.dataset.level === 'B1').click()
+      const ids = $$('.gid').map((x) => x.textContent)
+      const kept = window.FI.Store.load().preferences.targetLevel === before
+      $$('.leveltab').find((b) => b.dataset.level === 'A1').click()
+      return ids.some((x) => x === 'B1-S-01') && ids.some((x) => x?.startsWith('B1-W-')) && kept
+    })())
+
+    /* ── 短文: a placeholder until the texts ship ───────────── */
+    tab('articles')
+    ok('articles: the tab shows a coming-soon card', Boolean($('.soon')) &&
+      $('.page-head .pill')?.textContent.includes('即将上线'))
+    ok('articles: three planned features are listed', $$('.soon-list li').length === 3)
+    ok('articles: nothing can be started here', !$('[data-act="start-group"]') && !$('[data-act="start-game"]'))
+
+    /* ── 我的: the old settings dialog, now a page ──────────── */
+    tab('me')
+    ok('me: settings are a page, not a modal', $('.modal') === null && Boolean($('#me-level')))
+    ok('me: learning status is the first card', $$('.card-title h3')[0]?.textContent === '学习状态')
+    ok('me: six start levels are offered', $$('[data-act="me-level"]').length === 6)
+    ok('me: the current start level is marked',
+      $('[data-act="me-level"][data-level="A1"]')?.getAttribute('aria-pressed') === 'true')
+    ok('me: two interface languages', $$('[data-act="me-pref"][data-key="uiLang"]').length === 2 &&
+      $('[data-act="me-pref"][data-key="uiLang"][data-value="zh"]')?.getAttribute('aria-pressed') === 'true')
+    ok('me: three meaning languages', $$('[data-act="me-pref"][data-key="meaningLang"]').length === 3)
+    ok('me: the meaning language is explained', $('#app')?.textContent.includes('与界面语言互不影响'))
+    ok('me: five appearance options', $$('[data-act="me-pref"][data-key="theme"]').length === 5)
+    ok('me: autoplay, splash and sfx default to on',
+      ['autoplay', 'splash', 'sfx'].every((k) => $(`[data-act="me-toggle"][data-key="${k}"]`)?.getAttribute('aria-checked') === 'true'))
+    ok('me: background music defaults to off',
+      $('[data-act="me-toggle"][data-key="bgm"]')?.getAttribute('aria-checked') === 'false')
+    ok('me: five ambient tracks, each with a preview',
+      $$('[data-act="me-bgm-track"]').length === 5 && $$('[data-act="me-bgm-preview"]').length === 5)
+    ok('me: the six practice modes are chips', $$('[data-act="me-mode"]').length === 6)
+    ok('me: the tour can be replayed', Boolean($('[data-act="me-tour"]')))
+    ok('me: export, import and clear live here', Boolean($('[data-act="me-export"]')) &&
+      Boolean($('[data-act="me-import"]')) && Boolean($('[data-act="me-clear"]')) && Boolean($('#import-file')))
+    ok('me: project info is reachable', Boolean($('[data-act="me-github"]')))
+
+    /* ── 我的: every control really changes the store ───────── */
+    click('[data-act="me-toggle"][data-key="autoplay"]')
+    ok('me: autoplay can be switched off', window.FI.Store.load().preferences.autoplay === false &&
+      $('[data-act="me-toggle"][data-key="autoplay"]')?.getAttribute('aria-checked') === 'false')
+    click('[data-act="me-toggle"][data-key="autoplay"]')
+    ok('me: and switched back on', window.FI.Store.load().preferences.autoplay === true)
+    for (const key of ['splash', 'sfx']) {
+      click(`[data-act="me-toggle"][data-key="${key}"]`)
+      click(`[data-act="me-toggle"][data-key="${key}"]`)
+    }
+    ok('me: splash and sfx round-trip', window.FI.Store.load().preferences.splash === true &&
+      window.FI.Store.load().preferences.sfx === true)
+    click('[data-act="me-level"][data-level="B1"]')
+    ok('me: the start level can be changed', window.FI.Store.load().preferences.targetLevel === 'B1' &&
+      $('[data-act="me-level"][data-level="B1"]')?.getAttribute('aria-pressed') === 'true')
+    click('[data-act="me-level"][data-level="A1"]')
+    ok('me: and changed back', window.FI.Store.load().preferences.targetLevel === 'A1')
+    click('[data-act="me-preset"][data-preset="slim"]')
+    ok('me: the compact preset drops find-picture', window.FI.Store.load().preferences.enabledModes.includes('findImage') === false &&
+      $('[data-act="me-mode"][data-mode="findImage"]')?.getAttribute('aria-pressed') === 'false')
+    click('[data-act="me-preset"][data-preset="full"]')
+    ok('me: the full preset restores all six modes', window.FI.Store.load().preferences.enabledModes.length === 6 &&
+      $$('[data-act="me-mode"][aria-pressed="true"]').length === 6)
+    click('[data-act="me-mode"][data-mode="dictation"]')
+    ok('me: a single mode can be unticked', window.FI.Store.load().preferences.enabledModes.includes('dictation') === false)
+    click('[data-act="me-mode"][data-mode="dictation"]')
+    ok('me: and ticked again', window.FI.Store.load().preferences.enabledModes.includes('dictation') === true)
+
+    /* ── background music: tracks, previews, the top-bar icon ─ */
+    ok('music: the default track is 薄雾', $('[data-act="me-bgm-track"][data-track="mist"]')?.getAttribute('aria-pressed') === 'true')
+    ok('music: all five Chinese track names are shown',
       ['薄雾', '极光', '静湖', '落雪', '林间'].every((n) => $('.bgm-tracks')?.textContent.includes(n)))
-    click('[data-modal="bgm-preview:aurora"]')
+    click('[data-act="me-bgm-preview"][data-track="aurora"]')
     ok('music: preview plays the chosen track',
       window.FI.Bgm.previewTrack() === 'aurora' || window.FI.Bgm.available === false)
     ok('music: preview builds a live audio graph',
       window.FI.Bgm.available === false || window.FI.Bgm.isOn() === true)
-    ok('music: preview button turns into Stop',
-      $('[data-modal="bgm-preview:aurora"]')?.textContent.includes('停止'))
-    click('[data-modal="bgm-preview:aurora"]')
+    ok('music: the preview button turns into Stop',
+      $('[data-act="me-bgm-preview"][data-track="aurora"]')?.textContent.includes('停止'))
+    click('[data-act="me-bgm-preview"][data-track="aurora"]')
     ok('music: clicking again ends the preview', window.FI.Bgm.isPreviewing() === false)
-    click('[data-modal="bgm-preview:snow"]')
-    click('[data-modal="cancel"]')
-    ok('music: closing settings ends any preview', window.FI.Bgm.isPreviewing() === false)
-    click('[data-act="settings"]')
-    $('input[name="bgmTrack"][value="lake"]').click()
-    click('[data-modal="settings-save"]')
-    ok('music: chosen track is persisted', window.FI.Store.load().preferences.bgmTrack === 'lake')
-    click('[data-act="settings"]')
-    // 'fi-FI' only appears in the no-clip fallback copy, which no longer
-    // renders now that every item declares a clip.
-    ok('settings: pronunciation source is explained', $('.modal')?.textContent.includes('发音来源') &&
-      $('.modal')?.textContent.includes('预录音频'))
-    ok('settings: data management and attribution moved in', $('.modal')?.textContent.includes('数据与进度') &&
-      $('.modal')?.textContent.includes('关于与署名') && $('[data-modal="export-progress"]') &&
-      $('[data-modal="import-progress"]') && $('[data-modal="clear-data"]'))
-    click('[data-modal="clear-data"]')
-    ok('settings: clear-data asks for confirmation', $('.modal')?.textContent.includes('清除本机全部学习数据'))
-    click('[data-modal="cancel"]')
-    click('[data-act="settings"]')
-    click('[data-modal="preset-slim"]')
-    click('[data-act="settings"]')
-    ok('settings: slim preset drops find-picture', $('[data-mode="findImage"]')?.checked === false)
-    click('[data-modal="preset-full"]')
-    click('[data-act="settings"]')
-    ok('settings: full preset restores all six modes', window.FI.Store.load().preferences.enabledModes.length === 6 &&
-      $$('.mode-list [data-mode]:checked').length === 6)
-    click('[data-modal="cancel"]')
-
-    /* ── theme / music preferences live in settings ────────── */
-    ok('theme: html data-theme is applied', ['light', 'dark'].includes(document.documentElement.dataset.theme))
-    setPref('theme', 'dark')
-    ok('theme: dark setting paints the page dark', document.documentElement.dataset.theme === 'dark' && window.FI.Store.load().preferences.theme === 'dark')
-    setPref('theme', 'system')
-    ok('theme: system setting persisted', window.FI.Store.load().preferences.theme === 'system')
-
-    click('[data-act="settings"]')
-    $('[data-bgm]').click()
-    click('[data-modal="settings-save"]')
-    ok('music: settings toggle turns the preference on', window.FI.Store.load().preferences.bgm === true)
-    ok('music: audio engine is running or unavailable', window.FI.Bgm.isOn() === true || window.FI.Bgm.available === false)
-    ok('music: engine plays the selected track',
-      window.FI.Bgm.currentTrack() === 'lake' || window.FI.Bgm.available === false)
+    click('[data-act="me-bgm-track"][data-track="lake"]')
+    ok('music: the chosen track is persisted', window.FI.Store.load().preferences.bgmTrack === 'lake' &&
+      $('[data-act="me-bgm-track"][data-track="lake"]')?.getAttribute('aria-pressed') === 'true')
+    click('[data-act="me-toggle"][data-key="bgm"]')
+    ok('music: the switch turns the preference on', window.FI.Store.load().preferences.bgm === true)
+    ok('music: the audio engine is running or unavailable',
+      window.FI.Bgm.isOn() === true || window.FI.Bgm.available === false)
+    ok('music: the top-bar icon mirrors the state', $('#shell-bgm')?.getAttribute('aria-pressed') === 'true')
     window.FI.Bgm.setTrack('snow')
     ok('music: switching tracks while playing keeps the engine on',
       window.FI.Bgm.available === false ||
       (window.FI.Bgm.isOn() === true && window.FI.Bgm.currentTrack() === 'snow'))
     window.FI.Bgm.setTrack('lake')
-    click('[data-act="settings"]')
-    ok('music: settings switch reflects the on state', $('[data-bgm]')?.checked === true)
-    $('[data-bgm]').click()
-    click('[data-modal="settings-save"]')
-    ok('music: toggling again turns it back off', window.FI.Store.load().preferences.bgm === false && window.FI.Bgm.isOn() === false)
+    click('[data-act="me-toggle"][data-key="bgm"]')
+    ok('music: toggling again turns it back off',
+      window.FI.Store.load().preferences.bgm === false && window.FI.Bgm.isOn() === false)
     ok('music: all five track recipes build a live audio graph', (() => {
       if (window.FI.Bgm.available === false) return true
       return window.FI.BGM_TRACKS.every((track) => {
@@ -304,6 +384,52 @@
         return built
       })
     })())
+
+    /* ── clearing the records asks first ───────────────────── */
+    click('[data-act="me-clear"]')
+    ok('me: clearing asks for confirmation', $('.modal')?.textContent.includes('清除本机全部学习数据'))
+    click('[data-modal="cancel"]')
+    ok('me: cancelling keeps everything', $('.modal') === null &&
+      window.FI.Store.load().preferences.targetLevel === 'A1')
+
+    /* ── feature tour: replayable from 我的 ─────────────────── */
+    click('[data-act="me-tour"]')
+    ok('tour: replay opens the splash first', window.FI.Shell.isIntroOpen() && Boolean($('[data-intro="splash"]')))
+    click('[data-intro="splash"]')
+    ok('tour: the splash hands over to step one', Boolean($('.intro.tour')) && $$('.dots i').length === 6 &&
+      $$('.dots i')[0].classList.contains('on'))
+    ok('tour: back is disabled on the first step', $('[data-intro="back"]')?.disabled === true)
+    ok('tour: every step ships artwork', Boolean($('.tour-art')) && $('.tour-art').children.length > 0)
+    const tourTitles = []
+    for (let i = 0; i < 5; i++) { tourTitles.push($('.tour-copy h2')?.textContent); click('[data-intro="next"]') }
+    ok('tour: five steps lead to the level question', tourTitles.every(Boolean) &&
+      new Set(tourTitles).size === 5 && Boolean($('.lvgrid')), tourTitles.join(' | '))
+    ok('tour: every CEFR level can be picked', $$('[data-intro="level"]').length === 6)
+    click('[data-intro="level"][data-level="A2"]')
+    ok('tour: the picked level is highlighted', $('[data-intro="level"][data-level="A2"]')?.classList.contains('on'))
+    click('[data-intro="level"][data-level="A1"]')
+    click('[data-intro="start"]')
+    ok('tour: finishing marks the learner onboarded', window.FI.Store.load().onboarded === true)
+    ok('tour: and lands on 今日', !window.FI.Shell.isIntroOpen() && Boolean($('.today-card')) &&
+      $('.shell-tabs .tab.active')?.dataset.tab === 'today')
+    ok('tour: the chosen start level is applied', window.FI.Store.load().preferences.targetLevel === 'A1')
+
+    /* ── the daily splash vs. the one-off tour ──────────────── */
+    const fastFlag = window.FI_FAST_TEST, fixedFlag = window.FI_TEST_FIXED_ITEMS
+    window.FI_FAST_TEST = false
+    window.FI_TEST_FIXED_ITEMS = false
+    ok('intro: an onboarded learner still gets the daily splash', (() => {
+      const day = window.FI.Streak.localDay()
+      const opened = window.FI.Shell.maybeIntro()
+      const splash = Boolean($('[data-intro="splash"]'))
+      const marked = window.FI.Store.load().splashDay === day
+      click('[data-intro="splash"]')
+      return opened === true && splash && marked && !window.FI.Shell.isIntroOpen() && $('.intro.tour') === null
+    })())
+    ok('intro: the splash does not come back the same day',
+      window.FI.Shell.maybeIntro() === false && !window.FI.Shell.isIntroOpen())
+    window.FI_FAST_TEST = fastFlag
+    window.FI_TEST_FIXED_ITEMS = fixedFlag
 
     /* ── ① memorize ─────────────────────────────────────────── */
     // Inject one declared clip so the "real audio wins over TTS" path is
@@ -646,7 +772,7 @@
       .every((t) => st.eventLog.some((e) => e.type === t)))
     ok('store: no spelling event exists', !st.eventLog.some((e) => e.type.includes('spelling')))
     ok('store: completion event carries per-mode scores', Object.keys(st.eventLog.at(-1).payload.modes ?? {}).length === 6)
-    ok('store: display preferences persisted', st.preferences.meaningLang === 'both' && st.preferences.theme === 'system' &&
+    ok('store: display preferences persisted', st.preferences.meaningLang === 'both' && st.preferences.theme === 'light' &&
       st.preferences.bgm === false && st.preferences.bgmTrack === 'lake')
 
     /* ── meaning-language preference actually changes the UI ─── */
@@ -684,15 +810,16 @@
     ok('uiLang: preference persisted', window.FI.Store.load().preferences.uiLang === 'en')
     ok('uiLang: html lang attribute follows', document.documentElement.lang === 'en')
     ok('uiLang: document title translated', document.title.includes('One word, one picture'))
-    ok('uiLang: home chrome is English', $('[data-act="games"]')?.textContent.trim() === 'Games' &&
-      $('[data-act="codex"]')?.textContent.trim() === 'Codex' &&
-      !$('.topbar')?.textContent.includes('游戏'))
+    ok('uiLang: the shell tabs are English',
+      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === 'Today,Codex,Articles,Games,Me',
+      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(','))
     ok('uiLang: group titles are English', $('.gcard h4')?.textContent.includes('Places & objects'))
-    click('[data-act="settings"]')
-    ok('uiLang: settings preferences line is English', $('.modal')?.textContent.includes('Current: interface'))
+    tab('me')
+    ok('uiLang: the Me page is English', $('#me-level .card-title h3')?.textContent === 'Starting level' &&
+      $('#app')?.textContent.includes('Auto-play pronunciation'))
     ok('uiLang: music track names are English', $('.bgm-tracks')?.textContent.includes('Still Lake') &&
       !$('.bgm-tracks')?.textContent.includes('静湖'))
-    click('[data-modal="cancel"]')
+    tab('today')
     click('[data-act="start-group"][data-id="A1-W-01"]')
     ok('uiLang: memorize chrome is English', $('.stage-head h3')?.textContent.includes('Memorise') &&
       $('.kv')?.textContent.includes('Singular') && $('.kv')?.textContent.includes('Plural'))
@@ -702,9 +829,9 @@
     click('[data-act="pause"]')
     click('[data-act="discard"]')
     setPref('uiLang', 'zh')
-    ok('uiLang: settings toggle returns to Chinese',
-      window.FI.Store.load().preferences.uiLang === 'zh' && $('[data-act="games"]')?.textContent.trim() === '游戏' &&
-      $('[data-act="codex"]')?.textContent.trim() === '图鉴')
+    ok('uiLang: switching back returns the tabs to Chinese',
+      window.FI.Store.load().preferences.uiLang === 'zh' &&
+      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === '今日,图鉴,短文,游戏,我的')
     click('[data-act="start-group"][data-id="A1-W-01"]')
     click('[data-act="pause"]')
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length
@@ -829,8 +956,8 @@
       level: gameLevel, seed: 0, variant: variant ?? null, pack: window.FI_DATA.pack,
     })
     const groupsBeforeGames = JSON.stringify(JSON.parse(localStorage.getItem('finnish-learn:v1')).groups)
-    ok('games: home entry is present', Boolean($('[data-act="games"]')))
-    click('[data-act="games"]')
+    ok('games: the tab is present', Boolean($('.shell-tabs [data-tab="games"]')))
+    tab('games')
     ok('games: hub lists all five games', $$('.game-card').length === 5)
 
     click('[data-act="start-game"][data-game="memory"][data-variant="pic"]')
@@ -962,13 +1089,13 @@
       JSON.stringify(afterGames.groups) === groupsBeforeGames)
 
     /* ── codex (图鉴): browse every word, never touch progress ── */
-    click('[data-act="home"]')
+    tab('today')
     const codexStateBefore = JSON.parse(localStorage.getItem('finnish-learn:v1'))
-    ok('codex: entry sits to the left of games', (() => {
-      const acts = $$('.topbar [data-act]').map((b) => b.dataset.act)
-      return acts.indexOf('codex') >= 0 && acts.indexOf('codex') < acts.indexOf('games')
+    ok('codex: its tab sits to the left of games', (() => {
+      const order = $$('.shell-tabs .tab').map((b) => b.dataset.tab)
+      return order.indexOf('codex') >= 0 && order.indexOf('codex') < order.indexOf('games')
     })())
-    click('[data-act="codex"]')
+    tab('codex')
     ok('codex: grid opens with a search box', Boolean($('#codex-q')))
     ok('codex: every level gets a heading', $$('.codex-sec').length === 6, 'n=' + $$('.codex-sec').length)
     ok('codex: A1 heading reports its full count', $$('.codex-sec')[0]?.textContent.includes('342'),
@@ -1076,13 +1203,14 @@
       JSON.stringify(codexStateAfter.groups) === JSON.stringify(codexStateBefore.groups))
     ok('codex: nothing is added to the mistake book',
       Object.keys(codexStateAfter.mistakes ?? {}).length === Object.keys(codexStateBefore.mistakes ?? {}).length)
-    click('[data-act="codex-back"]')
-    ok('codex: back home', Boolean($('.hero .stats')))
-    click('[data-act="games"]')
+    tab('today')
+    ok('codex: the home tab is one tap away', Boolean($('.today-card')) &&
+      $('.shell-tabs .tab.active')?.dataset.tab === 'today')
+    tab('games')
     ok('games: still reachable after the codex', $$('.game-card').length === 5)
 
     /* ── mistake book: one shared review loop ────────────────── */
-    click('[data-act="home"]')
+    tab('today')
     click('[data-act="mistakes"]')
     ok('mistakes: hub opens from the home stat', Boolean($('.mistake-list')))
     const rowCount = $$('.mistake-row').length

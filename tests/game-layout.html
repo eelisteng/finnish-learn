@@ -46,9 +46,12 @@ window.Audio = class {
 <script src="app/data.js"></script>
 <script src="app/grouping.js"></script>
 <script src="app/i18n.js"></script>
+<script src="app/icons.js"></script>
 <script src="app/games.js"></script>
 <script src="app/store.js"></script>
 <script src="app/bgm.js"></script>
+<script src="app/sfx.js"></script>
+<script src="app/shell.js"></script>
 <script src="app/main.js"></script>
 <script>
 (function () {
@@ -101,7 +104,7 @@ window.Audio = class {
     return
   }
 
-  click('[data-act="games"]')
+  click('.shell-tabs [data-tab="games"]')
   ok('hub: five game cards', $$('.game-card').length === 5)
   ok('hub: no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1,
     `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)

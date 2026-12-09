@@ -366,6 +366,11 @@
   /** Optional pre-recorded clip declared in the content pack (from CSV).
       null means the UI must fall back to browser speech synthesis. */
   FI.itemAudio = function (item) { return item?.audio?.path || null }
+  /** Declared clip length in seconds, 0 when unknown. The UI uses it to hold
+      a screen open long enough for an auto-played clip to finish, without
+      depending on `ended` events (stubbed audio in the regression suites
+      never fires them, and a real clip can stall). */
+  FI.itemAudioSec = function (item) { return Number(item?.audio?.durationSec) || 0 }
 
   /* ── choice questions: meaning + image → pick from FOUR words ───
      The correct item is always present; the other three are sampled from
@@ -388,6 +393,7 @@
         promptEn: meaning.en,
         image: FI.itemImage(item, group.kind),
         audioFile: FI.itemAudio(item),
+        audioSec: FI.itemAudioSec(item),
         label: FI.itemLabel(item, group.kind),
         options: FI.shuffle([target, ...distractors], seed + i * 104729 + 17),
       }
@@ -446,6 +452,7 @@
         // Reveal payload for the flip + one-shot autoplay on a correct pick.
         audioText: group.kind === 'word' ? item.lemma : item.fiText,
         audioFile: FI.itemAudio(item),
+        audioSec: FI.itemAudioSec(item),
         image: FI.itemImage(item, group.kind),
         options: FI.shuffle([target, ...distractors], seed + i * 104729 + 17),
       }
@@ -466,9 +473,12 @@
         zh: meaning.zh,
         en: meaning.en,
         text: FI.formatMeaning(meaning.zh, meaning.en, meaningLang, ' · '),
+        // The Finnish row is read aloud when tapped, so it carries its clip.
+        audioFile: FI.itemAudio(item),
+        audioSec: FI.itemAudioSec(item),
       }
     })
-    const left = FI.shuffle(items.map((x) => ({ id: x.id, label: x.label })), s)
+    const left = FI.shuffle(items.map((x) => ({ id: x.id, label: x.label, audioFile: x.audioFile, audioSec: x.audioSec })), s)
     let right = FI.shuffle(items.map((x) => ({ id: x.id, label: x.text, zh: x.zh, en: x.en })), s + 577)
     // Never hand the learner an already aligned board.
     if (left.length > 1 && left.every((x, i) => x.id === right[i].id)) {
@@ -526,6 +536,7 @@
         image: FI.itemImage(item, group.kind),
         audioText: group.kind === 'word' ? item.lemma : item.fiText,
         audioFile: FI.itemAudio(item),
+        audioSec: FI.itemAudioSec(item),
         hints: [
           `首字母：${letters[0]}`,
           `共 ${letters.length} 个字母 · ${FI.countSyllables(answer)} 个音节`,

@@ -227,7 +227,7 @@
     const token = ++ui.token
     ui.timer = setTimeout(() => { if (token === ui.token) fn() }, ms)
   }
-  function stopTimers() { clearTimeout(ui.timer); ui.token++ }
+  function stopTimers() { clearTimeout(ui.timer); ui.token++; stopSpeech() }
 
   /* ── image rendering ──────────────────────────────────────── */
   function imageAlt(image) {
@@ -257,6 +257,11 @@
      Settings dialog and in the listen/dictation prompts.                    */
   let clipEl = null
   let playToken = 0
+  // A queued clip that has not started yet (word → example chains). Kept apart
+  // from ui.timer so an audio chain can never cancel a flow transition, and a
+  // flow transition always cancels a stale chain.
+  let speechTimer = null
+  function stopSpeech() { clearTimeout(speechTimer); speechTimer = null }
   function stopClip() {
     if (!clipEl) return
     try { clipEl.pause(); clipEl.currentTime = 0 } catch { /* not loaded yet */ }
@@ -286,6 +291,12 @@
     } catch { /* speech synthesis is best-effort */ }
   }
   function speak(text, speed, audioPath) {
+    stopSpeech()
+    play(text, speed, audioPath)
+  }
+  /** One clip, no queue handling. `speak` and `speakSequence` both go through
+      here so the clip-first / TTS-fallback logic exists exactly once. */
+  function play(text, speed, audioPath) {
     const slow = speed === 'slow'
     const token = ++playToken
     stopClip()
@@ -304,34 +315,65 @@
       if (playing && typeof playing.catch === 'function') playing.catch(fallback)
     } catch { fallback() }
   }
+  /** Play clips back to back. Each step is `{ text, speed, path, sec }`, where
+      `sec` is the declared clip length used to schedule the next one.
+      Scheduling by declared duration instead of an `ended` listener keeps this
+      deterministic: the regression suites stub Audio with a play() that never
+      fires `ended`, and a real clip that stalls must not wedge the screen. */
+  function speakSequence(steps) {
+    stopSpeech()
+    let at = 0
+    steps.forEach((s, i) => {
+      const fire = () => play(s.text, s.speed ?? 'normal', s.path ?? null)
+      if (i === 0 || FAST) fire()
+      else speechTimer = setTimeout(fire, at)
+      const rate = (s.speed ?? 'normal') === 'slow' ? FI.SPEECH_RATE.slow : FI.SPEECH_RATE.normal
+      // Unknown length (no clip, browser TTS) still gets a usable slot.
+      at += Math.round(((s.sec || 1.2) / rate) * 1000) + 260
+    })
+  }
+  /** How long a screen must stay up for an auto-played clip to finish. */
+  function holdFor(sec, speed = 'normal') {
+    if (FAST) return 0
+    const rate = speed === 'slow' ? FI.SPEECH_RATE.slow : FI.SPEECH_RATE.normal
+    return Math.round(((sec || 0) / rate) * 1000) + 320
+  }
   /** Auto-read once per newly shown card/question.
-      Memorise: each of the five cards plays once on entry (and again after a
-      paused session is resumed). Listen: each question plays once. Dictation
-      has its own entry hook below so it can never be skipped by a phase-list
-      change. Re-renders of the same card do not repeat the sound. */
+      Memorise: the lemma plays first, then its example sentence. Listen: each
+      question plays once. Dictation has its own entry hook below so it can
+      never be skipped by a phase-list change. Re-renders of the same card do
+      not repeat the sound. */
   function autoSpeak() {
     if (!AUTOPLAY || !session || ui.transition) return
     const p = session.phase
     if (!['memorize', 'listen'].includes(p)) return
     const r = session.round
     if (!r || r.feedback) return
-    let text, audioFile, key
+    let steps, key
     if (p === 'memorize') {
       const item = source(session.kind).get(r.scopeIds[r.index])
       if (!item) return
-      text = session.kind === 'word' ? item.lemma : item.fiText
-      audioFile = FI.itemAudio(item)
+      steps = [{
+        text: session.kind === 'word' ? item.lemma : item.fiText,
+        path: FI.itemAudio(item),
+        sec: FI.itemAudioSec(item),
+      }]
+      // A word card also reads its example, so the learner hears the lemma in
+      // a sentence without having to find the speaker button.
+      const ex = session.kind === 'word' ? item.example : null
+      if (ex?.fi) {
+        steps.push({ text: ex.fi, path: ex.audio?.path ?? null, sec: FI.itemAudioSec(ex) })
+      }
       key = `memorize:${session.groupId}:${session.attempt}:${r.index}`
     } else {
       const q = r.questions?.[r.index]
       if (!q?.audioText) return
-      text = q.audioText
-      audioFile = q.audioFile
+      steps = [{ text: q.audioText, path: q.audioFile, sec: q.audioSec }]
       key = `listen:${r.mode}:${r.attempt}:${r.index}`
     }
     if (session._spoken === key) return
     session._spoken = key
-    speak(text, r.speed ?? 'normal', audioFile)
+    speakSequence(steps)
   }
   /** The dictation prompt is read as soon as the round appears, exactly like
       listen. This is a dedicated hook called from renderLearn so a shared
@@ -361,15 +403,22 @@
       : FI.buildLetterPool(q.letters, q.reveal,
         FI.hash(`${session?.groupId ?? ''}:${q.itemId}:${mode}`))
   }
-  function makeRound(mode, scope, isRetry) {
+  /** Everything a learner perceives as "the same round": item order, option
+      order, and the two match rows. Used to prove a retry really is new. */
+  function roundSignature(r) {
+    if (!r) return ''
+    const options = (r.questions ?? []).map((q) => (q.options ?? []).map((o) => o.id).join('>'))
+    const pairs = r.pairs
+      ? [r.pairs.left.map((x) => x.id).join('>'), r.pairs.right.map((x) => x.id).join('>')]
+      : []
+    return JSON.stringify([r.scopeIds, options, pairs])
+  }
+
+  function buildRound(mode, scope, seed, previousOrder) {
     const g = currentGroup()
-    const base = session.seed ?? FI.hash(session.groupId)
-    const seed = base + session.attempt * 101 + session.pipelineIndex * 31 +
-      FI.hash(mode) * 13 + (isRetry ? 7 : 0)
     // Every round gets its own item order. `previousOrder` stops two rounds
     // in a row from presenting the same five words in the same sequence; for
     // the first round it is the canonical order from the content pack.
-    const previousOrder = session.round?.scopeIds ?? session.itemIds
     const order = fixedItems()
       ? scope.slice()
       : FI.shuffleItems(scope, seed + 991, previousOrder)
@@ -409,6 +458,23 @@
     } else if (LETTER_MODES.includes(mode)) {
       r.questions = FI.buildLetterQuestions(g, pack, order, mode, pref().meaningLang)
       r.slots = initSlots(r.questions[0])
+    }
+    return r
+  }
+
+  function makeRound(mode, scope, isRetry) {
+    const base = session.seed ?? FI.hash(session.groupId)
+    const seedFor = (k) => base + session.attempt * 101 + session.pipelineIndex * 31 +
+      FI.hash(mode) * 13 + (isRetry ? 7 : 0) + k * 7919
+    const previousOrder = session.round?.scopeIds ?? session.itemIds
+    // A retry must not hand back the round the learner just failed. The seed
+    // already moves with the attempt, but a short scope (two items, four
+    // options, two match rows) can land on the identical arrangement by
+    // chance, so re-roll until the signature differs.
+    const previous = isRetry ? roundSignature(session.round) : ''
+    let r = buildRound(mode, scope, seedFor(0), previousOrder)
+    for (let k = 1; k <= 8 && previous && roundSignature(r) === previous; k++) {
+      r = buildRound(mode, scope, seedFor(k), previousOrder)
     }
     // A new round starts with the cursor on the first blank, not wherever the
     // previous round's focus happened to be.
@@ -574,9 +640,22 @@
     render()
   }
 
+  /** A one-item retry corrects a single word and calls it a round. Pull one
+      more item from the same group so the learner always has two to work on.
+      Deterministic per attempt, so pause/resume is stable, but a different
+      companion each time so the same filler does not keep reappearing. */
+  function padRetryScope(ids) {
+    if (ids.length >= 2) return ids.slice()
+    const pool = session.itemIds.filter((id) => !ids.includes(id))
+    if (!pool.length) return ids.slice()
+    const at = FI.hash(`${session.groupId}:${session.attempt}:${session.pipelineIndex}`) % pool.length
+    return [...ids, pool[at]]
+  }
+
   function retryRound() {
-    const ids = session.lastResult?.retryIds ?? []
-    if (!ids.length) return
+    const wrong = session.lastResult?.retryIds ?? []
+    if (!wrong.length) return
+    const ids = padRetryScope(wrong)
     const mode = session.pipeline[session.pipelineIndex]
     session.attempt++
     session.retryCount++
@@ -603,6 +682,11 @@
   function nextQuestion() {
     const r = session.round
     if (!r) return
+    // Only a question that is showing feedback may advance. Auto-playback now
+    // holds the screen longer than the old fixed delay, so the "next" button
+    // and the pending timer can both fire; without this guard the second call
+    // would silently skip a question.
+    if (!r.feedback) return
     if (r.index < r.questions.length - 1) {
       r.index++
       r.feedback = null
@@ -626,19 +710,32 @@
     const correct = opt.id === q.itemId
     r.answers.push({ itemId: q.itemId, chosenId: opt.id, correct, hintUsed: false })
     r.feedback = { idx, correct, correctIdx: q.options.findIndex((o) => o.id === q.itemId) }
-    // Find-image reward: flip the correct card to its picture and read the
-    // word once. This is user-triggered (a click), so no autoplay gate; a
-    // per-question key prevents a second sound on re-render / resume.
-    if (correct && session.phase === 'findImage') {
+    let hold = DELAY.feedback
+    if (session.phase === 'choice') {
+      // Choice is answered from meaning + picture, so the word is silent until
+      // the learner commits. Read it now, right or wrong — that is the moment
+      // the sound belongs to what they just chose. User-triggered, so no
+      // autoplay gate; a per-question key stops a re-render repeating it.
+      const pickKey = `choice:${session.groupId}:${r.attempt}:${r.index}`
+      if (session._flipSpoken !== pickKey) {
+        session._flipSpoken = pickKey
+        speak(q.label, 'normal', q.audioFile)
+        hold = Math.max(hold, holdFor(q.audioSec))
+      }
+    } else if (correct && session.phase === 'findImage') {
+      // Find-image reward: flip the correct card to its picture and read the
+      // word once. This is user-triggered (a click), so no autoplay gate; a
+      // per-question key prevents a second sound on re-render / resume.
       const flipKey = `findImage:${session.groupId}:${r.attempt}:${r.index}`
       if (session._flipSpoken !== flipKey) {
         session._flipSpoken = flipKey
         speak(q.audioText, 'normal', q.audioFile)
       }
+      hold = DELAY.flipReward
     }
     persist()
     render()
-    later(nextQuestion, correct && session.phase === 'findImage' ? DELAY.flipReward : DELAY.feedback)
+    later(nextQuestion, hold)
   }
 
   function assemble(q, r) {
@@ -661,7 +758,15 @@
     r.feedback = { correct, answer: q.answer, val }
     persist()
     render()
-    later(nextQuestion, DELAY.feedback)
+    let hold = DELAY.feedback
+    if (r.mode === 'cloze') {
+      // A cloze is filled in from meaning and picture, so the sound is the half
+      // the learner never got. Read it before the screen moves on, whether the
+      // answer was right or wrong.
+      speak(q.audioText, 'normal', q.audioFile)
+      hold = Math.max(hold, holdFor(q.audioSec))
+    }
+    later(nextQuestion, hold)
   }
 
   function useHint() {
@@ -685,6 +790,13 @@
     if (!session || session.phase !== 'match') return
     const r = session.round
     if (r.feedback || r.matched.includes(id) || r.flash) return
+    if (side === 'left') {
+      // Tapping the Finnish tile reads it, so a pair can be made by ear as
+      // well as by spelling. Fires on every tap, including the one that
+      // completes the pair.
+      const tile = r.pairs.left.find((x) => x.id === id)
+      if (tile) speak(tile.label, 'normal', tile.audioFile)
+    }
     if (!r.selected) { r.selected = { side, id }; persist(); render(); return }
     if (r.selected.side === side) { r.selected = { side, id }; persist(); render(); return }
     const first = r.selected

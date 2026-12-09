@@ -59,8 +59,9 @@
   const lemmaToZh = (lemma) => pack.words.find((w) => w.lemma === lemma)?.senses[0].zh
   const headIs = (text) => $('.stage-head h3')?.textContent.includes(text)
   const audioWord = () => $('[data-act="speak"][data-text]')?.dataset.text
-  const groupLemmas = window.FI_DATA.groups.groups
-    .find((g) => g.id === 'A1-W-01').itemIds.map((id) => wordById(id).lemma)
+  const groupItemIds = window.FI_DATA.groups.groups
+    .find((g) => g.id === 'A1-W-01').itemIds
+  const groupLemmas = groupItemIds.map((id) => wordById(id).lemma)
 
   // Fill one underline per letter, dispatching real input events.
   function fillSlots(lemma) {
@@ -109,7 +110,7 @@
     }
   }
   // Answer every question of a select-style round.
-  async function driveSelect(count, targetFn, optionSel, labelFn, wrongFirst = false) {
+  async function driveSelect(count, targetFn, optionSel, labelFn, wrongFirst = false, onPick = null) {
     let green = false, red = false, textFeedback = false
     for (let i = 0; i < count; i++) {
       const target = targetFn()
@@ -117,7 +118,9 @@
       const correctIdx = opts.findIndex((o) => labelFn(o).includes(target))
       if (correctIdx < 0) { out.push('FAIL target not in options :: ' + target); return { green, red, textFeedback } }
       const pickIdx = wrongFirst && i === 0 ? (correctIdx + 1) % opts.length : correctIdx
+      const playsBefore = window.__audioCalls.length + window.__ttsCalls.length
       opts[pickIdx].click()
+      if (onPick) onPick({ i, target, correct: pickIdx === correctIdx, playsBefore })
       if ($(optionSel + '.correct')) green = true
       if ($(optionSel + '.wrong')) red = true
       if ($('.feedback')) textFeedback = true
@@ -133,10 +136,18 @@
   async function driveLetters(count, targetFn, opts = {}) {
     for (let i = 0; i < count; i++) {
       const lemma = targetFn()
+      const playsBefore = window.__audioCalls.length + window.__ttsCalls.length
       if (opts.wrongFirst && i === 0) fillSlots('x'.repeat(Array.from(lemma).length))
       else {
         if (opts.hintOn === i) click('[data-act="hint"]')
         fillSlots(lemma)
+      }
+      if (opts.onSubmit) {
+        opts.onSubmit({
+          i, lemma,
+          correct: !(opts.wrongFirst && i === 0),
+          playsBefore,
+        })
       }
       ok('letter round: filling the last blank auto-submits',
         $('[data-act="next"]') !== null && $('[data-act="submit"]') === null,
@@ -239,8 +250,10 @@
     click('[data-modal="settings-save"]')
     ok('music: chosen track is persisted', window.FI.Store.load().preferences.bgmTrack === 'lake')
     click('[data-act="settings"]')
+    // 'fi-FI' only appears in the no-clip fallback copy, which no longer
+    // renders now that every item declares a clip.
     ok('settings: pronunciation source is explained', $('.modal')?.textContent.includes('发音来源') &&
-      $('.modal')?.textContent.includes('预录音频') && $('.modal')?.textContent.includes('fi-FI'))
+      $('.modal')?.textContent.includes('预录音频'))
     ok('settings: data management and attribution moved in', $('.modal')?.textContent.includes('数据与进度') &&
       $('.modal')?.textContent.includes('关于与署名') && $('[data-modal="export-progress"]') &&
       $('[data-modal="import-progress"]') && $('[data-modal="clear-data"]'))
@@ -301,12 +314,24 @@
     const callsBeforeEntry = window.__audioCalls.length
     click('[data-act="start-group"][data-id="A1-W-01"]')
     ok('memorize: lemma talo', $('.lemma')?.textContent.trim() === 'talo')
+    // The card reads the lemma first, then its example sentence. Read the
+    // slice rather than at(-1): the stub resolves play() immediately, so both
+    // clips are already recorded by the time these assertions run.
+    const entryCalls = window.__audioCalls.slice(callsBeforeEntry)
+    const exampleClip = wordById('talo').example.audio?.path ?? null
     ok('audio: entering memorize auto-plays the card once',
-      window.__audioCalls.length === callsBeforeEntry + 1 && window.__audioCalls.at(-1)?.src === stubClip)
+      entryCalls.length === 2 && entryCalls[0]?.src === stubClip,
+      `calls=${entryCalls.length} first=${entryCalls[0]?.src} want=${stubClip}`)
     ok('audio: the entry playback is normal speed',
-      window.__audioCalls.at(-1)?.playbackRate === 1 && window.__audioCalls.at(-1)?.preservesPitch === true)
+      entryCalls[0]?.playbackRate === 1 && entryCalls[0]?.preservesPitch === true)
+    ok('audio: the example sentence is read after the lemma',
+      entryCalls[1]?.src === exampleClip,
+      `second=${entryCalls[1]?.src} want=${exampleClip}`)
     ok('audio: itemAudio reads the declared clip', window.FI.itemAudio(pack.words.find((w) => w.id === 'talo')) === stubClip)
-    ok('audio: items without a clip return null', window.FI.itemAudio(pack.words.find((w) => w.id === 'katu')) === null)
+    // Every item declares a clip now, so the null path is asserted on a
+    // synthetic item rather than on a real one that used to be clip-less.
+    ok('audio: items without a clip return null', window.FI.itemAudio({}) === null &&
+      window.FI.itemAudio({ audio: {} }) === null)
     ok('audio: memorize button carries data-audio', $('.ipa [data-act="speak"]')?.dataset.audio === stubClip)
     click('.ipa [data-act="speak"]')
     ok('audio: clip is played instead of the TTS fallback',
@@ -327,9 +352,18 @@
       $('.learn-head .step-mini')?.title.includes('背词 → 选词'))
 
     const ttsBeforeCard2 = window.__ttsCalls.length
+    const clipsBeforeCard2 = window.__audioCalls.length
     click('[data-act="mem-next"]')
+    // Card 2 declares real clips, so it goes through window.Audio, not TTS.
+    const card2Clips = window.__audioCalls.slice(clipsBeforeCard2)
+    const card2Item = wordById(groupItemIds[1])
     ok('audio: each new memorize card auto-plays once',
-      window.__ttsCalls.length === ttsBeforeCard2 + 1 && window.__ttsCalls.at(-1)?.includes(groupLemmas[1]))
+      card2Clips.length + (window.__ttsCalls.length - ttsBeforeCard2) === 2 &&
+      card2Clips[0]?.src === card2Item.audio?.path,
+      `clips=${card2Clips.length} tts=${window.__ttsCalls.length - ttsBeforeCard2} first=${card2Clips[0]?.src}`)
+    ok('audio: card 2 also reads its example sentence',
+      card2Clips[1]?.src === card2Item.example.audio?.path,
+      `second=${card2Clips[1]?.src} want=${card2Item.example.audio?.path}`)
     for (let i = 0; i < 4; i++) { click('[data-act="mem-next"]'); if (i < 3) await wait(TICK / 2) }
     ok('auto transition banner', $('.stage')?.textContent.includes('自动进入选词模式'))
     await wait(TICK)
@@ -339,7 +373,20 @@
     ok('choice: 4 in-group options', $$('.opt').length === 4)
     ok('choice: image present', $('.quiz-pic') !== null)
     ok('choice: no ipa/pos/case on card', !$('.stage')?.textContent.includes('音标') && !$('.stage')?.textContent.includes('强词干'))
-    let cr = await driveSelect(5, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, true)
+    let choiceAudioOk = true, choiceAudioDetail = ''
+    let cr = await driveSelect(5, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, true,
+      ({ target, correct, playsBefore }) => {
+        // The answer word is read on every pick, right or wrong.
+        const after = window.__audioCalls.length + window.__ttsCalls.length
+        const id = groupItemIds.find((x) => wordById(x).lemma === target)
+        const want = wordById(id)?.audio?.path
+        const got = window.__audioCalls.at(-1)?.src
+        if (after !== playsBefore + 1 || got !== want) {
+          choiceAudioOk = false
+          choiceAudioDetail = `plays=${after - playsBefore} got=${got} want=${want} correct=${correct}`
+        }
+      })
+    ok('choice: every pick reads the answer word, right or wrong', choiceAudioOk, choiceAudioDetail)
     ok('choice: saw green and red feedback', cr.green && cr.red)
     ok('choice: feedback stays colour-only for all five questions', cr.textFeedback === false)
     ok('choice result: 4/5 with one wrong', $('.score-txt h4')?.textContent.includes('4 / 5'))
@@ -347,10 +394,20 @@
     ok('choice result: both continue and retry available', $('[data-act="result-continue"]') && $('[data-act="result-retry"]'))
 
     click('[data-act="result-retry"]')
-    ok('retry stays inside the same mode (choice)', headIs('选词模式') && $('.stage-head .pill')?.textContent.includes('1 / 1'))
+    const retryScope = window.FI.Store.load().session.round.scopeIds
+    const retryWrong = window.FI.Store.load().session.lastWrongIds
+    ok('retry stays inside the same mode (choice)', headIs('选词模式') && $('.stage-head .pill')?.textContent.includes('1 / 2'))
     ok('retry marked as targeted round', $('.learn-head')?.textContent.includes('只练错词'))
-    cr = await driveSelect(1, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, false)
-    ok('choice retry: perfect hides retry button', $('.score-txt h4')?.textContent.includes('1 / 1') && !$('[data-act="result-retry"]'))
+    // A single error is padded with one more item from the same group, so the
+    // learner never "corrects" a lone word and calls it a round.
+    ok('retry: one wrong answer is padded to two items',
+      retryWrong.length === 1 && retryScope.length === 2 && retryScope.includes(retryWrong[0]),
+      `wrong=${JSON.stringify(retryWrong)} scope=${JSON.stringify(retryScope)}`)
+    ok('retry: the filler comes from the same group',
+      retryScope.every((id) => groupItemIds.includes(id)), JSON.stringify(retryScope))
+    const retryOrderFirst = retryScope.slice()
+    cr = await driveSelect(2, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, false)
+    ok('choice retry: perfect hides retry button', $('.score-txt h4')?.textContent.includes('2 / 2') && !$('[data-act="result-retry"]'))
     ok('encouragement: a perfect round shows three stars', $('.celebrate')?.classList.contains('tier-perfect') &&
       $$('.celebrate .celebrate-stars .star').length === 3)
     click('[data-act="result-continue"]')
@@ -475,7 +532,12 @@
       return l.some((id, i) => id !== r[i])
     })())
     const firstId = $('[data-act="match-left"]')?.dataset.id
+    const playsBeforeLeft = window.__audioCalls.length + window.__ttsCalls.length
     $('[data-act="match-left"]').click()
+    ok('match: tapping the Finnish tile reads that word',
+      window.__audioCalls.length + window.__ttsCalls.length === playsBeforeLeft + 1 &&
+      window.__audioCalls.at(-1)?.src === wordById(firstId)?.audio?.path,
+      `plays=${window.__audioCalls.length + window.__ttsCalls.length - playsBeforeLeft} last=${window.__audioCalls.at(-1)?.src}`)
     const wrongRight = $$('[data-act="match-right"]').find((x) => x.dataset.id !== firstId)
     wrongRight?.click()
     ok('match: wrong pair flashes red and stays on board', $('.mtile.wrong') !== null && $$('.mtile').length === 10)
@@ -501,7 +563,21 @@
     ok('cloze: illustration added beside the meaning', $('.cloze-with-pic .cloze-pic') !== null)
     checkLetterKeyboard('cloze', zhToLemma($('.cloze-q .zh')?.textContent) ?? '')
     ok('cloze: zh/en meaning shown', $('.cloze-q .zh')?.textContent.length > 0)
-    await driveLetters(5, () => zhToLemma($('.cloze-q .zh')?.textContent))
+    // Every submitted answer is read back before the screen moves on.
+    let clozeAudioOk = true, clozeAudioDetail = ''
+    await driveLetters(5, () => zhToLemma($('.cloze-q .zh')?.textContent), {
+      onSubmit: ({ lemma, correct, playsBefore }) => {
+        const after = window.__audioCalls.length + window.__ttsCalls.length
+        const id = groupItemIds.find((x) => wordById(x).lemma === lemma)
+        const want = wordById(id)?.audio?.path
+        const got = window.__audioCalls.at(-1)?.src
+        if (after !== playsBefore + 1 || got !== want) {
+          clozeAudioOk = false
+          clozeAudioDetail = `plays=${after - playsBefore} got=${got} want=${want} correct=${correct}`
+        }
+      },
+    })
+    ok('cloze: submitting reads the word back, right or wrong', clozeAudioOk, clozeAudioDetail)
     ok('cloze result shown', headIs('本轮结果'))
 
     /* ── ⑦ dictation ───────────────────────────────────────── */
@@ -529,6 +605,16 @@
     ok('dictation result: retry covers 2 words', $('[data-act="result-retry"]')?.textContent.includes('2 个词'))
     click('[data-act="result-retry"]')
     ok('dictation retry: 2 questions, no hints used', headIs('听写模式') && $('.stage-head .pill')?.textContent.includes('1 / 2'))
+    const firstRetrySig = JSON.stringify(window.FI.Store.load().session.round.questions.map((q) => q.itemId))
+    // Fail one on purpose so a second retry of the same scope is offered.
+    await driveLetters(2, () => audioWord(), { wrongFirst: true })
+    ok('dictation: a second retry is offered', $('[data-act="result-retry"]') !== null)
+    click('[data-act="result-retry"]')
+    const secondRetry = window.FI.Store.load().session.round
+    ok('dictation retry: the second retry reshuffles the same words',
+      JSON.stringify(secondRetry.questions.map((q) => q.itemId)) !== firstRetrySig ||
+      JSON.stringify(secondRetry.questions.map((q) => q.keyboard)) !== firstRetrySig,
+      `first=${firstRetrySig} second=${JSON.stringify(secondRetry.questions.map((q) => q.itemId))}`)
     await driveLetters(2, () => audioWord())
     ok('dictation retry: perfect hides retry', !$('[data-act="result-retry"]'))
     click('[data-act="result-continue"]')
@@ -615,7 +701,8 @@
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length
     click('[data-act="resume"]')
     ok('audio: resuming a paused card auto-reads once again',
-      window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 1)
+      window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 2,
+      `plays=${window.__audioCalls.length + window.__ttsCalls.length - playsBeforeResume}`)
     click('[data-act="pause"]')
     click('[data-act="discard"]')
 
@@ -756,10 +843,14 @@
     click('[data-act="game-result-back"]')
 
     const speaksBefore = window.__ttsCalls.length
+    const clipsBeforeGame = window.__audioCalls.length
     click('[data-act="start-game"][data-game="soundPic"]')
     ok('games/soundPic: four picture options', $$('.optcards .optcard').length === 4,
       'n=' + $$('.optcards .optcard').length)
-    ok('games/soundPic: prompt auto-plays on entry', window.__ttsCalls.length > speaksBefore)
+    // The prompt may come from a declared clip or from browser TTS.
+    ok('games/soundPic: prompt auto-plays on entry',
+      window.__ttsCalls.length + window.__audioCalls.length > speaksBefore + clipsBeforeGame,
+      `tts=${window.__ttsCalls.length - speaksBefore} clips=${window.__audioCalls.length - clipsBeforeGame}`)
     const soundQs = gameBuild('soundPic').questions
     const firstWrong = soundQs[0].options.findIndex((o) => o.id !== soundQs[0].itemId)
     $$('.optcards .optcard')[firstWrong].click()

@@ -105,13 +105,41 @@
     els.sub.textContent = t('brand.subtitle')
     els.q.placeholder = t('shell.search.placeholder')
     els.bgm.classList.toggle('on', p.bgm === true)
-    els.bgm.title = t('shell.bgm.title') + (p.bgm ? ' · ' + t('common.bgmOn') : ' · ' + t('common.bgmOff'))
+    els.bgm.title = t('shell.bgm.title', { name: p.bgm ? trackName(p.bgmTrack) : t('shell.bgm.muted') })
     els.bgm.setAttribute('aria-pressed', String(p.bgm === true))
     els.theme.title = t('shell.theme.title', { name: themeName(p.theme) })
     els.github.title = t('shell.github.title')
     document.body.classList.toggle('shell-focus', ui.mode === 'focus')
     document.body.classList.toggle('shell-browse', ui.mode !== 'focus')
     document.body.dataset.tab = ui.active
+  }
+
+  function trackName(id) {
+    return FI.bgmName(id, lang())
+  }
+
+  /** One button covers both questions — "which track?" and "on or off?":
+      薄雾 → 落雪 → 极光 → 静湖 → 林间 → 静音 → 薄雾 … */
+  function cycleBgm() {
+    const p = pref()
+    const order = FI.BGM_CYCLE ?? FI.BGM_TRACK_IDS ?? []
+    if (!order.length) return
+    if (p.bgm !== true) {
+      hooks.setPref('bgmTrack', order[0])
+      hooks.setPref('bgm', true)
+      hooks.toast?.(t('toast.bgmTrack', { name: trackName(order[0]) }))
+      return
+    }
+    const i = order.indexOf(p.bgmTrack)
+    const next = i < 0 || i + 1 >= order.length ? null : order[i + 1]
+    if (next) {
+      hooks.setPref('bgmTrack', next)
+      hooks.setPref('bgm', true)
+      hooks.toast?.(t('toast.bgmTrack', { name: trackName(next) }))
+    } else {
+      hooks.setPref('bgm', false)
+      hooks.toast?.(t('toast.bgmMuted'))
+    }
   }
 
   function themeName(v) {
@@ -368,7 +396,8 @@
         FI.Sfx?.play('tab')
         hooks.navigate(el.dataset.tab)
       } else if (act === 'bgm') {
-        hooks.setPref('bgm', !pref().bgm)
+        FI.Sfx?.play('tap')
+        cycleBgm()
       } else if (act === 'theme') {
         const cur = FI.THEMES.includes(pref().theme) ? pref().theme : 'light'
         const next = FI.THEMES[(FI.THEMES.indexOf(cur) + 1) % FI.THEMES.length]

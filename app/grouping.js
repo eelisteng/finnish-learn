@@ -69,69 +69,76 @@
   }
 
   /* ── background music presets ────────────────────────────────
-     Five instrumental ambient "tracks". They contain no recordings: each
-     is a small recipe that app/bgm.js renders live with the Web Audio API,
-     so the site stays offline and licence-free. All are slow, quiet and
-     wordless; they differ in scale, register, voicing, envelope, reverb
-     and in whether a wind-like noise bed or a low drone is present.
-       scale     MIDI note pool (played in order, one event per step)
-       voices    how many notes sound together; voiceStep = pool stride
-       stepSec   seconds between events; jitter = ± fraction of that gap
-       duration  note length; attack = fade-in length (bell = very short)
-       wave      oscillator shape; detune = ± cents of gentle chorus
-       gain      per-note level; master = overall output (kept very low)
-       cutoff    low-pass ceiling; reverb = wet share; pan = L/R width
-       air       filtered noise bed level; bass = continuous drone notes
-       sparkle   probability of a sparse high harmonic each step          */
+     Five gentle instrumental pieces. They contain no recordings: each is a
+     small recipe that app/bgm.js renders live with the Web Audio API, so the
+     site stays offline and licence-free. Every piece follows a four-bar chord
+     progression, plays it as a soft arpeggio over a warm pad, and lets a sparse
+     melody float on top — the kind of light music that eases fatigue.
+       bpm       tempo; the bar is 4/4 and the pattern has 8 eighth-notes
+       key       MIDI root of the key
+       chords    four chords, each as semitone offsets from `key` (maj7 / m7 /
+                 6 chords, voiced so the top notes barely move between bars)
+       pattern   arpeggio per eighth note: chord-tone index, 'i+' for an
+                 octave up, null for a rest
+       octave    transpose applied to the arpeggio and the melody
+       timbre    instrument for the arpeggio: piano | bell | kalimba
+       lead      chance per bar of an extra melody note (leadTimbre)
+       ring      how long a plucked note rings; gain = note level
+       pad       level of the sustained chord underneath
+       master    overall output; cutoff = low-pass ceiling; reverb = wet share;
+                 pan = L/R width                                        */
   FI.BGM_TRACKS = [
     {
       id: 'mist', name: '薄雾',
-      desc: '最轻的一档：C 大调五声长音，几乎没有起伏',
-      scale: [60, 62, 64, 67, 69, 72, 74, 76, 79],
-      voices: 2, voiceStep: 2, stepSec: 3.6, jitter: 0.10,
-      duration: 8.0, attack: 1.8, wave: 'sine', detune: 3,
-      gain: 0.22, master: 0.055, cutoff: 1500, reverb: 0.32, pan: 0.30,
-      air: 0, airCutoff: 480, bass: null, droneGain: 0.12, sparkle: 0,
-    },
-    {
-      id: 'aurora', name: '极光',
-      desc: '空灵的悬浮和声与稀疏高音泛音，混响最长',
-      scale: [57, 60, 62, 64, 67, 69, 72, 76, 79],
-      voices: 3, voiceStep: 2, stepSec: 4.4, jitter: 0.14,
-      duration: 9.5, attack: 2.2, wave: 'triangle', detune: 6,
-      gain: 0.16, master: 0.050, cutoff: 2600, reverb: 0.62, pan: 0.55,
-      air: 0, airCutoff: 480, bass: null, droneGain: 0.12, sparkle: 0.38,
-    },
-    {
-      id: 'lake', name: '静湖',
-      desc: '低频持续音托底，单音极稀疏地浮起，最沉静',
-      scale: [62, 65, 67, 69, 72, 74, 77],
-      voices: 1, voiceStep: 1, stepSec: 6.2, jitter: 0.18,
-      duration: 10.5, attack: 2.8, wave: 'sine', detune: 0,
-      gain: 0.16, master: 0.050, cutoff: 900, reverb: 0.45, pan: 0.15,
-      air: 0, airCutoff: 480, bass: [38, 45], droneGain: 0.12, sparkle: 0,
+      desc: 'C 大调毛毡钢琴分解和弦，缓慢上行再回落，像清晨薄雾一样轻柔',
+      bpm: 58, key: 60,
+      chords: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 4]],
+      pattern: [0, 1, 2, 3, null, 2, 1, null],
+      octave: 0, timbre: 'piano', lead: 0.22, leadTimbre: 'piano',
+      ring: 3.4, gain: 0.20, pad: 0.045, master: 0.46, reverb: 0.30, pan: 0.30, cutoff: 4200,
     },
     {
       id: 'snow', name: '落雪',
-      desc: '高音区冰晶般的单点铃音，间隔不规则，音量极小',
-      scale: [66, 68, 71, 73, 78, 80, 83, 85],
-      voices: 1, voiceStep: 1, stepSec: 1.9, jitter: 0.35,
-      duration: 5.2, attack: 0.03, wave: 'sine', detune: 0,
-      gain: 0.10, master: 0.045, cutoff: 5200, reverb: 0.75, pan: 0.70,
-      air: 0, airCutoff: 480, bass: null, droneGain: 0.12, sparkle: 0,
+      desc: '高音区八音盒般的清亮铃音，稀疏点缀，干净明亮',
+      bpm: 66, key: 62,
+      chords: [[0, 4, 7, 11], [-5, -1, 2, 4], [-3, 0, 4, 7], [-7, -3, 0, 4]],
+      pattern: [0, null, 2, null, 3, null, 1, null],
+      octave: 12, timbre: 'bell', lead: 0.40, leadTimbre: 'bell',
+      ring: 2.6, gain: 0.16, pad: 0.035, master: 0.50, reverb: 0.50, pan: 0.50, cutoff: 6500,
+    },
+    {
+      id: 'aurora', name: '极光',
+      desc: '长音铺底加上缓缓浮起的长笛旋律，空间感最开阔',
+      bpm: 52, key: 65,
+      chords: [[0, 4, 7, 11], [-1, 2, 5, 8], [-3, 0, 4, 7], [-7, -3, 0, 4]],
+      pattern: [0, null, null, 2, null, null, 1, null],
+      octave: 0, timbre: 'piano', lead: 0.55, leadTimbre: 'flute',
+      ring: 4.2, gain: 0.16, pad: 0.080, master: 0.42, reverb: 0.60, pan: 0.45, cutoff: 5200,
+    },
+    {
+      id: 'lake', name: '静湖',
+      desc: '低回平静的卡林巴拨音，节奏最慢，像湖面一样安稳',
+      bpm: 54, key: 55,
+      chords: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 4]],
+      pattern: [0, null, 2, 1, null, 3, null, 2],
+      octave: 12, timbre: 'kalimba', lead: 0.25, leadTimbre: 'kalimba',
+      ring: 2.8, gain: 0.20, pad: 0.060, master: 0.46, reverb: 0.40, pan: 0.22, cutoff: 3800,
     },
     {
       id: 'forest', name: '林间',
-      desc: '低通噪声像远处的风，叠一层温暖的木管和声',
-      scale: [55, 59, 62, 64, 67, 71, 74],
-      voices: 2, voiceStep: 2, stepSec: 4.8, jitter: 0.12,
-      duration: 8.5, attack: 2.0, wave: 'triangle', detune: 4,
-      gain: 0.14, master: 0.050, cutoff: 1100, reverb: 0.30, pan: 0.40,
-      air: 0.14, airCutoff: 480, bass: null, droneGain: 0.12, sparkle: 0,
+      desc: '温暖的钢琴分解和弦配木笛旋律，像林间午后一样放松',
+      bpm: 64, key: 57,
+      chords: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 4]],
+      pattern: [0, 2, 1, 3, 2, null, 1, null],
+      octave: 12, timbre: 'piano', lead: 0.50, leadTimbre: 'flute',
+      ring: 3.0, gain: 0.17, pad: 0.050, master: 0.45, reverb: 0.35, pan: 0.35, cutoff: 4600,
     },
   ]
   FI.DEFAULT_BGM_TRACK = 'mist'
   FI.BGM_TRACK_IDS = FI.BGM_TRACKS.map((x) => x.id)
+  /* The top-bar music icon walks this order and then falls silent, so one
+     button covers "which track" and "off". */
+  FI.BGM_CYCLE = FI.BGM_TRACK_IDS.slice()
   FI.bgmTrack = function (id) {
     return FI.BGM_TRACKS.find((x) => x.id === id) ?? FI.BGM_TRACKS[0]
   }

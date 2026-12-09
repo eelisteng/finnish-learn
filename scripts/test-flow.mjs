@@ -398,26 +398,33 @@ ok('store defaults to a Chinese interface', st2.preferences.uiLang === 'zh')
 
 console.log('Background music tracks')
 const tracks = FI.BGM_TRACKS
-ok('five ambient tracks are registered', tracks.length === 5)
+ok('five gentle tracks are registered', tracks.length === 5)
 ok('track ids are unique', new Set(tracks.map((x) => x.id)).size === tracks.length)
 ok('default track is one of the five', tracks.some((x) => x.id === FI.DEFAULT_BGM_TRACK))
-ok('every track has a valid synthesis recipe', tracks.every((x) =>
-  Array.isArray(x.scale) && x.scale.length >= 5 && x.scale.every((n) => Number.isFinite(n) && n >= 36 && n <= 96) &&
-  x.voices >= 1 && x.stepSec > 0 && x.duration > x.attack && x.attack > 0 &&
-  x.gain > 0 && x.master > 0 && x.master <= 0.08 && x.cutoff > 0 &&
-  x.reverb >= 0 && x.reverb <= 1 && x.pan >= 0 && x.pan <= 1 &&
-  ['sine', 'triangle'].includes(x.wave) && x.air >= 0 && x.sparkle >= 0 && x.sparkle <= 1))
-ok('all tracks are slow (no busy rhythm)', tracks.every((x) => x.stepSec >= 1.5 && x.duration >= 4))
-ok('recipes are genuinely different', new Set(tracks.map((x) => x.stepSec)).size === 5 &&
-  new Set(tracks.map((x) => x.cutoff)).size >= 4 && new Set(tracks.map((x) => x.wave)).size === 2)
-ok('exactly one track has a wind bed', tracks.filter((x) => x.air > 0).length === 1)
-ok('exactly one track has a low drone', tracks.filter((x) => Array.isArray(x.bass) && x.bass.length).length === 1)
+ok('the icon cycle covers every track in order', FI.BGM_CYCLE.join(',') === tracks.map((x) => x.id).join(','))
+ok('every track has a valid recipe', tracks.every((x) =>
+  Number.isFinite(x.bpm) && x.bpm >= 40 && x.bpm <= 80 && Number.isFinite(x.key) &&
+  Array.isArray(x.chords) && x.chords.length === 4 && x.chords.every((c) => c.length === 4) &&
+  Array.isArray(x.pattern) && x.pattern.length === 8 &&
+  ['piano', 'bell', 'kalimba'].includes(x.timbre) &&
+  ['piano', 'bell', 'kalimba', 'flute'].includes(x.leadTimbre ?? x.timbre) &&
+  x.lead >= 0 && x.lead <= 1 && x.ring > 0 && x.gain > 0 && x.pad > 0 &&
+  x.master > 0 && x.master <= 0.8 && x.cutoff > 0 &&
+  x.reverb >= 0 && x.reverb <= 1 && x.pan >= 0 && x.pan <= 1))
+ok('every chord tone is a whole semitone near the key', tracks.every((x) =>
+  x.chords.flat().every((n) => Number.isInteger(n) && n >= -12 && n <= 14)))
+ok('every arpeggio step points at a chord tone', tracks.every((x) =>
+  x.pattern.every((v) => v === null || (Number.isInteger(v) && v >= 0 && v < 4))))
+ok('all tracks are slow (no busy rhythm)', tracks.every((x) => x.bpm <= 70))
+ok('recipes are genuinely different', new Set(tracks.map((x) => x.timbre)).size >= 3 &&
+  new Set(tracks.map((x) => x.pattern.join('|'))).size === 5 &&
+  new Set(tracks.map((x) => x.cutoff)).size >= 4)
 ok('unknown track falls back to the default', FI.bgmTrack('nope').id === FI.DEFAULT_BGM_TRACK)
 ok('sanitizePrefs rejects an unknown track', FI.sanitizePrefs({ bgmTrack: 'nope' }).bgmTrack === FI.DEFAULT_BGM_TRACK)
 ok('sanitizePrefs keeps a valid track', FI.sanitizePrefs({ bgmTrack: 'snow' }).bgmTrack === 'snow')
-ok('Chinese track names and descriptions', FI.bgmName('snow', 'zh') === '落雪' && FI.bgmDesc('mist', 'zh').includes('五声'))
+ok('Chinese track names and descriptions', FI.bgmName('snow', 'zh') === '落雪' && FI.bgmDesc('mist', 'zh').includes('钢琴'))
 ok('English track names and descriptions', FI.bgmName('mist', 'en') === 'Morning Mist' &&
-  FI.bgmDesc('lake', 'en').includes('drone'))
+  FI.bgmDesc('lake', 'en').includes('kalimba'))
 ok('every track has an English name + description', tracks.every((x) =>
   FI.bgmName(x.id, 'en') !== x.name && FI.bgmDesc(x.id, 'en') !== x.desc))
 ok('store defaults to the quietest track', st2.preferences.bgmTrack === FI.DEFAULT_BGM_TRACK)

@@ -389,6 +389,36 @@
       })
     })())
 
+    /* ── the top-bar icon cycles the five tracks, then mutes ─── */
+    const cycle = []
+    for (let i = 0; i < 6; i++) {
+      click('#shell-bgm')
+      const p = window.FI.Store.load().preferences
+      cycle.push(p.bgm ? p.bgmTrack : 'muted')
+    }
+    ok('music: the icon cycles 薄雾 → 落雪 → 极光 → 静湖 → 林间 → 静音',
+      cycle.join(',') === 'mist,snow,aurora,lake,forest,muted', cycle.join(','))
+    ok('music: muting stops the engine',
+      window.FI.Bgm.available === false || window.FI.Bgm.isOn() === false)
+    click('#shell-bgm')
+    ok('music: the next click starts the first track again',
+      window.FI.Store.load().preferences.bgm === true &&
+      window.FI.Store.load().preferences.bgmTrack === 'mist' &&
+      (window.FI.Bgm.available === false || window.FI.Bgm.isOn() === true))
+    ok('music: the tooltip names the current track',
+      $('#shell-bgm')?.title.includes('薄雾'), $('#shell-bgm')?.title)
+
+    /* ── every recipe renders real, audible, unclipped audio ── */
+    const rendered = await Promise.all(
+      window.FI.BGM_TRACKS.map((track) => window.FI.Bgm.renderOffline(track.id, 20)))
+    ok('music: offline renders are audible and never clip',
+      rendered.every((r) => r && r.peak < 0.5 && r.peak > 0.02 && r.rms > 0.01),
+      JSON.stringify(rendered.map((r) => r && [r.id, +r.peak.toFixed(3), +r.rms.toFixed(3)])))
+
+    // Restore the state the later assertions expect: 静湖, music off.
+    click('[data-act="me-bgm-track"][data-track="lake"]')
+    if (window.FI.Store.load().preferences.bgm) click('[data-act="me-toggle"][data-key="bgm"]')
+
     /* ── clearing the records asks first ───────────────────── */
     click('[data-act="me-clear"]')
     ok('me: clearing asks for confirmation', $('.modal')?.textContent.includes('清除本机全部学习数据'))

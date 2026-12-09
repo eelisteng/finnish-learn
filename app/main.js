@@ -2813,6 +2813,7 @@
       persist: () => persist(),
       navigate,
       setPref,
+      toast: (msg) => toast(msg),
       /** Open a word entry from the top-bar search; prev/next walk the hits. */
       openWord: (id, pool) => openCodexDetail(id, pool),
       /** "See all results": hand the query to the codex grid. */

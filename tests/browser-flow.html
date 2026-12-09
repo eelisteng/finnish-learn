@@ -80,11 +80,15 @@
     const board = $('.letter-keyboard')
     const keys = $$('.letter-keyboard [data-act="slot-letter"]').map((b) => b.dataset.letter)
     const cols = board ? getComputedStyle(board).gridTemplateColumns.split(' ').length : 0
-    ok(`${label}: 14 unique Finnish letters, no š/ž`,
-      keys.length === 14 && new Set(keys).size === 14 &&
+    ok(`${label}: 12 unique Finnish letters, no š/ž`,
+      keys.length === 12 && new Set(keys).size === 12 &&
       keys.every((ch) => FI_LETTERS.includes(ch)) && !keys.some((ch) => 'šž'.includes(ch)),
       keys.join(''))
-    ok(`${label}: two rows of seven`, cols === 7 && keys.length === 14, `cols=${cols} n=${keys.length}`)
+    ok(`${label}: two rows of six`, cols === 6 && keys.length === 12, `cols=${cols} n=${keys.length}`)
+    const keyBox = board?.querySelector('.letter-key')?.getBoundingClientRect()
+    ok(`${label}: keys are large`, keyBox?.height >= 52 &&
+      parseFloat(getComputedStyle(board.querySelector('.letter-key')).fontSize) >= 24,
+      `h=${keyBox?.height} font=${getComputedStyle(board.querySelector('.letter-key')).fontSize}`)
     const chars = Array.from(word.toLowerCase())
     const needed = [...new Set($$('#slots .slot')
       .map((el, i) => el.classList.contains('fixed') ? null : chars[i])

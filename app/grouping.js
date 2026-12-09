@@ -279,19 +279,46 @@
   FI.isFinnishLetter = function (ch) {
     return FI.FINNISH_ALPHABET.includes(String(ch ?? '').toLowerCase())
   }
-  /** Exactly 14 clickable letters: every distinct letter still needed in the
-      blanks, plus deterministic Finnish distractors. Always unique, lowercase,
-      and free of š / ž. Deterministic per question so pause/resume is stable. */
-  FI.buildLetterPool = function (letters, reveal, seed) {
-    const needed = [...new Set(letters
+  /* The clickable board is two rows of six. Large keys are easier to hit on a
+     phone, so there are fewer of them than the old 7×2 layout. */
+  FI.LETTER_KEYS = 12
+  /** Distinct lowercase letters still missing from the blanks, in order of
+      first appearance. `reveal` may also mark letters the learner has already
+      placed, so the UI can ask which letters are still outstanding. */
+  FI.neededLetters = function (letters, reveal) {
+    return [...new Set(letters
       .filter((ch, i) => !reveal[i] && FI.isFinnishLetter(ch))
       .map((ch) => ch.toLowerCase()))]
+  }
+  /** Exactly 12 clickable Finnish letters: every distinct letter still needed
+      in the blanks (as many as fit), plus deterministic distractors. Always
+      unique, lowercase, and free of š / ž. Deterministic per question so
+      pause/resume is stable. A rare word with more than 12 distinct missing
+      letters gets the rest swapped in by the renderer as blanks are filled. */
+  FI.buildLetterPool = function (letters, reveal, seed, size = FI.LETTER_KEYS) {
+    const needed = FI.neededLetters(letters, reveal)
     const distractors = FI.shuffle(
       FI.FINNISH_ALPHABET.filter((ch) => !needed.includes(ch)),
       (FI.hash(seed ?? '') ^ 0x9e3779b9) >>> 0,
     )
-    const pool = [...needed, ...distractors.slice(0, Math.max(0, 14 - needed.length))]
-    return FI.shuffle(pool.slice(0, 14), seed >>> 0)
+    const pool = [...needed, ...distractors.slice(0, Math.max(0, size - needed.length))]
+    return FI.shuffle(pool.slice(0, size), seed >>> 0)
+  }
+  /** Keep a 12-key board covering every letter still needed. When a long
+      compound has more than 12 distinct missing letters, one stays off the
+      board until another letter is placed; the freed key is then filled in
+      place, so the rest of the board does not move. */
+  FI.refillLetterPool = function (pool, letters, reveal, seed) {
+    if (!Array.isArray(pool) || pool.length !== FI.LETTER_KEYS) {
+      return FI.buildLetterPool(letters, reveal, seed)
+    }
+    const board = pool.slice()
+    const needed = FI.neededLetters(letters, reveal)
+    if (needed.every((ch) => board.includes(ch))) return board
+    const missing = needed.filter((ch) => !board.includes(ch))
+    const spare = board.map((ch, i) => ({ ch, i })).filter(({ ch }) => !needed.includes(ch))
+    missing.forEach((ch, j) => { if (spare[j]) board[spare[j].i] = ch })
+    return board
   }
 
   /* ── schematic illustrations (placeholder until real art is generated) ── */
@@ -528,7 +555,7 @@
       const seed = FI.hash(`${group.id}:${id}:${mode}`)
       const randomReveal = FI.randomReveal(letters, seed)
       // Spaces and hyphens are not Finnish letters. They stay visible so the
-      // 14 clickable letters can always complete every remaining blank.
+      // 12 clickable letters can always complete every remaining blank.
       const reveal = letters.map((ch, i) =>
         !FI.isFinnishLetter(ch) || (isDictation ? false : randomReveal[i]))
       const blanks = letters.map((_, i) => i).filter((i) => !reveal[i])

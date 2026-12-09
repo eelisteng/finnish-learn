@@ -270,19 +270,22 @@ window.Audio = class {
     const keys = $$('.letter-keyboard [data-act="slot-letter"]')
     const cols = css($('.letter-keyboard'), 'gridTemplateColumns')?.split(' ').length ?? 0
     geometry.keyboardKeys = keys.length
-    ok(`${MODE}: 14 unique Finnish letter keys`, keys.length === 14 &&
-      new Set(keys.map((b) => b.dataset.letter)).size === 14 &&
+    ok(`${MODE}: 12 unique Finnish letter keys`, keys.length === 12 &&
+      new Set(keys.map((b) => b.dataset.letter)).size === 12 &&
       keys.every((b) => FI_LETTERS.includes(b.dataset.letter)) &&
       !keys.some((b) => 'šž'.includes(b.dataset.letter)),
       keys.map((b) => b.dataset.letter).join(''))
-    ok(`${MODE}: keyboard is a 7-column grid (two rows)`, cols === 7, `cols=${cols}`)
+    ok(`${MODE}: keyboard is a 6-column grid (two rows)`, cols === 6, `cols=${cols}`)
     ok(`${MODE}: keyboard fits the viewport`,
       Boolean($('.letter-keyboard')) && inViewport($('.letter-keyboard')) &&
       $('.letter-keyboard').scrollWidth <= $('.letter-keyboard').clientWidth + 1,
       JSON.stringify([$('.letter-keyboard')?.scrollWidth, $('.letter-keyboard')?.clientWidth]))
     ok(`${MODE}: letter keys are tappable`,
-      keys.length === 14 && keys.every((b) => rect(b)[0] >= 30 && rect(b)[1] >= 30),
+      keys.length === 12 && keys.every((b) => rect(b)[0] >= 30 && rect(b)[1] >= 44),
       JSON.stringify(keys.map(rect)))
+    ok(`${MODE}: letter keys are large enough to read`,
+      keys.length === 12 && keys.every((b) => parseFloat(css(b, 'fontSize')) >= 20),
+      css(keys[0], 'fontSize'))
   }
 
   ok('interaction: option boxes have a usable tap target',

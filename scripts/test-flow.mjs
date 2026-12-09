@@ -117,15 +117,37 @@ ok('sentence cloze also uses letter slots', cs.every((q) => Array.isArray(q.lett
 console.log('Clickable letter keyboard')
 const allLetterQs = [...cw, ...cs, ...dictNoReveal, ...FI.buildLetterQuestions(g('A1-S-01'), pack, null, 'dictation')]
 const ALPHABET = FI.FINNISH_ALPHABET.join('')
-ok('every letter question carries exactly 14 keys', allLetterQs.every((q) => Array.isArray(q.keyboard) && q.keyboard.length === 14))
+ok('the board is two rows of six keys', FI.LETTER_KEYS === 12)
+ok('every letter question carries exactly 12 keys', allLetterQs.every((q) => Array.isArray(q.keyboard) && q.keyboard.length === 12))
 ok('keys are unique lowercase Finnish letters only', allLetterQs.every((q) =>
-  new Set(q.keyboard).size === 14 && q.keyboard.every((ch) => ALPHABET.includes(ch))))
+  new Set(q.keyboard).size === 12 && q.keyboard.every((ch) => ALPHABET.includes(ch))))
 ok('š and ž are never offered as Finnish letters', allLetterQs.every((q) =>
   !q.keyboard.some((ch) => 'šž'.includes(ch))))
 ok('every blank letter is present in the keyboard', allLetterQs.every((q) => {
   const needed = new Set(q.letters.filter((ch, i) => !q.reveal[i] && FI.isFinnishLetter(ch)).map((ch) => ch.toLowerCase()))
   return [...needed].every((ch) => q.keyboard.includes(ch))
 }))
+// The one word in the pack with 13 distinct missing letters cannot fit all of
+// them at once. Typing a placed letter must swap the outstanding one in, in
+// place, so the board never grows beyond two rows of six.
+const longGroup = groups.groups.find((x) => x.itemIds.includes('xw-henkilollisyystodistus'))
+const longQ = FI.buildLetterQuestions(longGroup, pack, ['xw-henkilollisyystodistus'], 'dictation')[0]
+const longNeeded = FI.neededLetters(longQ.letters, longQ.reveal)
+ok('a 13-distinct-letter word starts with 12 keys', longNeeded.length === 13 && longQ.keyboard.length === 12)
+const longPlaced = longQ.letters.map((_, i) => i === 0)
+const refilled = FI.refillLetterPool(longQ.keyboard, longQ.letters, longPlaced, 1)
+ok('a placed letter frees a key for the missing one',
+  refilled.length === 12 && FI.neededLetters(longQ.letters, longPlaced).every((ch) => refilled.includes(ch)) &&
+  refilled.filter((ch, i) => ch !== longQ.keyboard[i]).length === 1,
+  `before=${longQ.keyboard.join('')} after=${refilled.join('')}`)
+const erased = longQ.letters.map(() => false)
+const afterErase = FI.refillLetterPool(refilled, longQ.letters, erased, 1)
+const placedE = longQ.letters.map((_, i) => i === 1)
+const afterE = FI.refillLetterPool(afterErase, longQ.letters, placedE, 1)
+ok('erasing keeps 12 stable keys; typing any other one restores the erased key',
+  afterErase.length === 12 && !afterErase.includes('h') &&
+  afterE.includes('h') && !afterE.includes('e'),
+  `erase=${afterErase.join('')} afterE=${afterE.join('')}`)
 ok('hyphens and spaces are fixed, never blank slots', allLetterQs.every((q) =>
   q.letters.every((ch, i) => FI.isFinnishLetter(ch) || q.reveal[i])))
 ok('letter pools are deterministic across rebuilds', JSON.stringify(FI.buildClozeQuestions(wg, pack)) === JSON.stringify(cw))

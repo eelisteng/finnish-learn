@@ -425,12 +425,14 @@
     return q.letters.map((ch, i) => (q.reveal[i] ? ch : ''))
   }
   // Paused sessions saved before the clickable keyboard was added have no
-  // `keyboard` array; rebuild it deterministically instead of showing š/ž.
-  function letterPool(q, mode) {
-    return Array.isArray(q.keyboard) && q.keyboard.length === 14
-      ? q.keyboard
-      : FI.buildLetterPool(q.letters, q.reveal,
-        FI.hash(`${session?.groupId ?? ''}:${q.itemId}:${mode}`))
+  // `keyboard` array (or still carry the old 14-key board); rebuild it
+  // deterministically instead of showing š/ž.
+  function letterPool(q, mode, r) {
+    const placed = q.letters.map((ch, i) => q.reveal[i] ||
+      r?.hintRevealed?.includes(i) ||
+      String(r?.slots?.[i] ?? '').toLowerCase() === ch)
+    return FI.refillLetterPool(q.keyboard, q.letters, placed,
+      FI.hash(`${session?.groupId ?? ''}:${q.itemId}:${mode}`))
   }
   /** Everything a learner perceives as "the same round": item order, option
       order, and the two match rows. Used to prove a retry really is new. */
@@ -906,7 +908,7 @@
     render()
   }
   /** Desktop-only conveniences: Backspace clears, arrows move the visual
-      cursor. Mobile users keep the 14-letter board as the only input path. */
+      cursor. Mobile users keep the 12-letter board as the only input path. */
   function deleteLetter() {
     const r = session?.round
     if (!r || r.feedback || !LETTER_MODES.includes(r.mode)) return
@@ -2237,7 +2239,7 @@
       // advance it without focusing an <input> (which pops the mobile IME).
       const cls = [fb ? (fb.correct ? 'ok' : 'no') : '', !fb && i === cursor ? 'cursor' : ''].filter(Boolean).join(' ')
       // Read-only + inputmode=none: phones never open the soft keyboard, so
-      // the 14-letter board stays visible and dictation audio is not cancelled.
+      // the 12-letter board stays visible and dictation audio is not cancelled.
       // Physical keyboards are handled globally (see the keydown listener).
       return `<input class="slot ${cls}" data-slot="${i}" maxlength="1" value="${esc(shown)}" aria-label="${th('letters.aria.slot', { n: i + 1 })}" autocomplete="off" autocapitalize="off" spellcheck="false" readonly inputmode="none" ${fb ? 'disabled' : ''}>`
     }).join('')
@@ -2276,7 +2278,7 @@
       <div class="letter-keyboard-wrap">
         <div class="tip keyboard-tip">${th('letters.special')}</div>
         <div class="letter-keyboard" role="group" aria-label="${th('letters.special')}">
-          ${letterPool(q, mode).map((c) => `<button class="btn sm letter-key" data-act="slot-letter" data-letter="${esc(c)}" aria-label="${th('letters.aria.pick', { ch: c })}">${esc(c)}</button>`).join('')}
+          ${letterPool(q, mode, r).map((c) => `<button class="btn letter-key" data-act="slot-letter" data-letter="${esc(c)}" aria-label="${th('letters.aria.pick', { ch: c })}">${esc(c)}</button>`).join('')}
         </div>
         <div class="tip keyboard-paste">${th('letters.paste')}</div>
       </div>
@@ -2758,7 +2760,7 @@
     if (session.phase === 'memorize' && e.key === 'ArrowRight') { memNext(); return }
     if (LETTER_MODES.includes(session.phase)) {
       // A physical keyboard can type straight into the logical cursor on a
-      // computer; the 14 on-screen letters remain the only phone input path.
+      // computer; the 12 on-screen letters remain the only phone input path.
       const target = e.target
       const inOtherField = target && (target.tagName === 'TEXTAREA' ||
         (target.tagName === 'INPUT' && !target.classList.contains('slot')) || target.isContentEditable)

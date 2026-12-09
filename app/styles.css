@@ -155,6 +155,8 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .example-head b{font-weight:600}
 .example-head .tip{margin-left:auto}
 .example-fi{font-size:15px;line-height:1.6}
+.example-fi .ex-speak{margin-left:6px;vertical-align:middle}
+.example-manual{font-size:12px;color:var(--muted);margin-top:5px}
 .example-fi .ex-word{color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:0 3px;font-weight:600}
 .example-meaning .zh{font-size:13px;margin-top:4px}
 .example-meaning .en{font-size:12px;color:var(--muted)}

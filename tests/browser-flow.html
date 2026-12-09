@@ -315,19 +315,19 @@
     const callsBeforeEntry = window.__audioCalls.length
     click('[data-act="start-group"][data-id="A1-W-01"]')
     ok('memorize: lemma talo', $('.lemma')?.textContent.trim() === 'talo')
-    // The card reads the lemma first, then its example sentence. Read the
-    // slice rather than at(-1): the stub resolves play() immediately, so both
-    // clips are already recorded by the time these assertions run.
+    // The card reads the lemma only; the example sentence stays behind its own
+    // speaker button. Read the slice rather than at(-1): the stub resolves
+    // play() immediately, so the clip is already recorded when this runs.
     const entryCalls = window.__audioCalls.slice(callsBeforeEntry)
     const exampleClip = wordById('talo').example.audio?.path ?? null
     ok('audio: entering memorize auto-plays the card once',
-      entryCalls.length === 2 && entryCalls[0]?.src === stubClip,
+      entryCalls.length === 1 && entryCalls[0]?.src === stubClip,
       `calls=${entryCalls.length} first=${entryCalls[0]?.src} want=${stubClip}`)
     ok('audio: the entry playback is normal speed',
       entryCalls[0]?.playbackRate === 1 && entryCalls[0]?.preservesPitch === true)
-    ok('audio: the example sentence is read after the lemma',
-      entryCalls[1]?.src === exampleClip,
-      `second=${entryCalls[1]?.src} want=${exampleClip}`)
+    ok('audio: the example sentence is not auto-read',
+      entryCalls.length === 1 && !entryCalls.some((c) => c.src === exampleClip),
+      `calls=${entryCalls.length} example=${exampleClip}`)
     ok('audio: itemAudio reads the declared clip', window.FI.itemAudio(pack.words.find((w) => w.id === 'talo')) === stubClip)
     // Every item declares a clip now, so the null path is asserted on a
     // synthetic item rather than on a real one that used to be clip-less.
@@ -344,6 +344,12 @@
     ok('memorize: example sentence shown under the word', $('.example .example-fi')?.textContent.includes(wordById('talo').example.fi))
     ok('memorize: example highlights the word form', $('.example .ex-word')?.textContent === wordById('talo').example.token)
     ok('memorize: example speaker reads the whole sentence', $('.example [data-act="speak"]')?.dataset.text === wordById('talo').example.fi)
+    click('.example [data-act="speak"]')
+    ok('audio: clicking the example speaker reads the sentence on demand',
+      window.__audioCalls.at(-1)?.src === exampleClip,
+      `last=${window.__audioCalls.at(-1)?.src} want=${exampleClip}`)
+    ok('memorize: example says it is not read automatically',
+      $('.example .example-manual')?.textContent.length > 0)
     ok('memorize: example zh + en gloss', $('.example .zh')?.textContent.length > 0 && $('.example .en')?.textContent.length > 0)
     ok('memorize: pos badge', $('.badges')?.textContent.includes('名词'))
     ok('memorize: case table collapsed by default', $('.cases') !== null && $('details.more').open === false)
@@ -359,12 +365,12 @@
     const card2Clips = window.__audioCalls.slice(clipsBeforeCard2)
     const card2Item = wordById(groupItemIds[1])
     ok('audio: each new memorize card auto-plays once',
-      card2Clips.length + (window.__ttsCalls.length - ttsBeforeCard2) === 2 &&
+      card2Clips.length + (window.__ttsCalls.length - ttsBeforeCard2) === 1 &&
       card2Clips[0]?.src === card2Item.audio?.path,
       `clips=${card2Clips.length} tts=${window.__ttsCalls.length - ttsBeforeCard2} first=${card2Clips[0]?.src}`)
-    ok('audio: card 2 also reads its example sentence',
-      card2Clips[1]?.src === card2Item.example.audio?.path,
-      `second=${card2Clips[1]?.src} want=${card2Item.example.audio?.path}`)
+    ok('audio: card 2 leaves its example sentence unread',
+      !card2Clips.some((c) => c.src === card2Item.example.audio?.path),
+      `clips=${card2Clips.map((c) => c.src).join(',')}`)
     for (let i = 0; i < 4; i++) { click('[data-act="mem-next"]'); if (i < 3) await wait(TICK / 2) }
     ok('auto transition banner', $('.stage')?.textContent.includes('自动进入选词模式'))
     await wait(TICK)
@@ -704,7 +710,7 @@
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length
     click('[data-act="resume"]')
     ok('audio: resuming a paused card auto-reads once again',
-      window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 2,
+      window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 1,
       `plays=${window.__audioCalls.length + window.__ttsCalls.length - playsBeforeResume}`)
     click('[data-act="pause"]')
     click('[data-act="discard"]')
@@ -1028,16 +1034,16 @@
       $$('.codex-grid')[1].querySelectorAll('.ccard').length === 60,
       `a1=${$$('.codex-grid')[0].querySelectorAll('.ccard').length} a2=${$$('.codex-grid')[1].querySelectorAll('.ccard').length}`)
 
-    // Detail view: the lemma and its example are both read, then prev/next walk
-    // the same order the grid rendered.
+    // Detail view: only the lemma is read; the example stays one tap away,
+    // then prev/next walk the same order the grid rendered.
     const codexOrder = $$('.ccard').map((c) => c.dataset.id)
     const playsBeforeCodex = window.__audioCalls.length
     $$('.ccard')[0].click()
     ok('codex/detail: the clicked word opens', $('.lemma')?.textContent === codexOrder[0],
       `${$('.lemma')?.textContent} vs ${codexOrder[0]}`)
     ok('codex/detail: shows the example sentence', Boolean($('.example-fi')))
-    ok('codex/detail: auto-reads the lemma then its example',
-      window.__audioCalls.length === playsBeforeCodex + 2,
+    ok('codex/detail: auto-reads the lemma only',
+      window.__audioCalls.length === playsBeforeCodex + 1,
       `plays=${window.__audioCalls.length - playsBeforeCodex}`)
     // Compare against the paths the pack declares right now: the memorise block
     // above swaps talo's word clip for a stub, so a hardcoded path here would
@@ -1046,16 +1052,20 @@
     ok('codex/detail: first clip is the word',
       window.__audioCalls[playsBeforeCodex]?.src === FI.itemAudio(opened),
       `${window.__audioCalls[playsBeforeCodex]?.src} vs ${FI.itemAudio(opened)}`)
-    ok('codex/detail: second clip is the example',
-      window.__audioCalls[playsBeforeCodex + 1]?.src === opened.example?.audio?.path,
-      `${window.__audioCalls[playsBeforeCodex + 1]?.src} vs ${opened.example?.audio?.path}`)
+    ok('codex/detail: the example is not auto-read',
+      !window.__audioCalls.slice(playsBeforeCodex).some((c) => c.src === opened.example?.audio?.path),
+      `plays=${window.__audioCalls.length - playsBeforeCodex}`)
+    click('.example [data-act="speak"]')
+    ok('codex/detail: the example speaker reads it on demand',
+      window.__audioCalls.at(-1)?.src === opened.example?.audio?.path,
+      `last=${window.__audioCalls.at(-1)?.src} want=${opened.example?.audio?.path}`)
     ok('codex/detail: previous is disabled on the first word', $('[data-act="codex-prev"]').disabled)
     const playsBeforeNext = window.__audioCalls.length
     click('[data-act="codex-next"]')
     ok('codex/detail: next walks the grid order', $('.lemma')?.textContent === codexOrder[1],
       `${$('.lemma')?.textContent} vs ${codexOrder[1]}`)
-    ok('codex/detail: switching words replays the audio',
-      window.__audioCalls.length === playsBeforeNext + 2, `plays=${window.__audioCalls.length - playsBeforeNext}`)
+    ok('codex/detail: switching words replays the word audio',
+      window.__audioCalls.length === playsBeforeNext + 1, `plays=${window.__audioCalls.length - playsBeforeNext}`)
     click('[data-act="codex-prev"]')
     ok('codex/detail: previous walks back', $('.lemma')?.textContent === codexOrder[0])
     click('[data-act="codex-detail-back"]')

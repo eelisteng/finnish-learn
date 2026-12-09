@@ -203,9 +203,12 @@
     if (!ex?.fi) return ''
     const auto = ex.source === 'template' || ex.reviewStatus === 'auto-derived'
       ? `<span class="badge amber">${th('mem.example.template')}</span>` : ''
+    // The example is never chained after the word any more: it is opt-in
+    // behind this button, so template sentences are only heard on request.
     return `<div class="example">
       <div class="example-head"><b>${th('mem.example')}</b>${auto}<span class="tip">${th('mem.example.tip')}</span></div>
-      <div class="example-fi fi">${exampleSentence(ex)} <button class="btn sm ghost" data-act="speak" data-text="${esc(ex.fi)}" data-audio="${esc(ex.audio?.path ?? '')}" title="${th('audio.pronounceTitle')}">🔊</button></div>
+      <div class="example-fi fi">${exampleSentence(ex)} <button class="btn sm ex-speak" data-act="speak" data-text="${esc(ex.fi)}" data-audio="${esc(ex.audio?.path ?? '')}" title="${th('audio.pronounceTitle')}">${th('audio.pronounce')}</button></div>
+      <div class="example-manual tip">${th('mem.example.manual')}</div>
       <div class="example-meaning">${meaningLines(ex.zh, ex.en)}</div>
     </div>`
   }
@@ -349,10 +352,11 @@
     return Math.round(((sec || 0) / rate) * 1000) + 320
   }
   /** Auto-read once per newly shown card/question.
-      Memorise: the lemma plays first, then its example sentence. Listen: each
-      question plays once. Dictation has its own entry hook below so it can
-      never be skipped by a phase-list change. Re-renders of the same card do
-      not repeat the sound. */
+      Memorise: only the lemma plays — many example sentences are still
+      template-generated, so they stay opt-in behind their own speaker button
+      instead of being chained after the word. Listen: each question plays once.
+      Dictation has its own entry hook below so it can never be skipped by a
+      phase-list change. Re-renders of the same card do not repeat the sound. */
   function autoSpeak() {
     if (!AUTOPLAY || !session || ui.transition) return
     const p = session.phase
@@ -368,12 +372,6 @@
         path: FI.itemAudio(item),
         sec: FI.itemAudioSec(item),
       }]
-      // A word card also reads its example, so the learner hears the lemma in
-      // a sentence without having to find the speaker button.
-      const ex = session.kind === 'word' ? item.example : null
-      if (ex?.fi) {
-        steps.push({ text: ex.fi, path: ex.audio?.path ?? null, sec: FI.itemAudioSec(ex) })
-      }
       key = `memorize:${session.groupId}:${session.attempt}:${r.index}`
     } else {
       const q = r.questions?.[r.index]
@@ -1539,8 +1537,9 @@
     autoSpeakCodex()
   }
 
-  /** Read the lemma and then its example sentence, exactly like a memorise
-      card. Keyed per word so a re-render of the same entry never repeats. */
+  /** Read the lemma only. The example sentence stays behind its own speaker
+      button, so nothing template-generated is forced on the listener. Keyed
+      per word so a re-render of the same entry never repeats. */
   function autoSpeakCodex() {
     const id = ui.codex.detailId
     if (!id || !AUTOPLAY) return
@@ -1549,10 +1548,7 @@
     const key = `codex:${id}`
     if (ui.codex._spoken === key) return
     ui.codex._spoken = key
-    const steps = [{ text: item.lemma, path: FI.itemAudio(item), sec: FI.itemAudioSec(item) }]
-    const ex = item.example
-    if (ex?.fi) steps.push({ text: ex.fi, path: ex.audio?.path ?? null, sec: FI.itemAudioSec(ex) })
-    speakSequence(steps)
+    speakSequence([{ text: item.lemma, path: FI.itemAudio(item), sec: FI.itemAudioSec(item) }])
   }
 
   function openCodexDetail(id) {

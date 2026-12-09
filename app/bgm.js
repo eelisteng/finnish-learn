@@ -59,11 +59,16 @@
     return buf
   }
 
-  function buildGraph(ctx, track) {
+  function buildGraph(ctx, track, vol = 1) {
     const g = { nodes: [] }
     g.master = ctx.createGain()
     g.master.gain.value = 0.0001
-    g.master.connect(ctx.destination)
+    // The learner-facing volume lives on its own node after the master, so
+    // moving the slider never fights the fade-in ramp scheduled on master.
+    g.vol = ctx.createGain()
+    g.vol.gain.value = vol
+    g.master.connect(g.vol)
+    g.vol.connect(ctx.destination)
 
     // A gentle compressor keeps stacked notes from ever spiking.
     g.comp = ctx.createDynamicsCompressor()
@@ -222,8 +227,8 @@
     }
   }
 
-  function createEngine(ctx, track) {
-    return { ctx, track, g: buildGraph(ctx, track), bar: 0, barSec: (60 / track.bpm) * 4, nextAt: 0 }
+  function createEngine(ctx, track, vol = 1) {
+    return { ctx, track, g: buildGraph(ctx, track, vol), bar: 0, barSec: (60 / track.bpm) * 4, nextAt: 0 }
   }
 
   /* ── live playback ───────────────────────────────────────── */
@@ -234,6 +239,21 @@
   let currentId = FI.DEFAULT_BGM_TRACK ?? 'mist'
   let previewState = null
   let unlockAttached = false
+  /* Slider position 0-100. The amplitude curve is slightly steeper than
+     linear so the quiet half of the slider is still audible, while 100 stays
+     exactly the level the recipes were tuned at. */
+  let volumePct = FI.DEFAULT_BGM_VOLUME ?? 100
+  const volumeGain = (pct) => Math.pow(Math.max(0, Math.min(100, pct)) / 100, 1.6)
+
+  function setVolume(pct) {
+    volumePct = FI.sanitizeVolume ? FI.sanitizeVolume(pct) : Math.max(0, Math.min(100, Math.round(Number(pct) || 0)))
+    if (!ctx || !eng) return volumePct
+    try {
+      eng.g.vol.gain.cancelScheduledValues(ctx.currentTime)
+      eng.g.vol.gain.setTargetAtTime(volumeGain(volumePct), ctx.currentTime, 0.05)
+    } catch { /* ignore */ }
+    return volumePct
+  }
 
   function unlock() {
     if (unlockAttached) return
@@ -284,7 +304,7 @@
     } catch { /* ignore */ }
     setTimeout(() => {
       for (const node of e.g.nodes) { try { node.stop() } catch { /* already stopped */ } }
-      for (const node of [e.g.dry, e.g.wet, e.g.verb, e.g.filter, e.g.comp, e.g.master]) {
+      for (const node of [e.g.dry, e.g.wet, e.g.verb, e.g.filter, e.g.comp, e.g.master, e.g.vol]) {
         try { node?.disconnect() } catch { /* ignore */ }
       }
     }, 400)
@@ -294,7 +314,7 @@
     const track = FI.bgmTrack(id)
     if (!ensureCtx()) return false
     try {
-      eng = createEngine(ctx, track)
+      eng = createEngine(ctx, track, volumeGain(volumePct))
       const now = ctx.currentTime
       eng.g.master.gain.setValueAtTime(0.0001, now)
       eng.g.master.gain.linearRampToValueAtTime(track.master, now + 2.4)
@@ -364,12 +384,14 @@
   }
 
   /** Render a track without playing it, then report peak and RMS. Used by
-      the tests to prove no recipe clips or drifts into silence. */
+      the tests to prove no recipe clips or drifts into silence. It always
+      renders at full volume so the measurements describe the recipe itself,
+      not whatever the slider happens to be set to. */
   async function renderOffline(id, seconds = 24, sampleRate = 44100) {
     if (!OffCtor) return null
     const track = FI.bgmTrack(id)
     const off = new OffCtor(2, Math.ceil(sampleRate * seconds), sampleRate)
-    const e = createEngine(off, track)
+    const e = createEngine(off, track, 1)
     e.g.master.gain.setValueAtTime(track.master, 0)
     let at = 0.05
     while (at < seconds - 1) {
@@ -398,6 +420,9 @@
     start,
     stop,
     setTrack,
+    setVolume,
+    getVolume: () => volumePct,
+    volumeGain,
     preview,
     endPreview,
     renderOffline,

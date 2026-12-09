@@ -138,8 +138,16 @@
     if (result.percent >= 60) return 'near'
     return 'retry'
   }
-  /** Non-blocking feedback: the result page stays fully clickable and the
-      overlay disappears on its own. Only transform/opacity are animated. */
+  /** Non-blocking encouragement after each stage: a card in the middle of the
+      screen. It never blocks the page — the wrapper ignores the pointer, so
+      the result screen underneath stays clickable — and it leaves by itself
+      after a couple of seconds. Any click dismisses it early. */
+  let celebrateShownAt = 0
+  function dismissCelebration() {
+    clearTimeout(celebrateTimer)
+    celebrateTimer = null
+    celebrateRoot.innerHTML = ''
+  }
   function showCelebration(kind, data = {}) {
     const s = FI.Streak.streakStats(state)
     const tier = kind === 'group' ? 'group' : celebrationTier(data.result)
@@ -149,16 +157,25 @@
       ? '' : t(`celebrate.mode.${data.result.mode}`)
     const desc = kind === 'group' && data.group
       ? t('celebrate.group.desc', { id: data.group.id, title: groupTitle(data.group) }) : ''
-    celebrateRoot.innerHTML = `<div class="celebrate ${kind} tier-${esc(tier)}" role="status">
+    const sub = kind === 'group'
+      ? desc
+      : (data.result?.mode ? t('celebrate.step', { mode: modeLabel(data.result.mode), i: data.step ?? 1, n: data.steps ?? 7 }) : '')
+    const festive = tier === 'perfect' || tier === 'group'
+    const confetti = festive ? `<div class="celebrate-confetti" aria-hidden="true">${'<i></i>'.repeat(12)}</div>` : ''
+    const trophy = kind === 'group' ? `<div class="celebrate-trophy">${FI.icon('trophy')}</div>` : ''
+    const stepDots = kind === 'group' ? `<div class="celebrate-steps" aria-hidden="true">${'<i></i>'.repeat(data.steps ?? 7)}</div>` : ''
+    celebrateRoot.innerHTML = `<div class="celebrate-wrap"><div class="celebrate ${kind} tier-${esc(tier)}" role="status" title="${esc(t('celebrate.dismiss'))}">
+      ${confetti}${trophy}
       <div class="celebrate-stars">${starSvg().repeat(stars)}</div>
-      <div class="celebrate-streak">${starSvg()}<b>${s.current}</b></div>
       <h4>${esc(title)}</h4>
-      ${data.isNewDay ? `<p class="celebrate-streakline">${th('celebrate.streak', { n: s.current })}</p>` : ''}
-      ${desc ? `<p class="celebrate-tip">${esc(desc)}</p>` : ''}
+      ${sub ? `<p class="celebrate-sub">${esc(sub)}</p>` : ''}
+      <div class="celebrate-streak">${starSvg()}<b>${th('celebrate.streakChip', { n: s.current })}</b></div>
       ${modeTip ? `<p class="celebrate-tip">${esc(modeTip)}</p>` : ''}
-    </div>`
+      ${stepDots}
+    </div></div>`
+    celebrateShownAt = Date.now()
     clearTimeout(celebrateTimer)
-    celebrateTimer = setTimeout(() => { celebrateRoot.innerHTML = '' }, FAST ? 60 : (kind === 'group' ? 2400 : 1600))
+    celebrateTimer = setTimeout(dismissCelebration, FAST ? 60 : (kind === 'group' ? 3000 : 2000))
   }
   const uiName = () => (FI.UI_LANG_NAME ?? {})[uiLang()] ?? uiLang()
   const kindName = (kind) => t(`head.kind.${kind}`)
@@ -178,6 +195,7 @@
   const THEME_COLOR = { light: '#F4F7FA', dark: '#0F1720', cool: '#EAF2FA', warm: '#FBF4E9' }
   function applyBgm() {
     if (!FI.Bgm) return
+    FI.Bgm.setVolume(pref().bgmVolume)
     FI.Bgm.setTrack(pref().bgmTrack)
     if (pref().bgm) FI.Bgm.start(pref().bgmTrack)
     else FI.Bgm.stop()
@@ -603,7 +621,8 @@
     FI.Store.recordComplete(state, session)
     const groupDay = FI.Streak.markStudyDay(state)
     sfx('complete')
-    showCelebration('group', { group: session, isNewDay: groupDay.isNewDay })
+    const flowSteps = session.pipeline.filter((m) => m !== 'complete').length
+    showCelebration('group', { group: session, isNewDay: groupDay.isNewDay, steps: flowSteps })
     if (session.review) {
       const cleared = FI.Store.resolveMistakes(state, session.reviewCorrect ?? [], 'review')
       session.resolvedCount = cleared.length
@@ -662,7 +681,13 @@
     }
     FI.Store.recordRound(state, session, result)
     const studyDay = FI.Streak.markStudyDay(state)
-    showCelebration('round', { result, isNewDay: studyDay.isNewDay })
+    const roundSteps = session.pipeline.filter((m) => m !== 'complete').length
+    showCelebration('round', {
+      result,
+      isNewDay: studyDay.isNewDay,
+      step: Math.min(session.pipelineIndex + 1, Math.max(roundSteps, 1)),
+      steps: Math.max(roundSteps, 1),
+    })
     session.results[r.mode] = result
     session.lastResult = result
     session.lastWrongIds = retryIds
@@ -1337,10 +1362,9 @@
       else if (s.game === 'flashcard') body = renderFlashcard(s)
       else body = renderPuzzle(s)
       const round = s.game === 'memory' ? '' : th('game.round', { pos: s.index + 1, total: gameTotal(s) })
-      stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}
-        <div class="stage-foot"><button class="btn ghost sm" data-act="game-exit">${th('game.exit')}</button></div></div>`
+      stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}</div>`
     }
-    app.innerHTML = `<div class="wrap">${stage}</div>`
+    app.innerHTML = `${focusBar({ ...gameProgress(s), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="wrap focus-wrap">${stage}</div>`
   }
 
   /* ── mistake book ───────────────────────────────────────────
@@ -1925,6 +1949,13 @@
       <section class="card">
         <div class="card-title">${FI.icon('music')}<h3>${th('me.bgm.title')}</h3></div>
         ${toggle('bgm', 'settings.bgm.label', 'me.bgm.desc')}
+        <div class="vol-row">
+          <span class="vol-ico">${FI.icon('volume')}</span>
+          <label for="bgm-vol">${th('settings.bgm.volume')}</label>
+          <input type="range" id="bgm-vol" class="vol-range" min="0" max="100" step="1"
+            value="${p.bgmVolume}" aria-valuetext="${p.bgmVolume}%">
+          <output id="bgm-vol-out" for="bgm-vol">${p.bgmVolume}%</output>
+        </div>
         <div class="bgm-tracks">${tracks}</div>
       </section>
 
@@ -2002,32 +2033,66 @@
   }
 
   /* ── learning view ────────────────────────────────────────── */
-  function renderHead(g) {
-    // The fixed stage order still exists, but a full strip of labels repeats
-    // what the stage heading already says and pushes the content down. Keep
-    // one compact step pill in the title row; hover exposes the whole order.
-    const flow = session.pipeline.filter((m) => m !== 'complete')
-    const flowIndex = Math.min(Math.max(session.pipelineIndex, 0), Math.max(flow.length - 1, 0))
-    const flowTitle = flow.map(modeShort).join(' → ')
-    const r = session.round
-    const total = session.phase === 'memorize'
-      ? session.scopeIds.length
-      : (r ? (r.questions.length || r.pairs?.left.length || 1) : session.scopeIds.length)
-    const pos = (session.phase === 'complete' || session.phase === 'result')
-      ? total
-      : session.phase === 'match'
-        ? Math.min(r?.matched.length ?? 0, total)
-        : Math.min((r?.index ?? 0) + 1, total)
-    const pct = Math.round((pos / Math.max(total, 1)) * 100)
-    return `<div class="learn-head">
-      <div class="row">
-        <button class="btn sm ghost" data-act="pause">${th('head.pause')}</button>
-        <h2>${esc(g.id)} · ${esc(groupTitle(g))}${session.attempt > 1 ? `　<span class="pill amber">${th('head.retryBadge', { n: session.attempt })}</span>` : ''}</h2>
-        <span class="step-mini" title="${esc(flowTitle)}">${esc(t('head.step', { i: flowIndex + 1, n: flow.length }))}</span>
-        <span class="counter">${th('head.counter', { level: g.level, kind: kindName(g.kind), pos, total })}</span>
-      </div>
-      <div class="pbar"><i style="width:${pct}%"></i></div>
+  /* Focus mode: while a group or a game is running the shell hides its top
+     bar and tab bar, and this bar becomes the only chrome on screen —
+     ✕ · progress · step counter · music. The step counter is the stage
+     ("1/7"); the bar itself is the overall progress of the whole group, so it
+     never resets between stages. Item-level progress stays in the stage head. */
+  function focusBar({ pos, total, pct, closeAct, closeLabel }) {
+    const p = pref()
+    const bgmTitle = SHELL?.bgmTitle?.() ?? t('shell.bgm.title', { name: p.bgm ? bgmName(p.bgmTrack) : t('shell.bgm.muted') })
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)))
+    return `<div class="focus-bar">
+      <button class="focus-btn" data-act="${closeAct}" aria-label="${esc(closeLabel)}" title="${esc(closeLabel)}">${FI.icon('close')}</button>
+      <div class="focus-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${clamped}" aria-label="${esc(t('focus.progress'))}"><i style="width:${clamped}%"></i></div>
+      <span class="focus-count">${pos}/${total}</span>
+      <button class="focus-btn${p.bgm ? ' on' : ''}" data-act="focus-bgm" aria-label="${esc(bgmTitle)}" title="${esc(bgmTitle)}">${FI.icon('music')}</button>
     </div>`
+  }
+
+  /** Stage index, stage count and overall percentage for the focus bar. */
+  function learnProgress() {
+    const flow = session.pipeline.filter((m) => m !== 'complete')
+    const steps = Math.max(flow.length, 1)
+    const idx = Math.min(Math.max(session.pipelineIndex, 0), steps - 1)
+    if (session.phase === 'complete') return { pos: steps, total: steps, pct: 100 }
+    const r = session.round
+    let within = 0
+    // The item on screen counts as started, so the bar is never empty while
+    // the learner is looking at the first question of the first stage.
+    if (session.phase === 'result') within = 1
+    else if (session.phase === 'memorize') {
+      const total = r?.scopeIds?.length || session.scopeIds.length || 1
+      within = ((r?.index ?? 0) + 1) / total
+    } else if (session.phase === 'match') {
+      const total = r?.scopeIds?.length || 1
+      within = (r?.matched?.length ?? 0) / total
+    } else {
+      const total = r?.questions?.length || session.scopeIds.length || 1
+      within = ((r?.index ?? 0) + 1) / total
+    }
+    const pct = ((idx + Math.min(Math.max(within, 0), 1)) / steps) * 100
+    return { pos: idx + 1, total: steps, pct }
+  }
+
+  /** The old header card shrinks to one muted line above the stage, so the
+      group is still identifiable without spending a card on it. */
+  function learnContext(g) {
+    const retry = session.attempt > 1
+      ? `<span class="pill amber">${th('head.retryBadge', { n: session.attempt })}</span>` : ''
+    return `<p class="focus-ctx"><span>${esc(g.level)} · ${esc(kindName(g.kind))}</span><b>${esc(g.id)} · ${esc(groupTitle(g))}</b>${retry}</p>`
+  }
+
+  /** Games count rounds, not stages: the bar shows the current round and the
+      share of rounds already finished. */
+  function gameProgress(s) {
+    const total = Math.max(gameTotal(s), 1)
+    const done = s.result ? total : (s.game === 'memory' ? s.matched.length : s.index)
+    return {
+      pos: s.result ? total : Math.min(done + 1, total),
+      total,
+      pct: (Math.min(done, total) / total) * 100,
+    }
   }
 
   function memorizeWord(item) {
@@ -2360,7 +2425,7 @@
     else if (p === 'match') stage = renderMatch(g)
     else if (LETTER_MODES.includes(p)) stage = renderLetters(g, p)
     else stage = renderComplete(g)
-    app.innerHTML = `<div class="wrap">${renderHead(g)}${stage}</div>`
+    app.innerHTML = `${focusBar({ ...learnProgress(), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="wrap focus-wrap">${learnContext(g)}${stage}</div>`
     // No automatic focus in letter modes: on a phone that opens the IME and
     // covers the letter keyboard. The active blank is marked by CSS instead.
     autoSpeak()
@@ -2380,6 +2445,10 @@
 
   function render() {
     const view = ui.view
+    // Entering practice starts at the top of the new single-page view. Without
+    // this, a scroll position left in 我的 (or a long result page) carries over
+    // and hides the group line under the sticky focus bar on phones.
+    const wasFocus = document.body.classList.contains('shell-focus')
     if (view === 'today') renderToday()
     else if (view === 'games') renderGames()
     else if (view === 'gameplay') renderGameplay()
@@ -2390,7 +2459,9 @@
     else if (view === 'me') renderMe()
     else renderLearn()
     SHELL?.setActive(TAB_OF_VIEW[view] ?? 'today')
-    SHELL?.setMode(FOCUS_VIEWS.includes(view) ? 'focus' : 'browse')
+    const focus = FOCUS_VIEWS.includes(view)
+    SHELL?.setMode(focus ? 'focus' : 'browse')
+    if (focus && !wasFocus) window.scrollTo(0, 0)
   }
 
   /** Leave the current view for a tab. A practice round is paused, never
@@ -2580,6 +2651,17 @@
       }
       case 'discard': state.session = null; state.paused = false; persist(); render(); toast(t('toast.discarded')); break
       case 'pause': goHome(t('toast.paused')); break
+      case 'focus-close':
+        // The ✕ in the focus bar never discards anything: a practice session
+        // is parked for the resume banner, a game simply ends.
+        if (ui.view === 'gameplay') exitGame(t('game.exit'))
+        else goHome(t('toast.paused'))
+        break
+      case 'focus-bgm':
+        sfx('tap')
+        SHELL?.cycleBgm?.()
+        render()
+        break
       case 'mem-prev': {
         const r = session?.round
         if (r && r.index > 0) { r.index--; persist(); render() }
@@ -2663,6 +2745,17 @@
     if (e.target?.dataset?.slot !== undefined) lastSlot = Number(e.target.dataset.slot)
   })
   app.addEventListener('input', (e) => {
+    // Background-music volume: apply live while dragging, never re-render
+    // (a re-render would replace the very input being dragged).
+    if (e.target?.id === 'bgm-vol') {
+      const n = FI.sanitizeVolume(e.target.value)
+      state.preferences.bgmVolume = n
+      FI.Bgm?.setVolume(n)
+      e.target.setAttribute('aria-valuetext', `${n}%`)
+      const out = document.getElementById('bgm-vol-out')
+      if (out) out.textContent = `${n}%`
+      return
+    }
     // Codex search: refresh the grid only, never the input the learner is
     // typing into (a re-render mid-composition breaks phone IMEs).
     if (e.target?.id === 'codex-q') {
@@ -2689,6 +2782,11 @@
     if (e.target.id === 'import-file' && e.target.files?.[0]) {
       handleImportFile(e.target.files[0]).catch(() => toast(t('toast.fileRead')))
       e.target.value = ''
+      return
+    }
+    // The slider only writes to the save file once the thumb is released.
+    if (e.target.id === 'bgm-vol') {
+      setPref('bgmVolume', FI.sanitizeVolume(e.target.value))
       return
     }
     // A <select> fires change, not click, so the topic picker is wired here.
@@ -2719,6 +2817,15 @@
     applyPrefs(); persist(); closeModal(); render()
     toast(t(act === 'merge' ? 'toast.merged' : 'toast.overwritten'))
   })
+  // Any click dismisses the encouragement card early. The wrapper ignores the
+  // pointer, so this listener never swallows a click meant for the page; the
+  // short guard keeps the click that finished the stage from closing the card
+  // it just opened.
+  document.addEventListener('click', () => {
+    if (!celebrateRoot.firstChild) return
+    if (Date.now() - celebrateShownAt < 150) return
+    dismissCelebration()
+  }, true)
   document.addEventListener('keydown', (e) => {
     if (ui.modal) { if (e.key === 'Escape') closeModal(); return }
     // Codex detail: ← / → walk the current list, Esc goes back to where the

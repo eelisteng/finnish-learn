@@ -473,5 +473,10 @@
     closeAbout,
     isAboutOpen() { return Boolean(els?.modalRoot.firstChild) },
     searchWords,
+    /** The focus bar (practice / games) reuses the exact same track cycle as
+        the top-bar music icon, so one behaviour covers both places. */
+    cycleBgm,
+    bgmTitle: () => t('shell.bgm.title', { name: pref().bgm ? trackName(pref().bgmTrack) : t('shell.bgm.muted') }),
+    isBgmOn: () => pref().bgm === true,
   }
 })()

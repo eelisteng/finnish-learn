@@ -138,6 +138,14 @@
       await wait(TICK)
     }
     ok('round: encouragement overlay appears', $('.celebrate.round') !== null)
+    const cardBox = $('.celebrate')?.getBoundingClientRect()
+    ok('round: the encouragement card sits in the middle of the screen',
+      Boolean(cardBox) &&
+      Math.abs(cardBox.left + cardBox.width / 2 - innerWidth / 2) <= 2 &&
+      Math.abs(cardBox.top + cardBox.height / 2 - innerHeight / 2) <= 2,
+      cardBox ? `cx=${Math.round(cardBox.left + cardBox.width / 2)} cy=${Math.round(cardBox.top + cardBox.height / 2)} vw=${innerWidth} vh=${innerHeight}` : 'no card')
+    ok('round: the overlay never blocks the page underneath',
+      Boolean($('.celebrate-wrap')) && getComputedStyle($('.celebrate-wrap')).pointerEvents === 'none')
     return { green, red, textFeedback }
   }
   async function driveLetters(count, targetFn, opts = {}) {
@@ -316,6 +324,10 @@
       $('[data-act="me-toggle"][data-key="bgm"]')?.getAttribute('aria-checked') === 'false')
     ok('me: five ambient tracks, each with a preview',
       $$('[data-act="me-bgm-track"]').length === 5 && $$('[data-act="me-bgm-preview"]').length === 5)
+    ok('me: the music card has a volume slider that defaults to 100%',
+      Boolean($('#bgm-vol')) && $('#bgm-vol').value === '100' && $('#bgm-vol-out')?.textContent === '100%')
+    ok('me: the volume slider is a 0-100 range', $('#bgm-vol')?.type === 'range' &&
+      $('#bgm-vol')?.min === '0' && $('#bgm-vol')?.max === '100')
     ok('me: the six practice modes are chips', $$('[data-act="me-mode"]').length === 6)
     ok('me: the tour can be replayed', Boolean($('[data-act="me-tour"]')))
     ok('me: export, import and clear live here', Boolean($('[data-act="me-export"]')) &&
@@ -366,6 +378,23 @@
     click('[data-act="me-bgm-track"][data-track="lake"]')
     ok('music: the chosen track is persisted', window.FI.Store.load().preferences.bgmTrack === 'lake' &&
       $('[data-act="me-bgm-track"][data-track="lake"]')?.getAttribute('aria-pressed') === 'true')
+    /* volume slider: live while dragging, written to the save file on release */
+    const vol = $('#bgm-vol')
+    vol.value = '35'
+    vol.dispatchEvent(new Event('input', { bubbles: true }))
+    ok('volume: dragging applies at once and does not re-render the page',
+      $('#bgm-vol-out')?.textContent === '35%' && window.FI.Bgm.getVolume() === 35 &&
+      window.FI.Store.load().preferences.bgmVolume === 100 && document.querySelector('#bgm-vol') === vol)
+    vol.dispatchEvent(new Event('change', { bubbles: true }))
+    ok('volume: releasing the slider saves it', window.FI.Store.load().preferences.bgmVolume === 35)
+    ok('volume: the preference layer clamps to 0-100',
+      window.FI.sanitizeVolume(999) === 100 && window.FI.sanitizeVolume(-3) === 0 &&
+      window.FI.sanitizeVolume('abc') === 100 && window.FI.sanitizeVolume(42.4) === 42)
+    vol.value = '100'
+    vol.dispatchEvent(new Event('input', { bubbles: true }))
+    vol.dispatchEvent(new Event('change', { bubbles: true }))
+    ok('volume: back at 100%', window.FI.Store.load().preferences.bgmVolume === 100 &&
+      window.FI.Bgm.getVolume() === 100)
     click('[data-act="me-toggle"][data-key="bgm"]')
     ok('music: the switch turns the preference on', window.FI.Store.load().preferences.bgm === true)
     ok('music: the audio engine is running or unavailable',
@@ -513,10 +542,20 @@
     ok('memorize: example zh + en gloss', $('.example .zh')?.textContent.length > 0 && $('.example .en')?.textContent.length > 0)
     ok('memorize: pos badge', $('.badges')?.textContent.includes('名词'))
     ok('memorize: case table collapsed by default', $('.cases') !== null && $('details.more').open === false)
-    ok('learn head: full stage strip collapsed into one step pill',
-      $$('.learn-head .step').length === 0 &&
-      $('.learn-head .step-mini')?.textContent.trim() === '流程 1 / 7' &&
-      $('.learn-head .step-mini')?.title.includes('背词 → 选词'))
+    ok('learn head: the shell is gone and the focus bar is the only chrome',
+      document.body.classList.contains('shell-focus') &&
+      getComputedStyle(document.getElementById('shell-top')).display === 'none' &&
+      getComputedStyle(document.getElementById('shell-tabs')).display === 'none' &&
+      Boolean($('.focus-bar [data-act="focus-close"]')) &&
+      Boolean($('.focus-bar .focus-progress')) &&
+      Boolean($('.focus-bar [data-act="focus-bgm"]')) &&
+      $('.focus-count')?.textContent.trim() === '1/7')
+    ok('focus bar: the old header card is gone', $('.learn-head') === null)
+    ok('focus bar: the group is still named above the stage',
+      $('.focus-ctx')?.textContent.includes('A1-W-01'))
+    ok('focus bar: the overall progress starts inside step one',
+      Number($('.focus-progress')?.getAttribute('aria-valuenow')) > 0 &&
+      Number($('.focus-progress')?.getAttribute('aria-valuenow')) < 20)
 
     const ttsBeforeCard2 = window.__ttsCalls.length
     const clipsBeforeCard2 = window.__audioCalls.length
@@ -564,7 +603,7 @@
     const retryScope = window.FI.Store.load().session.round.scopeIds
     const retryWrong = window.FI.Store.load().session.lastWrongIds
     ok('retry stays inside the same mode (choice)', headIs('选词模式') && $('.stage-head .pill')?.textContent.includes('1 / 2'))
-    ok('retry marked as targeted round', $('.learn-head')?.textContent.includes('只练错词'))
+    ok('retry marked as targeted round', $('.focus-ctx')?.textContent.includes('只练错词'))
     // A single error is padded with one more item from the same group, so the
     // learner never "corrects" a lone word and calls it a round.
     ok('retry: one wrong answer is padded to two items',
@@ -814,7 +853,7 @@
     click('[data-act="start-group"][data-id="A1-W-02"]')
     ok('zh-only: memorize shows Chinese but no English', $('.gloss-box .zh') !== null && $('.gloss-box .en') === null)
     ok('zh-only: example gloss shows Chinese but no English', $('.example .zh') !== null && $('.example .en') === null)
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
     setPref('meaningLang', 'en')
     click('[data-act="start-group"][data-id="A1-W-02"]')
@@ -823,7 +862,7 @@
     for (let i = 0; i < 5; i++) { click('[data-act="mem-next"]'); if (i < 4) await wait(TICK / 2) }
     await wait(TICK)
     ok('en-only: choice prompt also shows English only', headIs('选词模式') && $('.quiz-prompt .en.solo') !== null && $('.quiz-prompt .zh') === null)
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
     setPref('meaningLang', 'both')
     ok('meaning language restored', window.FI.Store.load().preferences.meaningLang === 'both')
@@ -831,13 +870,36 @@
     /* ── pause / resume of a mid-pipeline session ───────────── */
     click('[data-act="start-group"][data-id="A1-W-02"]')
     click('[data-act="mem-next"]')
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     ok('pause: resume banner shown', $('.resume')?.textContent.includes('背词模式'))
     click('[data-act="resume"]')
     ok('resume: back in memorize at card 2', headIs('背词模式') && $('.stage-head .pill')?.textContent.includes('2 / 5'))
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
     ok('discard: resume banner gone', $('.resume') === null)
+
+    /* ── the focus bar's music icon cycles like the top-bar one ─ */
+    click('[data-act="start-group"][data-id="A1-W-02"]')
+    click('[data-act="focus-bgm"]')
+    ok('focus bar: the first tap starts the music on the first track',
+      window.FI.Store.load().preferences.bgm === true &&
+      window.FI.Store.load().preferences.bgmTrack === window.FI.BGM_CYCLE[0],
+      `track=${window.FI.Store.load().preferences.bgmTrack}`)
+    click('[data-act="focus-bgm"]')
+    ok('focus bar: the next tap moves to the second track',
+      window.FI.Store.load().preferences.bgm === true &&
+      window.FI.Store.load().preferences.bgmTrack === window.FI.BGM_CYCLE[1])
+    ok('focus bar: the icon shows that music is playing',
+      $('.focus-bar [data-act="focus-bgm"]')?.classList.contains('on'))
+    for (let i = 0; i < 6 && window.FI.Store.load().preferences.bgm; i++) click('[data-act="focus-bgm"]')
+    ok('focus bar: cycling ends in silence',
+      window.FI.Store.load().preferences.bgm === false &&
+      !$('.focus-bar [data-act="focus-bgm"]')?.classList.contains('on'))
+    click('[data-act="focus-close"]')
+    click('[data-act="discard"]')
+    tab('me')
+    click('[data-act="me-bgm-track"][data-track="lake"]')
+    tab('today')
 
     /* ── interface language switching (zh ⇄ en) ─────────────── */
     setPref('uiLang', 'en')
@@ -860,20 +922,20 @@
     ok('uiLang: meanings are still controlled by meaningLang',
       $('.gloss-box .zh') !== null && $('.gloss-box .en') !== null)
     ok('uiLang: case names are English', $('details.more')?.textContent.includes('Nominative'))
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
     setPref('uiLang', 'zh')
     ok('uiLang: switching back returns the tabs to Chinese',
       window.FI.Store.load().preferences.uiLang === 'zh' &&
       $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === '今日,图鉴,短文,游戏,我的')
     click('[data-act="start-group"][data-id="A1-W-01"]')
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length
     click('[data-act="resume"]')
     ok('audio: resuming a paused card auto-reads once again',
       window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 1,
       `plays=${window.__audioCalls.length + window.__ttsCalls.length - playsBeforeResume}`)
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
 
     /* ── fixed mode order, shuffled items in real sessions ──── */
@@ -895,7 +957,7 @@
       if (s.pipeline.join(',') !== FIXED_PIPELINE ||
           [...s.round.scopeIds].sort().join(',') !== expectedItems) shapeOk = false
       if ($('.lemma')?.textContent.trim() !== wordById(s.round.scopeIds[0]).lemma) cardOk = false
-      click('[data-act="pause"]')
+      click('[data-act="focus-close"]')
       click('[data-act="discard"]')
     }
     ok('flow: every group uses the same fixed difficulty pipeline', shapeOk)
@@ -910,7 +972,7 @@
     const pipeline0 = s0.pipeline.join(',')
     const order0 = s0.round.scopeIds.join(',')
     ok('flow: the first practice stage is choice, not a random mode', s0.pipeline[1] === 'choice')
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="resume"]')
     const s1 = window.FI.Store.load().session
     ok('flow: pause/resume keeps the same mode + item order',
@@ -918,7 +980,7 @@
     for (let i = 0; i < 5; i++) { click('[data-act="mem-next"]'); if (i < 4) await wait(TICK / 2) }
     await wait(TICK)
     ok('flow: memorize is followed by 选词', headIs(window.FI.modeShort('choice')))
-    click('[data-act="pause"]')
+    click('[data-act="focus-close"]')
     click('[data-act="discard"]')
 
     /* ── one whole group, always in the fixed order ──────────── */
@@ -954,7 +1016,7 @@
     ok('flow: the group still completes with six scores',
       headIs('本组完成') && $$('.complete-grid div').length >= 7)
     if ($('[data-act="complete-pause"]')) click('[data-act="complete-pause"]')
-    else { click('[data-act="pause"]'); click('[data-act="discard"]') }
+    else { click('[data-act="focus-close"]'); click('[data-act="discard"]') }
 
     /* ── workbook rows are renderable by memorizeWord() ───────── */
     const importedWords = window.FI_DATA.pack.words.filter((w) => w.id.startsWith('xw-'))

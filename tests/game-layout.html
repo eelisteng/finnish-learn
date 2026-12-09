@@ -62,6 +62,7 @@ window.Audio = class {
   const checks = []
   const ok = (name, cond, detail = '') => checks.push({ name, pass: Boolean(cond), detail: String(detail) })
   const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom } }
+  const css = (el, prop) => (el ? getComputedStyle(el)[prop] : '')
   const inView = (el) => { const b = box(el); return b.w > 0 && b.h > 0 && b.l >= -1 && b.r <= window.innerWidth + 1 && b.t >= -1 }
   const sameW = (els) => els.length > 1 && els.every((e) => Math.abs(box(e).w - box(els[0]).w) < 1)
   const lines = (el) => box(el).h / (parseFloat(getComputedStyle(el).lineHeight) || 20)
@@ -125,7 +126,11 @@ window.Audio = class {
   ok(`${MODE}: game stage is painted`, Boolean($('.game-stage')))
   ok(`${MODE}: no horizontal overflow`, document.documentElement.scrollWidth <= window.innerWidth + 1,
     `scroll=${document.documentElement.scrollWidth} inner=${window.innerWidth}`)
-  ok(`${MODE}: exit control is visible`, Boolean($('[data-act="game-exit"]')))
+  ok(`${MODE}: exit control is visible`, Boolean($('.focus-bar [data-act="focus-close"]')))
+  ok(`${MODE}: the shell is hidden in focus mode`,
+    css(document.getElementById('shell-top'), 'display') === 'none')
+  ok(`${MODE}: the focus bar shows a round counter`, /^\d+\/\d+$/.test($('.focus-count')?.textContent.trim() ?? ''),
+    $('.focus-count')?.textContent)
 
   if (spec.game === 'memory') {
     const cards = $$('.memory-grid .mcard')

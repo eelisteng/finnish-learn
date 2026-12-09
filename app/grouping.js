@@ -149,6 +149,15 @@
   FI.bgmDesc = function (id, lang) {
     return (lang === 'en' ? FI.BGM_I18N?.en?.[id]?.desc : null) ?? FI.bgmTrack(id).desc
   }
+  /* The learner's volume slider, 0-100. 100 keeps the level the recipes were
+     tuned at, so an older save that has never seen the slider sounds exactly
+     as before. The slider only ever attenuates. */
+  FI.DEFAULT_BGM_VOLUME = 100
+  FI.sanitizeVolume = function (v) {
+    const n = Number(v)
+    if (!Number.isFinite(n)) return FI.DEFAULT_BGM_VOLUME
+    return Math.max(0, Math.min(100, Math.round(n)))
+  }
 
   /* ── display preferences ──────────────────────────────────── */
   FI.MEANING_LANGS = ['both', 'zh', 'en']
@@ -177,6 +186,7 @@
       theme: FI.THEME_OPTIONS.includes(p.theme) ? p.theme : 'light',
       bgm: p.bgm === true,
       bgmTrack: FI.bgmTrackId(p.bgmTrack),
+      bgmVolume: FI.sanitizeVolume(p.bgmVolume),
       // Opt-out switches: anything that is not explicitly false counts as on,
       // so an older save (or an imported file) gains the new defaults.
       autoplay: p.autoplay !== false,

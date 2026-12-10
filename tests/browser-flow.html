@@ -38,6 +38,7 @@
   }
 </script>
 <script src="../app/data.js"></script>
+<script src="../app/card-thumbs.js"></script>
 <script src="../app/grouping.js"></script>
 <script src="../app/i18n.js"></script>
 <script src="../app/icons.js"></script>
@@ -46,6 +47,7 @@
 <script src="../app/bgm.js"></script>
 <script src="../app/sfx.js"></script>
 <script src="../app/shell.js"></script>
+<script src="../app/share-card.js"></script>
 <script src="../app/main.js"></script>
 <script>
 (async function () {
@@ -144,8 +146,11 @@
       Math.abs(cardBox.left + cardBox.width / 2 - innerWidth / 2) <= 2 &&
       Math.abs(cardBox.top + cardBox.height / 2 - innerHeight / 2) <= 2,
       cardBox ? `cx=${Math.round(cardBox.left + cardBox.width / 2)} cy=${Math.round(cardBox.top + cardBox.height / 2)} vw=${innerWidth} vh=${innerHeight}` : 'no card')
-    ok('round: the overlay never blocks the page underneath',
-      Boolean($('.celebrate-wrap')) && getComputedStyle($('.celebrate-wrap')).pointerEvents === 'none')
+    const veil = $('.celebrate-wrap')
+    ok('round: a dimming scrim blocks the page underneath',
+      Boolean(veil) && getComputedStyle(veil).pointerEvents === 'auto' &&
+      getComputedStyle(veil).backgroundColor !== 'rgba(0, 0, 0, 0)',
+      veil ? `${getComputedStyle(veil).pointerEvents} / ${getComputedStyle(veil).backgroundColor}` : 'no scrim')
     return { green, red, textFeedback }
   }
   async function driveLetters(count, targetFn, opts = {}) {
@@ -616,6 +621,9 @@
     ok('choice retry: perfect hides retry button', $('.score-txt h4')?.textContent.includes('2 / 2') && !$('[data-act="result-retry"]'))
     ok('encouragement: a perfect round shows three stars', $('.celebrate')?.classList.contains('tier-perfect') &&
       $$('.celebrate .celebrate-stars .star').length === 3)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    ok('round: Esc removes both card and scrim',
+      $('.celebrate') === null && $('.celebrate-wrap') === null)
     click('[data-act="result-continue"]')
 
     /* ── ③ listen: four picture+meaning cards, no Finnish word ── */
@@ -1015,6 +1023,26 @@
       `walked ${walked.join(',')} / expected ${fixedModes.join(',')}`)
     ok('flow: the group still completes with six scores',
       headIs('本组完成') && $$('.complete-grid div').length >= 7)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    ok('share: 980 illustration thumbnails are embedded for offline cards',
+      Object.keys(window.FI_CARD_THUMBS || {}).length === 980)
+    ok('share: the complete page offers a share-card button',
+      Boolean($('[data-act="share-card"]')) && $('.complete-grid') !== null)
+    click('[data-act="share-card"]')
+    for (let i = 0; i < 100; i++) {
+      const img = $('.share-preview img')
+      if (img?.complete && img.naturalWidth > 0) break
+      await wait(TICK)
+    }
+    const preview = $('.share-preview img')
+    ok('share: preview renders a 1080x1440 PNG data URL',
+      preview?.src.startsWith('data:image/png;base64,') &&
+      preview.naturalWidth === 1080 && preview.naturalHeight === 1440,
+      preview ? `${preview.naturalWidth}x${preview.naturalHeight}` : 'no preview')
+    ok('share: the preview has a download button', Boolean($('[data-modal="share-download"]')))
+    ok('share: filename follows group and date',
+      /^finnish-learn-A1-W-01-\d{4}-\d{2}-\d{2}\.png$/.test(window.FI.ShareCard.fileName({ groupId: 'A1-W-01', date: '2026-12-10' })))
+    click('[data-modal="cancel"]')
     if ($('[data-act="complete-pause"]')) click('[data-act="complete-pause"]')
     else { click('[data-act="focus-close"]'); click('[data-act="discard"]') }
 

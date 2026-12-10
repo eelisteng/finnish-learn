@@ -138,15 +138,19 @@
     if (result.percent >= 60) return 'near'
     return 'retry'
   }
-  /** Non-blocking encouragement after each stage: a card in the middle of the
-      screen. It never blocks the page — the wrapper ignores the pointer, so
-      the result screen underneath stays clickable — and it leaves by itself
-      after a couple of seconds. Any click dismisses it early. */
+  /** Encouragement after each stage: a centred card over a dimming scrim.
+      The scrim briefly takes over pointer input so attention stays on the
+      card; auto-dismiss, a tap or Esc all fade both out together. */
   let celebrateShownAt = 0
   function dismissCelebration() {
+    if (!celebrateRoot.firstChild) return
     clearTimeout(celebrateTimer)
     celebrateTimer = null
-    celebrateRoot.innerHTML = ''
+    if (FAST) { celebrateRoot.innerHTML = ''; return }
+    const wrap = celebrateRoot.firstElementChild
+    if (wrap?.classList?.contains('leaving')) return
+    wrap?.classList.add('leaving')
+    celebrateTimer = setTimeout(() => { celebrateRoot.innerHTML = '' }, 170)
   }
   function showCelebration(kind, data = {}) {
     const s = FI.Streak.streakStats(state)
@@ -2393,6 +2397,77 @@
     </div>`
   }
 
+  /* ── completed-group share card ─────────────────────────────── */
+  let sharePreviewUrl = null
+  let sharePreviewName = ''
+
+  function shareAccuracy() {
+    const scores = Object.values(session.results ?? {})
+      .map((r) => Number(r?.percent))
+      .filter((n) => Number.isFinite(n))
+    if (!scores.length) return null
+    return scores.reduce((sum, n) => sum + n, 0) / scores.length
+  }
+
+  async function openSharePreview() {
+    if (!FI.ShareCard?.available) { toast(t('share.failed')); return }
+    const g = currentGroup(session)
+    const streak = FI.Streak.streakStats(state)
+    const items = (session.itemIds ?? []).map((id) => {
+      const item = source(session.kind).get(id)
+      if (!item) return null
+      const meaning = FI.itemMeaning(item, session.kind)
+      return {
+        id,
+        label: FI.itemLabel(item, session.kind),
+        meaning: `${meaning.zh} · ${meaning.en}`,
+        imageSrc: window.FI_CARD_THUMBS?.[id] ?? null,
+      }
+    }).filter(Boolean)
+    const data = {
+      groupId: session.groupId,
+      level: session.level,
+      kind: session.kind,
+      kindLabel: groupKindName(session.kind),
+      title: g ? groupTitle(g) : t('share.groupFallback'),
+      date: today(),
+      items,
+      accuracy: shareAccuracy(),
+      streak: streak.current,
+      totalDays: streak.total,
+    }
+    showModal(`<div class="share-preview"><h3>${th('share.title')}</h3><p class="tip">${th('share.generating')}</p></div>`)
+    try {
+      const built = await FI.ShareCard.build(data, (key, vars) => t(key, vars))
+      if (!built?.dataUrl) throw new Error('share canvas unavailable')
+      sharePreviewUrl = built.dataUrl
+      sharePreviewName = FI.ShareCard.fileName(data)
+      modalRoot.innerHTML = `<div class="modal-mask"><div class="modal">
+        <h3>${th('share.title')}</h3>
+        <div class="share-preview"><img src="${sharePreviewUrl}" alt="${esc(t('share.previewAlt'))}"></div>
+        <div class="actions">
+          <button class="btn primary" data-modal="share-download">${FI.icon('download')}${th('share.download')}</button>
+          <button class="btn ghost" data-modal="cancel">${th('common.cancel')}</button>
+        </div>
+      </div></div>`
+    } catch {
+      sharePreviewUrl = null
+      modalRoot.innerHTML = `<div class="modal-mask"><div class="modal">
+        <h3>${th('share.title')}</h3><p class="tip">${th('share.failed')}</p>
+        <div class="actions"><button class="btn primary" data-modal="cancel">${th('common.ok')}</button></div>
+      </div></div>`
+    }
+  }
+
+  function downloadShareCard() {
+    if (!sharePreviewUrl) return
+    const a = document.createElement('a')
+    a.href = sharePreviewUrl
+    a.download = sharePreviewName
+    document.body.appendChild(a); a.click(); a.remove()
+    toast(t('share.saved'))
+  }
+
   function renderComplete(g) {
     const next = FI.nextGroupId(groupIndex, g.id)
     const results = session.results ?? {}
@@ -2407,6 +2482,7 @@
         : th('complete.tip', { id: g.id, title: groupTitle(g) })}</p>
       <div class="actions">
         ${next ? `<button class="btn primary" data-act="complete-next" data-id="${esc(next)}">${th('complete.next', { id: next })}</button>` : `<button class="btn primary" data-act="complete-pause">${th('complete.last')}</button>`}
+        ${session.review ? '' : `<button class="btn ghost" data-act="share-card">${FI.icon('download')}${th('complete.share')}</button>`}
         <button class="btn ghost" data-act="complete-pause">${th('common.pause')}</button>
       </div>
     </div>`
@@ -2504,6 +2580,8 @@
     modalRoot.innerHTML = ''
     ui.modal = false
     pendingImport = null
+    sharePreviewUrl = null
+    sharePreviewName = ''
   }
   async function handleImportFile(file) {
     const text = await file.text()
@@ -2679,6 +2757,7 @@
       case 'result-retry': retryRound(); break
       case 'complete-next': startGroup(el.dataset.id); break
       case 'complete-pause': goHome(t('toast.completePause')); break
+      case 'share-card': openSharePreview(); break
       /* ── 我的 tab ── */
       case 'me-pref': {
         setPref(el.dataset.key, el.dataset.value)
@@ -2801,6 +2880,7 @@
     if (!el) return
     const act = el.dataset.modal
     if (act === 'cancel') { closeModal(); return }
+    if (act === 'share-download') { downloadShareCard(); return }
     if (act === 'clear-yes') {
       // A full reset also drops the intro flags, so the next visit starts
       // from the splash and the tour again, exactly like a first run.
@@ -2817,10 +2897,9 @@
     applyPrefs(); persist(); closeModal(); render()
     toast(t(act === 'merge' ? 'toast.merged' : 'toast.overwritten'))
   })
-  // Any click dismisses the encouragement card early. The wrapper ignores the
-  // pointer, so this listener never swallows a click meant for the page; the
-  // short guard keeps the click that finished the stage from closing the card
-  // it just opened.
+  // The dimming scrim takes pointer input while encouragement is up, so any
+  // click lands on the card/wrapper and closes it early. The short guard keeps
+  // the click that finished the stage from closing the card it just opened.
   document.addEventListener('click', () => {
     if (!celebrateRoot.firstChild) return
     if (Date.now() - celebrateShownAt < 150) return
@@ -2828,6 +2907,7 @@
   }, true)
   document.addEventListener('keydown', (e) => {
     if (ui.modal) { if (e.key === 'Escape') closeModal(); return }
+    if (celebrateRoot.firstChild && e.key === 'Escape') { dismissCelebration(); return }
     // Codex detail: ← / → walk the current list, Esc goes back to where the
     // entry was opened from.
     if (ui.view === 'codexDetail') {

@@ -410,11 +410,12 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .streak-dot{width:18px;height:18px;border-radius:5px;background:var(--line-soft);border:1px solid var(--line)}
 .streak-dot.on{background:var(--amber-soft);border-color:var(--amber)}
 
-/* Encouragement after each stage: a card in the middle of the screen. The
-   wrapper covers the viewport but ignores the pointer, so the result screen
-   underneath stays fully clickable; only the card itself takes clicks (to
-   dismiss it early). */
-.celebrate-wrap{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;pointer-events:none}
+/* Encouragement after each stage: a centred card over a brief dimming scrim.
+   The scrim takes pointer input while it is up, so a tap closes the card
+   instead of reaching the result page underneath. */
+.celebrate-wrap{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;background:rgba(10,18,28,.52);pointer-events:auto;animation:fi-scrim-in .18s ease both}
+.celebrate-wrap.leaving{animation:fi-scrim-out .15s ease both}
+.celebrate-wrap.leaving .celebrate{animation:fi-celebrate-out .15s ease both}
 .celebrate{position:relative;overflow:hidden;pointer-events:auto;width:min(88vw,260px);padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);text-align:center;animation:fi-celebrate .32s ease both}
 .celebrate.group{width:min(90vw,290px);padding:24px}
 .celebrate h4{margin:8px 0 4px;font-size:17px;font-weight:650;color:var(--text)}
@@ -455,17 +456,23 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .celebrate-confetti i:nth-child(11){left:88%;animation-delay:.07s}
 .celebrate-confetti i:nth-child(12){left:94%;animation-delay:.14s}
 @keyframes fi-celebrate{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+@keyframes fi-celebrate-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
+@keyframes fi-scrim-in{0%{opacity:0}100%{opacity:1}}
+@keyframes fi-scrim-out{0%{opacity:1}100%{opacity:0}}
 @keyframes fi-star-pop{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 @keyframes fi-confetti{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(170px) rotate(320deg)}}
 .celebrate-stars .star{animation:fi-star-pop .45s ease both}
 .celebrate-stars .star:nth-child(2){animation-delay:.09s}
 .celebrate-stars .star:nth-child(3){animation-delay:.18s}
 @media(prefers-reduced-motion:reduce){
-  .celebrate,.celebrate-stars .star,.celebrate-confetti i{animation:none;opacity:1}
+  .celebrate,.celebrate-stars .star,.celebrate-confetti i,.celebrate-wrap,.celebrate-wrap.leaving,.celebrate-wrap.leaving .celebrate{animation:none;opacity:1}
   .celebrate-confetti{display:none}
 }
 .modal-mask{position:fixed;inset:0;background:rgba(18,30,42,.55);display:grid;place-items:center;padding:18px;z-index:60}
 .modal{background:var(--surface);border-radius:14px;padding:18px 20px;max-width:520px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.share-preview{text-align:center}
+.share-preview img{display:block;width:100%;max-width:360px;max-height:62vh;object-fit:contain;margin:12px auto;border:1px solid var(--line);border-radius:12px}
+.share-preview .actions{justify-content:center;flex-wrap:wrap}
 .modal h3{font-size:16px;font-weight:600;margin:0 0 6px}
 .modal p{font-size:13px;color:var(--muted);margin:0 0 9px}
 .diff{background:var(--bg);border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.9;margin-bottom:14px}

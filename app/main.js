@@ -1368,7 +1368,7 @@
       const round = s.game === 'memory' ? '' : th('game.round', { pos: s.index + 1, total: gameTotal(s) })
       stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}</div>`
     }
-    app.innerHTML = `${focusBar({ ...gameProgress(s), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="wrap focus-wrap">${stage}</div>`
+    app.innerHTML = `${focusBar({ ...gameProgress(s), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="focus-wrap"><div class="focus-col">${stage}</div></div>`
   }
 
   /* ── mistake book ───────────────────────────────────────────
@@ -2489,7 +2489,7 @@
     else if (p === 'match') stage = renderMatch(g)
     else if (LETTER_MODES.includes(p)) stage = renderLetters(g, p)
     else stage = renderComplete(g)
-    app.innerHTML = `${focusBar({ ...learnProgress(), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="wrap focus-wrap">${learnContext(g)}${stage}</div>`
+    app.innerHTML = `${focusBar({ ...learnProgress(), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="focus-wrap"><div class="focus-col">${learnContext(g)}${stage}</div></div>`
     // No automatic focus in letter modes: on a phone that opens the IME and
     // covers the letter keyboard. The active blank is marked by CSS instead.
     autoSpeak()

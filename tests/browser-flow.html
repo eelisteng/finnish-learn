@@ -565,10 +565,17 @@
       Boolean($('.focus-bar [data-act="focus-bgm"]')) &&
       $('.focus-count')?.textContent.trim() === '1/7')
     ok('focus bar: the old header card is gone', $('.learn-head') === null)
-    ok('focus bar: bar and stage share the same 1040px edges on desktop',
-      getComputedStyle(document.documentElement).getPropertyValue('--focus-width').trim() === '1040px' &&
-      Math.abs($('.focus-bar').getBoundingClientRect().left - $('.stage').getBoundingClientRect().left) < 1 &&
-      Math.abs($('.focus-bar').getBoundingClientRect().right - $('.stage').getBoundingClientRect().right) < 1)
+    const focusWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--focus-width'))
+    const focusBarBox = $('.focus-bar').getBoundingClientRect()
+    const focusStageBox = $('.stage').getBoundingClientRect()
+    const focusCloseBox = $('.focus-bar [data-act="focus-close"]').getBoundingClientRect()
+    const focusPad = innerWidth <= 640 ? 12 : 24
+    ok('focus bar: full-width canvas, stage on the 1040px column, controls aligned',
+      focusWidth === 1040 &&
+      Math.abs(focusBarBox.left) < 1 && Math.abs(focusBarBox.width - innerWidth) < 1 &&
+      Math.abs(focusStageBox.width - Math.min(focusWidth, innerWidth)) < 1 &&
+      Math.abs((focusStageBox.left + focusPad) - focusCloseBox.left) < 1,
+      `bar=${Math.round(focusBarBox.left)}/${Math.round(focusBarBox.width)} stage=${Math.round(focusStageBox.left)}/${Math.round(focusStageBox.width)} close=${Math.round(focusCloseBox.left)} want=${Math.round(focusStageBox.left + focusPad)}`)
     ok('focus bar: the group is still named above the stage',
       $('.focus-ctx')?.textContent.includes('A1-W-01'))
     ok('focus bar: the overall progress starts inside step one',

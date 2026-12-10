@@ -59,7 +59,7 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid rgba(24,95,165,.35);outline-offset:2px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.wrap{max-width:960px;margin:0 auto;padding:22px 18px 64px}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 18px 64px}
 
 /* ── top bar ───────────────────────────────────────────────── */
 .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -126,7 +126,9 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(24,95,165,.35);o
 .pbar{height:4px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
 
-.stage{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+/* Focus content has no outer card: the bar and the stage share one canvas.
+   Internal question boxes still carry their own light surfaces for hierarchy. */
+.stage{background:transparent;border:0;border-radius:0;padding:24px;box-shadow:none}
 .stage-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .stage-head h3{font-size:16px;font-weight:600;margin:0;flex:1}
 .pill{font-size:11px;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--blue)}
@@ -218,8 +220,8 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .answer-row input.ok{border-color:var(--ok-line);background:var(--ok-bg)}
 .answer-row input.no{border-color:var(--no-line);background:var(--no-bg)}
 .hintbox{font-size:12px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 11px;margin-top:10px;min-height:34px}
-.stage.correct-flash{border-color:var(--ok-line);background:linear-gradient(180deg,var(--ok-bg),var(--surface) 42%)}
-.stage.wrong-flash{border-color:var(--no-line);background:linear-gradient(180deg,var(--no-bg),var(--surface) 42%)}
+.stage.correct-flash{background:linear-gradient(180deg,var(--ok-bg),transparent 42%)}
+.stage.wrong-flash{background:linear-gradient(180deg,var(--no-bg),transparent 42%)}
 
 /* result / complete */
 .score{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -603,7 +605,7 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   .bgm-track{flex-wrap:wrap}
   .bgm-track-main{flex:1 1 100%}
   .bgm-track .btn{margin-left:24px}
-  .stage{padding:14px}
+  .stage{padding:12px}
   /* Two columns on a phone: the search box and the topic picker get the full
      width, and the group tabs wrap instead of overflowing. */
   .codex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -617,15 +619,15 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 /* ══════════════════════════════════════════════════════════════
    App shell: sticky top bar, tabs, global search, intro, new tabs
    ══════════════════════════════════════════════════════════════ */
-:root{--shell-h:58px;--tabbar-h:62px;--focus-h:52px;--focus-width:1040px}
+:root{--shell-h:58px;--tabbar-h:62px;--focus-h:52px;--focus-width:1040px;--focus-canvas:color-mix(in srgb,var(--surface) 92%,var(--bg))}
 .ico{width:18px;height:18px;flex:0 0 auto;display:block}
 body{--shell-pad:0}
 
 /* ── top bar ───────────────────────────────────────────────── */
 .shell-top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);
   -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
-  border-bottom:1px solid var(--line)}
-.shell-inner{max-width:1120px;margin:0 auto;height:var(--shell-h);padding:0 18px;display:flex;align-items:center;gap:14px}
+  border-bottom:0}
+.shell-inner{max-width:var(--focus-width);margin:0 auto;height:var(--shell-h);padding:0 18px;display:flex;align-items:center;gap:14px}
 .shell-top .brand{display:flex;align-items:center;gap:9px;margin:0;padding:4px 6px 4px 0;border:0;background:none;border-radius:10px;text-align:left}
 .shell-top .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.04)}
 .brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;flex:0 0 auto;transition:transform .2s}
@@ -672,14 +674,15 @@ body{--shell-pad:0}
 /* Focus mode (practice + games): the whole shell disappears — top bar, tabs,
    search, bottom bar — and the focus bar becomes the only chrome. */
 body.shell-focus .shell-top,body.shell-focus .shell-tabbar{display:none}
+body.shell-focus{background:var(--focus-canvas)}
 
 /* ── focus bar (practice / games) ──────────────────────────── */
-/* The bar and the practice content share one width, so their edges line up
-   on desktop; on phones the max-width simply falls away. */
+/* The bar and the practice content sit on one continuous full-width canvas.
+   Their inner edges still line up on the shared 1040px content column. */
 .focus-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:var(--focus-h);
-  max-width:var(--focus-width);margin:0 auto;padding:0 24px;
-  background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
-  border:1px solid var(--line);border-top:0;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
+  width:100%;padding:0 max(24px,calc((100% - var(--focus-width)) * .5 + 24px));
+  background:var(--focus-canvas);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+  border:0;border-radius:0}
 .focus-btn{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;transition:.15s}
 .focus-btn:hover{color:var(--blue);border-color:var(--blue)}
 .focus-btn.on{color:var(--teal);border-color:var(--teal-line);background:var(--teal-soft)}
@@ -687,8 +690,9 @@ body.shell-focus .shell-top,body.shell-focus .shell-tabbar{display:none}
 .focus-progress{flex:1;min-width:0;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .focus-progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
 .focus-count{flex:0 0 auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
-.focus-wrap{max-width:var(--focus-width);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px))}
-.focus-ctx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--muted)}
+.focus-wrap{padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.focus-col{max-width:var(--focus-width);margin:0 auto}
+.focus-ctx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:0 24px;font-size:12px;color:var(--muted)}
 .focus-ctx b{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 
 /* ── generic page pieces ───────────────────────────────────── */
@@ -926,7 +930,8 @@ body.intro-open{overflow:hidden}
   body.shell-focus .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   .focus-bar{gap:10px;padding:0 12px}
   .focus-btn{width:38px;height:38px}
-  .focus-wrap{padding:14px 12px calc(28px + env(safe-area-inset-bottom,0px))}
+  .focus-wrap{padding:14px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+  .focus-ctx{padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){
   .intro,.splash-body,.splash-aurora i,.splash-tap,.splash-scene{animation:none}

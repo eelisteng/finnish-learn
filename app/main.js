@@ -266,8 +266,8 @@
   function persist() {
     // The start level is a preference and is only ever changed from the Me tab
     // or the intro; browsing another level in the list must not touch it.
-    // While learning, keep the paused session untouched so the resume banner
-    // survives level switches, imports and exports.
+    // While learning, keep the paused session untouched so Today's Continue
+    // button survives level switches, imports and exports.
     if (ui.view === 'learn') state.session = session && session.phase !== 'complete' ? session : null
     FI.Store.save(state)
   }
@@ -724,8 +724,8 @@
     toast(t('toast.retry', { n: ids.length, mode: modeLabel(mode) }))
   }
 
-  /** Park the running practice session in the store. Nothing is lost: the
-      resume banner on 今日 picks it up again. */
+  /** Park the running practice session in the store. Nothing is lost: Today's
+      task card (or the group's Continue button) picks it up again. */
   function pauseSession() {
     stopTimers()
     ui.transition = false
@@ -735,7 +735,7 @@
     }
     // Persist while `session` is still live. persist() re-derives state.session
     // from it for as long as the view is "learn", so clearing it first would
-    // wipe the very session the resume banner needs.
+    // wipe the very session the Continue button needs.
     persist()
     session = null
   }
@@ -1716,30 +1716,19 @@
     const next = groups.find((g) => (state.groups[g.id]?.status ?? 'not-started') !== 'completed')
     return { level, group: next ?? groups[0], allDone: !next }
   }
-  function resumeBanner() {
-    if (!state.session) return ''
-    const s = state.session
-    const g = currentGroup(s)
-    if (!g || !Array.isArray(s.pipeline)) return ''
-    const phase = modeLabel(s.phase)
-    const total = s.round?.questions?.length || s.round?.pairs?.left.length || s.scopeIds.length
-    const pos = s.phase === 'result' ? total : Math.min((s.round?.index ?? 0) + 1, total)
-    return `<div class="resume">
-      <p>${th('home.resume.line', {
-        state: t(state.paused ? 'home.resume.paused' : 'home.resume.interrupted'),
-        id: g.id, title: groupTitle(g), phase, pos, total,
-      })}</p>
-      <button class="btn primary sm" data-act="resume">${th('home.resume.continue')}</button>
-      <button class="btn ghost sm" data-act="discard">${th('home.resume.discard')}</button>
-    </div>`
-  }
   function groupCard(g) {
     const p = state.groups[g.id] ?? {}
     const status = p.status ?? 'not-started'
     const label = status === 'completed' ? t('home.card.completed')
       : status === 'in-progress' ? t('home.card.inProgress') : t('home.card.notStarted')
-    const button = status === 'completed' ? t('home.card.relearn')
-      : status === 'in-progress' ? t('home.card.continue') : t('home.card.start')
+    // The parked session is reachable from the Today task card when it is the
+    // recommended group; from the grid, Continue resumes it in place instead
+    // of starting the group over.
+    const parked = Boolean(state.session && Array.isArray(state.session.pipeline)
+      && currentGroup(state.session)?.id === g.id)
+    const button = parked ? t('home.card.continue')
+      : status === 'completed' ? t('home.card.relearn')
+        : status === 'in-progress' ? t('home.card.continue') : t('home.card.start')
     const items = g.itemIds.map((id) => {
       const item = source(g.kind).get(id)
       return `<span class="chip fi">${esc(FI.itemLabel(item, g.kind))}</span>`
@@ -1753,7 +1742,7 @@
       <div class="chips">${items}</div>
       <div class="gcard-foot">
         <small>${foot}</small>
-        <button class="btn sm primary" data-act="start-group" data-id="${esc(g.id)}">${button}</button>
+        <button class="btn sm primary" data-act="${parked ? 'resume' : 'start-group'}" data-id="${esc(g.id)}">${button}</button>
       </div>
     </div>`
   }
@@ -1822,7 +1811,6 @@
     app.innerHTML = `<div class="wrap">
       ${state.contentMismatch ? `<div class="resume"><p>${th('home.mismatch', { from: state.contentVersion, to: pack.version })}</p></div>` : ''}
       ${task}
-      ${resumeBanner()}
 
       <div class="stats">
         <div class="stat"><span>${th('today.stat.groups')}</span><b>${completed}<small> / ${groupIndex.groups.length}</small></b></div>
@@ -2541,7 +2529,7 @@
   }
 
   /** Leave the current view for a tab. A practice round is paused, never
-      dropped: the session stays in the store and the resume banner returns. */
+      dropped: the session stays in the store and Today offers Continue. */
   function navigate(tab) {
     if (!SHELL?.TABS.includes(tab)) return
     if (ui.view === 'learn') pauseSession()
@@ -2727,11 +2715,14 @@
         persist(); render()
         break
       }
+      // No visible control uses this any more: Today's task card resumes a
+      // parked session, and starting another group replaces it. Kept as a
+      // programmatic reset for harnesses that need a clean slate.
       case 'discard': state.session = null; state.paused = false; persist(); render(); toast(t('toast.discarded')); break
       case 'pause': goHome(t('toast.paused')); break
       case 'focus-close':
         // The ✕ in the focus bar never discards anything: a practice session
-        // is parked for the resume banner, a game simply ends.
+        // is parked for Today's Continue button, a game simply ends.
         if (ui.view === 'gameplay') exitGame(t('game.exit'))
         else goHome(t('toast.paused'))
         break

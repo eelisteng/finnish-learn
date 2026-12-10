@@ -57,6 +57,15 @@
   const $ = (s) => document.querySelector(s)
   const $$ = (s) => [...document.querySelectorAll(s)]
   const click = (s) => { const el = $(s); if (!el) { out.push('FAIL missing ' + s); return false } el.click(); return true }
+  // The Today page no longer shows a Discard button. Harnesses still need a
+  // clean slate between scenarios, so dispatch the app's programmatic reset.
+  const clearSession = () => {
+    const b = document.createElement('button')
+    b.dataset.act = 'discard'
+    b.hidden = true
+    $('#app').appendChild(b)
+    b.click()
+  }
   const TICK = 32 // FI_FAST_TEST collapses all transition timers to ~6ms
   const pack = window.FI_DATA.pack
   const wordById = (id) => pack.words.find((w) => w.id === id)
@@ -862,7 +871,7 @@
     ok('zh-only: memorize shows Chinese but no English', $('.gloss-box .zh') !== null && $('.gloss-box .en') === null)
     ok('zh-only: example gloss shows Chinese but no English', $('.example .zh') !== null && $('.example .en') === null)
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
     setPref('meaningLang', 'en')
     click('[data-act="start-group"][data-id="A1-W-02"]')
     ok('en-only: memorize shows English but no Chinese', $('.gloss-box .en.solo') !== null && $('.gloss-box .zh') === null)
@@ -871,7 +880,7 @@
     await wait(TICK)
     ok('en-only: choice prompt also shows English only', headIs('选词模式') && $('.quiz-prompt .en.solo') !== null && $('.quiz-prompt .zh') === null)
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
     setPref('meaningLang', 'both')
     ok('meaning language restored', window.FI.Store.load().preferences.meaningLang === 'both')
 
@@ -879,12 +888,15 @@
     click('[data-act="start-group"][data-id="A1-W-02"]')
     click('[data-act="mem-next"]')
     click('[data-act="focus-close"]')
-    ok('pause: resume banner shown', $('.resume')?.textContent.includes('背词模式'))
+    ok('pause: no separate resume banner on Today', $('.resume') === null)
+    ok('pause: the Today task card offers Continue',
+      $('.today-foot [data-act="resume"]')?.textContent.includes('继续学习'))
+    ok('pause: the grid card resumes instead of restarting the group',
+      $$('.gcard [data-act="resume"]').some((b) => b.dataset.id === 'A1-W-02'))
     click('[data-act="resume"]')
     ok('resume: back in memorize at card 2', headIs('背词模式') && $('.stage-head .pill')?.textContent.includes('2 / 5'))
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
-    ok('discard: resume banner gone', $('.resume') === null)
+    clearSession()
 
     /* ── the focus bar's music icon cycles like the top-bar one ─ */
     click('[data-act="start-group"][data-id="A1-W-02"]')
@@ -904,7 +916,7 @@
       window.FI.Store.load().preferences.bgm === false &&
       !$('.focus-bar [data-act="focus-bgm"]')?.classList.contains('on'))
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
     tab('me')
     click('[data-act="me-bgm-track"][data-track="lake"]')
     tab('today')
@@ -931,7 +943,7 @@
       $('.gloss-box .zh') !== null && $('.gloss-box .en') !== null)
     ok('uiLang: case names are English', $('details.more')?.textContent.includes('Nominative'))
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
     setPref('uiLang', 'zh')
     ok('uiLang: switching back returns the tabs to Chinese',
       window.FI.Store.load().preferences.uiLang === 'zh' &&
@@ -944,7 +956,7 @@
       window.__audioCalls.length + window.__ttsCalls.length === playsBeforeResume + 1,
       `plays=${window.__audioCalls.length + window.__ttsCalls.length - playsBeforeResume}`)
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
 
     /* ── fixed mode order, shuffled items in real sessions ──── */
     // The fixed-items hook above keeps the six-mode walkthrough deterministic.
@@ -966,7 +978,7 @@
           [...s.round.scopeIds].sort().join(',') !== expectedItems) shapeOk = false
       if ($('.lemma')?.textContent.trim() !== wordById(s.round.scopeIds[0]).lemma) cardOk = false
       click('[data-act="focus-close"]')
-      click('[data-act="discard"]')
+      clearSession()
     }
     ok('flow: every group uses the same fixed difficulty pipeline', shapeOk)
     ok('flow: memorize shows the shuffled first item', cardOk)
@@ -989,7 +1001,7 @@
     await wait(TICK)
     ok('flow: memorize is followed by 选词', headIs(window.FI.modeShort('choice')))
     click('[data-act="focus-close"]')
-    click('[data-act="discard"]')
+    clearSession()
 
     /* ── one whole group, always in the fixed order ──────────── */
     click('[data-act="start-group"][data-id="A1-W-01"]')
@@ -1044,7 +1056,7 @@
       /^finnish-learn-A1-W-01-\d{4}-\d{2}-\d{2}\.png$/.test(window.FI.ShareCard.fileName({ groupId: 'A1-W-01', date: '2026-12-10' })))
     click('[data-modal="cancel"]')
     if ($('[data-act="complete-pause"]')) click('[data-act="complete-pause"]')
-    else { click('[data-act="focus-close"]'); click('[data-act="discard"]') }
+    else { click('[data-act="focus-close"]'); clearSession() }
 
     /* ── workbook rows are renderable by memorizeWord() ───────── */
     const importedWords = window.FI_DATA.pack.words.filter((w) => w.id.startsWith('xw-'))

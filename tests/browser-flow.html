@@ -232,6 +232,13 @@
     ok('shell: the bar stays pinned while the page scrolls',
       getComputedStyle($('.shell-top')).position === 'sticky' &&
       getComputedStyle($('.shell-top')).top === '0px')
+    const shellBarBox = $('.shell-top').getBoundingClientRect()
+    const shellContentBox = $('.wrap').getBoundingClientRect()
+    ok('shell: menu shares the page background and the 1040px content column',
+      getComputedStyle($('.shell-top')).backgroundColor === getComputedStyle(document.body).backgroundColor &&
+      Math.abs(shellBarBox.width - shellContentBox.width) < 1 &&
+      Math.abs(shellBarBox.left - shellContentBox.left) < 1,
+      `bar=${Math.round(shellBarBox.left)}/${Math.round(shellBarBox.width)} content=${Math.round(shellContentBox.left)}/${Math.round(shellContentBox.width)}`)
     ok('shell: the active tab is marked', $('.shell-tabs .tab.active')?.dataset.tab === 'today' &&
       document.body.dataset.tab === 'today')
     ok('shell: the top bar carries no streak badge', $('.shell-top svg.star') === null)

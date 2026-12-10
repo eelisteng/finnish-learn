@@ -617,7 +617,7 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 /* ══════════════════════════════════════════════════════════════
    App shell: sticky top bar, tabs, global search, intro, new tabs
    ══════════════════════════════════════════════════════════════ */
-:root{--shell-h:58px;--tabbar-h:62px;--focus-h:52px}
+:root{--shell-h:58px;--tabbar-h:62px;--focus-h:52px;--focus-width:1040px}
 .ico{width:18px;height:18px;flex:0 0 auto;display:block}
 body{--shell-pad:0}
 
@@ -674,9 +674,12 @@ body{--shell-pad:0}
 body.shell-focus .shell-top,body.shell-focus .shell-tabbar{display:none}
 
 /* ── focus bar (practice / games) ──────────────────────────── */
-.focus-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:var(--focus-h);padding:0 14px;
+/* The bar and the practice content share one width, so their edges line up
+   on desktop; on phones the max-width simply falls away. */
+.focus-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:var(--focus-h);
+  max-width:var(--focus-width);margin:0 auto;padding:0 24px;
   background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
-  border-bottom:1px solid var(--line)}
+  border:1px solid var(--line);border-top:0;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
 .focus-btn{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;transition:.15s}
 .focus-btn:hover{color:var(--blue);border-color:var(--blue)}
 .focus-btn.on{color:var(--teal);border-color:var(--teal-line);background:var(--teal-soft)}
@@ -684,7 +687,7 @@ body.shell-focus .shell-top,body.shell-focus .shell-tabbar{display:none}
 .focus-progress{flex:1;min-width:0;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .focus-progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
 .focus-count{flex:0 0 auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
-.focus-wrap{max-width:760px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.focus-wrap{max-width:var(--focus-width);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 .focus-ctx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--muted)}
 .focus-ctx b{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 
@@ -921,7 +924,7 @@ body.intro-open{overflow:hidden}
   .toast{bottom:calc(var(--tabbar-h) + 16px)}
   /* Focus mode has no tab bar, so the toast and the content sit lower. */
   body.shell-focus .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-  .focus-bar{gap:10px;padding:0 10px}
+  .focus-bar{gap:10px;padding:0 12px}
   .focus-btn{width:38px;height:38px}
   .focus-wrap{padding:14px 12px calc(28px + env(safe-area-inset-bottom,0px))}
 }

@@ -565,6 +565,10 @@
       Boolean($('.focus-bar [data-act="focus-bgm"]')) &&
       $('.focus-count')?.textContent.trim() === '1/7')
     ok('focus bar: the old header card is gone', $('.learn-head') === null)
+    ok('focus bar: bar and stage share the same 1040px edges on desktop',
+      getComputedStyle(document.documentElement).getPropertyValue('--focus-width').trim() === '1040px' &&
+      Math.abs($('.focus-bar').getBoundingClientRect().left - $('.stage').getBoundingClientRect().left) < 1 &&
+      Math.abs($('.focus-bar').getBoundingClientRect().right - $('.stage').getBoundingClientRect().right) < 1)
     ok('focus bar: the group is still named above the stage',
       $('.focus-ctx')?.textContent.includes('A1-W-01'))
     ok('focus bar: the overall progress starts inside step one',

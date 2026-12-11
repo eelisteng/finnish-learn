@@ -110,6 +110,29 @@ window.Audio = class {
     return
   }
 
+  // Capture the browse-mode top bar before resuming the paused practice round.
+  if (MODE === 'choice') {
+    const toolsBox = $('.shell-tools')?.getBoundingClientRect()
+    const input = $('#shell-q')
+    const searchWidth = $('.shell-search') ? parseFloat(getComputedStyle($('.shell-search')).width) : 0
+    let placeholderFits = false
+    if (input) {
+      const cs = getComputedStyle(input)
+      const probe = document.createElement('canvas').getContext('2d')
+      if (probe) {
+        probe.font = cs.font
+        const available = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+        placeholderFits = probe.measureText(input.placeholder).width <= available
+      }
+    }
+    window.__shellProbe = {
+      rightGap: toolsBox ? +(window.innerWidth - toolsBox.right).toFixed(1) : -1,
+      searchWidth,
+      placeholderFits,
+      placeholder: input?.placeholder || '',
+    }
+  }
+
   const resume = $('[data-act="resume"]')
   if (resume) resume.click()
   await wait(140)
@@ -117,6 +140,14 @@ window.Audio = class {
 
   const checks = []
   const ok = (name, cond, detail = '') => checks.push({ name, pass: Boolean(cond), detail: cond ? '' : String(detail) })
+  if (MODE === 'choice' && window.__shellProbe) {
+    const p = window.__shellProbe
+    ok('mobile shell: tools align to the 12px right gutter',
+      Math.abs(p.rightGap - 12) < 1, `rightGap=${p.rightGap}`)
+    ok('mobile shell: search shows its full placeholder',
+      p.searchWidth >= 140 && p.placeholderFits,
+      `w=${p.searchWidth} fits=${p.placeholderFits} placeholder=${p.placeholder}`)
+  }
   const rect = (el) => { const b = el.getBoundingClientRect(); return [+b.width.toFixed(1), +b.height.toFixed(1)] }
   const css = (el, prop) => el ? getComputedStyle(el)[prop] : null
   const inViewport = (el) => { const b = el.getBoundingClientRect(); return b.x >= -1 && b.x + b.width <= window.innerWidth + 1 }

@@ -215,7 +215,6 @@
     ctx.fillStyle = C.muted
     ctx.font = `400 17px ${FONT}`
     ctx.fillText(say('share.attribution'), W - 82, 1315)
-    ctx.fillText(say('share.offline'), W - 82, 1344)
     ctx.textAlign = 'left'
 
     return { canvas, dataUrl: canvas.toDataURL('image/png') }

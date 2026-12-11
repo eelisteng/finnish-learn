@@ -277,7 +277,6 @@
     'share.days': '{{n}} 天',
     'share.notScored': '已完成',
     'share.attribution': '插画：Word Atlas contributors · CC BY 4.0',
-    'share.offline': '离线生成 · 无外链',
 
     'settings.title': '设置',
     'settings.intro': '界面语言、释义语言、外观、音乐与数据管理都在这里；偏好保存在本机，并随进度文件一起导出/导入。',
@@ -821,7 +820,6 @@
     'share.days': '{{n}} days',
     'share.notScored': 'Done',
     'share.attribution': 'Artwork: Word Atlas contributors · CC BY 4.0',
-    'share.offline': 'Made offline · no external links',
 
     'settings.title': 'Settings',
     'settings.intro': 'Interface language, meaning display, appearance, music and data management all live here; preferences stay on this device and travel with your progress file.',

@@ -898,13 +898,14 @@ body.intro-open{overflow:hidden}
 
 /* ── responsive ────────────────────────────────────────────── */
 @media(max-width:860px){
-  .shell-inner{padding:0 12px;gap:8px;justify-content:center}
+  .shell-inner{padding:0 12px;gap:8px;justify-content:flex-end}
   .shell-top .brand{position:absolute;left:12px;padding:4px}
   .brand-text{display:none}
   .shell-tabs{display:none}
-  .shell-tools{margin:0}
-  .shell-search{width:38px}
-  .shell-search input{padding:0 0 0 34px;cursor:pointer}
+  .shell-tools{margin-left:auto;gap:4px}
+  .shell-ico{width:32px;height:32px}
+  .shell-search{width:clamp(140px,42vw,168px)}
+  .shell-search input{padding:0 8px 0 32px;font-size:12.5px;cursor:text}
   .shell-search:focus-within{width:min(58vw,240px)}
   /* An expanded search would sit on top of the logo: hide the mark instead. */
   .shell-top:has(.shell-search:focus-within) .brand{opacity:0;pointer-events:none}

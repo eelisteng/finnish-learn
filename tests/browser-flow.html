@@ -558,8 +558,25 @@
     ok('audio: clicking the example speaker reads the sentence on demand',
       window.__audioCalls.at(-1)?.src === exampleClip,
       `last=${window.__audioCalls.at(-1)?.src} want=${exampleClip}`)
-    ok('memorize: example says it is not read automatically',
-      $('.example .example-manual')?.textContent.length > 0)
+    ok('memorize: the example carries no explanatory text any more',
+      $('.example .example-manual') === null && $('.example-head .tip') === null)
+    ok('memorize: the mode guide sits right next to the title',
+      (() => {
+        const btn = $('.stage-head .info-btn')
+        if (!btn) return false
+        const h3 = $('.stage-head h3').getBoundingClientRect()
+        const b = btn.getBoundingClientRect()
+        return b.left >= h3.right - 2 && b.left - h3.right < 20 && b.right < innerWidth / 2
+      })(),
+      `btn=${Boolean($('.stage-head .info-btn'))}`)
+    click('.stage-head .info-btn')
+    ok('memorize: the guide opens on demand with four short lines',
+      document.querySelectorAll('.modal.info-modal .info-list li').length === 4 &&
+      $('.modal.info-modal .info-note') !== null)
+    click('.modal.info-modal [data-modal="cancel"]')
+    ok('memorize: the guide closes again', $('.modal.info-modal') === null)
+    ok('memorize: no mode-summary pill and no auto-derived badge',
+      $('.stage-head .pill.teal') === null && !($('.badges')?.textContent ?? '').includes('auto-derived'))
     ok('memorize: example zh + en gloss', $('.example .zh')?.textContent.length > 0 && $('.example .en')?.textContent.length > 0)
     ok('memorize: pos badge', $('.badges')?.textContent.includes('名词'))
     ok('memorize: case table collapsed by default', $('.cases') !== null && $('details.more').open === false)
@@ -611,6 +628,9 @@
     ok('choice: 4 in-group options', $$('.opt').length === 4)
     ok('choice: image present', $('.quiz-pic') !== null)
     ok('choice: no ipa/pos/case on card', !$('.stage')?.textContent.includes('音标') && !$('.stage')?.textContent.includes('强词干'))
+    ok('choice: the stage keeps only the task',
+      $('.stage-head .pill.teal') === null && $('.stage .hintline') === null &&
+      $('.stage [data-act="pause"]') === null && $('.stage-foot') === null)
     let choiceAudioOk = true, choiceAudioDetail = ''
     let cr = await driveSelect(5, () => zhToLemma($('.quiz-prompt .zh')?.textContent), '.opt', (o) => o.textContent, true,
       ({ target, correct, playsBefore }) => {
@@ -630,6 +650,10 @@
     ok('choice result: 4/5 with one wrong', $('.score-txt h4')?.textContent.includes('4 / 5'))
     ok('encouragement: one miss uses the near tier', $('.celebrate')?.classList.contains('tier-near'))
     ok('choice result: both continue and retry available', $('[data-act="result-continue"]') && $('[data-act="result-retry"]'))
+    ok('result: retry is short and the way back says 返回今日',
+      /重练 1 个词/.test($('[data-act="result-retry"]')?.textContent ?? '') &&
+      ($('[data-act="pause"]')?.textContent ?? '').includes('返回今日') &&
+      $('.score-txt p')?.textContent.includes('错词本'))
 
     click('[data-act="result-retry"]')
     const retryScope = window.FI.Store.load().session.round.scopeIds
@@ -799,6 +823,10 @@
     /* ── ⑥ cloze: letter slots + illustration ────────────────── */
     ok('entered cloze round', headIs('填空模式'))
     ok('cloze: whole-word input is gone', $('#answer-input') === null)
+    ok('cloze: no submit button, no keyboard tips, no rule footer',
+      $('[data-act="submit"]') === null && $('.keyboard-tip') === null &&
+      $('.keyboard-paste') === null && $('.stage-foot') === null &&
+      $('.stage-head .pill.teal') === null)
     ok('cloze: underlines plus some revealed letters', $$('input.slot').length > 0 && $$('.slot.fixed').length > 0)
     ok('cloze: not every letter is revealed', $$('input.slot').length < Array.from(zhToLemma($('.cloze-q .zh')?.textContent) ?? '').length)
     ok('cloze: illustration added beside the meaning', $('.cloze-with-pic .cloze-pic') !== null)

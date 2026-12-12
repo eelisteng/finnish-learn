@@ -111,7 +111,6 @@
   const modeShort = (m) => FI.modeShort(m, uiLang())
   const modeDesc = (m) => FI.modeDesc(m, uiLang())
   const groupTitle = (g) => FI.groupTitle(g, uiLang())
-  const meaningName = () => t(`meaningLang.${pref().meaningLang}`)
   const themeName = (v) => t(`theme.${v}`)
   const bgmName = (id) => FI.bgmName(id, uiLang())
   const bgmDesc = (id) => FI.bgmDesc(id, uiLang())
@@ -243,14 +242,11 @@
   }
   function exampleBlock(ex) {
     if (!ex?.fi) return ''
-    const auto = ex.source === 'template' || ex.reviewStatus === 'auto-derived'
-      ? `<span class="badge amber">${th('mem.example.template')}</span>` : ''
-    // The example is never chained after the word any more: it is opt-in
-    // behind this button, so template sentences are only heard on request.
+    // The example is never chained after the word: it stays opt-in behind the
+    // speaker button. Provenance notes live in the ⓘ panel, not on the card.
     return `<div class="example">
-      <div class="example-head"><b>${th('mem.example')}</b>${auto}<span class="tip">${th('mem.example.tip')}</span></div>
+      <div class="example-head"><b>${th('mem.example')}</b></div>
       <div class="example-fi fi">${exampleSentence(ex)} <button class="btn sm ex-speak" data-act="speak" data-text="${esc(ex.fi)}" data-audio="${esc(ex.audio?.path ?? '')}" title="${th('audio.pronounceTitle')}">${th('audio.pronounce')}</button></div>
-      <div class="example-manual tip">${th('mem.example.manual')}</div>
       <div class="example-meaning">${meaningLines(ex.zh, ex.en)}</div>
     </div>`
   }
@@ -1332,7 +1328,7 @@
       const known = r.correct
       const again = r.total - known
       return `<div class="stage">
-        <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="pill ${again ? 'amber' : 'teal'}">${esc(FI.gameVariantName(s.game, s.variant, uiLang()))}</span></div>
+        <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="spacer"></span><span class="pill ${again ? 'amber' : 'teal'}">${esc(FI.gameVariantName(s.game, s.variant, uiLang()))}</span></div>
         <div class="flash-result"><b>${th('game.flashcard.result', { known, again })}</b>
           <p class="tip">${th('game.flashcard.hint')}</p></div>
         ${r.wrongIds.length ? `<p class="tip">${th('game.result.wrong')}</p><div class="wrong-list">${gameWrongList(r.wrongIds)}</div>` : ''}
@@ -1341,7 +1337,7 @@
       </div>`
     }
     return `<div class="stage">
-      <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="pill ${r.percent === 100 ? 'teal' : 'amber'}">${r.newBest ? th('game.result.newBest') : th('game.result.best', { n: r.best })}</span></div>
+      <div class="stage-head"><h3>${th('game.result.title', { name })}</h3><span class="spacer"></span><span class="pill ${r.percent === 100 ? 'teal' : 'amber'}">${r.newBest ? th('game.result.newBest') : th('game.result.best', { n: r.best })}</span></div>
       <div class="score"><div class="score-ring" style="--pct:${r.percent}%"><i>${r.percent}%</i></div>
         <div class="score-txt"><h4>${th('game.result.score', { correct: r.correct, total: r.total, percent: r.percent })}</h4>
         <p>${s.game === 'memory' ? th('game.memory.moves', { n: r.moves }) : ''}</p></div></div>
@@ -1366,7 +1362,7 @@
       else if (s.game === 'flashcard') body = renderFlashcard(s)
       else body = renderPuzzle(s)
       const round = s.game === 'memory' ? '' : th('game.round', { pos: s.index + 1, total: gameTotal(s) })
-      stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}</div>`
+      stage = `<div class="stage game-stage"><div class="stage-head"><h3>${esc(name)}${esc(variant)}</h3><span class="spacer"></span>${round ? `<span class="pill">${round}</span>` : ''}</div>${body}</div>`
     }
     app.innerHTML = `${focusBar({ ...gameProgress(s), closeAct: 'focus-close', closeLabel: t('focus.close') })}<div class="focus-wrap"><div class="focus-col">${stage}</div></div>`
   }
@@ -2124,7 +2120,7 @@
       <div>
         <p class="lemma">${esc(item.lemma)}</p>
         <p class="ipa">${esc(item.ipa)} <button class="btn sm ghost" data-act="speak" data-text="${esc(item.lemma)}" data-audio="${esc(item.audio?.path ?? '')}" title="${th('audio.pronounceTitle')}">${th('audio.pronounce')}</button></p>
-        <div class="badges"><span class="badge blue">${esc(item.cefr)}</span><span class="badge">${esc(FI.posText(item, uiLang()))}</span>${verbBadge}<span class="badge teal">auto-derived</span></div>
+        <div class="badges"><span class="badge blue">${esc(item.cefr)}</span><span class="badge">${esc(FI.posText(item, uiLang()))}</span>${verbBadge}</div>
         <dl class="kv">${numberBlock}<dt>${th('mem.morphClass')}</dt><dd>${isVerb ? th('mem.kotus', { n: item.verb.kotusType ?? '—' }) : esc(FI.declText(item.nominal.declensionClass, uiLang()))}</dd></dl>
         <div class="gloss-box">${meaningLines(s.zh, s.en)}</div>
         ${exampleBlock(item.example)}
@@ -2143,6 +2139,30 @@
       <div class="chips">${item.gloss.map((g) => `<span class="chip fi">${esc(g.token)}${g.caseForm ? ` · ${esc(g.caseForm)}` : ''}</span>`).join('')}</div>`
   }
 
+  /* ── stage header + on-demand mode guide ───────────────────────
+     The learning view keeps only the task on screen. Everything that
+     explains the mode (goal, controls, scoring, design rules, data notes)
+     lives behind a quiet ⓘ that sits right next to the title. */
+  const INFO_MODES = ['memorize', 'choice', 'listen', 'findImage', 'match', 'cloze', 'dictation']
+  function infoButton(mode) {
+    const label = th('info.aria', { mode: th(`info.title.${mode}`) })
+    return `<button class="info-btn" data-act="info" data-mode="${mode}" aria-label="${label}" title="${label}">${FI.icon('info')}</button>`
+  }
+  function stageHead(title, mode, pills = '') {
+    return `<div class="stage-head"><h3>${title}</h3>${mode ? infoButton(mode) : ''}<span class="spacer"></span>${pills}</div>`
+  }
+  function showInfo(mode) {
+    if (!INFO_MODES.includes(mode)) return
+    const rows = ['goal', 'how', 'score', 'rule'].map((k) => th(`info.${mode}.${k}`))
+    const data = mode === 'memorize' ? `<p class="info-note">${th('info.memorize.data')}</p>` : ''
+    showModal(`<div class="info-sheet">
+      <div class="info-head"><h3>${th(`info.title.${mode}`)}</h3><button class="info-close" data-modal="cancel" aria-label="${th('common.close')}">${FI.icon('close')}</button></div>
+      <ul class="info-list">${rows.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      ${data}
+      <div class="actions"><button class="btn primary" data-modal="cancel">${th('info.close')}</button></div>
+    </div>`, 'info-modal')
+  }
+
   function renderMemorize(g) {
     const r = session.round
     const index = r?.index ?? 0
@@ -2152,11 +2172,11 @@
       ? `<div style="text-align:center;padding:36px 0"><div class="pill teal">${th('mem.transition.title')}</div><h3 style="margin:14px 0 4px">${th('mem.transition.heading', { mode: nextModeLabel() })}</h3><p class="tip">${th('mem.transition.tip', { n: scope.length })}</p></div>`
       : session.kind === 'word' ? memorizeWord(item) : memorizeSentence(item)
     return `<div class="stage">
-      <div class="stage-head"><h3>${th('mem.title')}</h3><span class="pill">${index + 1} / ${scope.length}</span><span class="pill teal">${th('mem.pill', { meaning: meaningName() })}</span></div>
+      ${stageHead(th('mem.title'), 'memorize', `<span class="pill">${index + 1} / ${scope.length}</span>`)}
       ${body}
       <div class="stage-foot">
         <button class="btn sm" data-act="mem-prev" ${index === 0 || ui.transition ? 'disabled' : ''}>${th('mem.prev')}</button>
-        <span class="spacer"></span><span class="tip">${th('mem.nextKey')}</span>
+        <span class="spacer"></span>
         <button class="btn primary" data-act="mem-next" ${ui.transition ? 'disabled' : ''}>${index < scope.length - 1 ? th('mem.next') : th('mem.finish', { mode: modeShort(session.pipeline[1] ?? 'complete') })}</button>
       </div>
     </div>`
@@ -2175,14 +2195,12 @@
       return `<button class="${cls}" data-act="pick" data-idx="${i}" ${fb ? 'disabled' : ''}><span class="num">${i + 1}</span> ${esc(o.label)}</button>`
     }).join('')
     return `<div class="stage">
-      <div class="stage-head"><h3>${esc(modeLabel('choice'))}</h3><span class="pill">${r.index + 1} / ${r.questions.length}</span><span class="pill teal">${th('choice.pill')}</span></div>
+      ${stageHead(esc(modeLabel('choice')), 'choice', `<span class="pill">${r.index + 1} / ${r.questions.length}</span>`)}
       <div class="quiz-prompt">
         ${picture(q.image, q.itemId, 'quiz-pic')}
         ${meaningLines(q.promptZh, q.promptEn)}
-        <p class="hintline">${th('choice.hint', { kind: t(session.kind === 'word' ? 'select.word' : 'select.sentence') })}</p>
       </div>
       <div class="opts">${opts}</div>
-      <div class="stage-foot"><span class="tip">${th('choice.foot')}</span><span class="spacer"></span><button class="btn sm ghost" data-act="pause">${th('common.pause')}</button></div>
     </div>`
   }
 
@@ -2231,23 +2249,19 @@
     const prompt = isListen
       ? `<div class="listen-hero">
           <div class="audio-big">🎧</div>
-          <p class="tip">${th('listen.hero')}</p>
           <div class="audio-row">
             <button class="btn primary" data-act="speak" data-text="${esc(q.audioText)}" data-audio="${esc(q.audioFile ?? '')}" data-speed="normal" data-rate="${FI.SPEECH_RATE.normal}">${th('audio.normal')}</button>
             <button class="btn sm" data-act="speak" data-text="${esc(q.audioText)}" data-audio="${esc(q.audioFile ?? '')}" data-speed="slow" data-rate="${FI.SPEECH_RATE.slow}">${th('audio.slow')}${q.audioFile ? '' : th('audio.slowSyllables')}</button>
           </div>
           ${voiceHint(q.audioFile)}
-          <p class="hintline">${th('listen.hint')}</p>
         </div>`
       : `<div class="quiz-prompt find-prompt">
           ${meaningLines(q.promptZh, q.promptEn)}
-          <p class="hintline">${th('findImage.hint')}</p>
         </div>`
     return `<div class="stage">
-      <div class="stage-head"><h3>${esc(modeLabel(mode))}</h3><span class="pill">${r.index + 1} / ${r.questions.length}</span><span class="pill teal">${isListen ? th('listen.pill', { meaning: meaningName() }) : th('findImage.pill')}</span></div>
+      ${stageHead(esc(modeLabel(mode)), mode, `<span class="pill">${r.index + 1} / ${r.questions.length}</span>`)}
       ${prompt}
       <div class="optcards ${isListen ? 'with-meaning' : 'find-image'}">${cards}</div>
-      <div class="stage-foot"><span class="tip">${th(isListen ? 'select.foot.listen' : 'select.foot.findImage')}</span><span class="spacer"></span><button class="btn sm ghost" data-act="pause">${th('common.pause')}</button></div>
     </div>`
   }
 
@@ -2267,14 +2281,11 @@
     }
     const done = r.matched.length === r.scopeIds.length
     return `<div class="stage">
-      <div class="stage-head"><h3>${esc(modeLabel('match'))}</h3><span class="pill">${th('match.pill', { done: r.matched.length, total: r.scopeIds.length })}</span><span class="pill teal">${th('match.pill2')}</span></div>
-      <p class="tip" style="margin:0 0 6px">${th('match.topRow', { kind: kindName(session.kind) })}</p>
+      ${stageHead(esc(modeLabel('match')), 'match', `<span class="pill">${th('match.pill', { done: r.matched.length, total: r.scopeIds.length })}</span>`)}
       <div class="match-row">${alive('left').map((x) => tile('left', x)).join('') || `<span class="tip">${th('match.allMatched')}</span>`}</div>
-      <p class="tip" style="margin:14px 0 6px">${th('match.bottomRow', { meaning: meaningName() })}</p>
       <div class="match-row">${alive('right').map((x) => tile('right', x)).join('') || `<span class="tip">${th('match.allMatched')}</span>`}</div>
       ${r.mismatches.length ? `<p class="tip" style="margin-top:12px;color:var(--no-text)">${th('match.mismatch', { n: r.mismatches.length })}</p>` : ''}
       ${done ? `<div class="feedback ok" role="status">${th('match.done')}</div>` : ''}
-      <div class="stage-foot"><span class="tip">${th('match.foot')}</span><span class="spacer"></span><button class="btn sm ghost" data-act="pause">${th('common.pause')}</button></div>
     </div>`
   }
 
@@ -2316,36 +2327,28 @@
         ${picture(q.image, q.itemId, 'cloze-pic')}
         ${meaningLines(q.promptZh, q.promptEn)}
         ${q.fiLine ? `<div class="fi">${esc(q.fiLine).replace('______', '<span class="blank">______</span>')}</div>` : ''}
-      </div>
-      <p class="tip" style="text-align:center;margin:0 0 4px">${th(session.kind === 'word' ? 'letters.cloze.word' : 'letters.cloze.sentence')}</p>`
+      </div>`
     const prompt = isDictation
       ? `<div class="dictation-prompt">
           ${picture(q.image, q.itemId, 'quiz-pic')}
           ${audio}
-          <p class="tip">${th('letters.dictation.tip')}</p>
         </div>`
       : clozePrompt
-    const pill = isDictation ? th('letters.dictation.pill') : th('letters.cloze.pill')
-    const hintDefault = isDictation ? th('letters.hintDefault.dictation') : th('letters.hintDefault.cloze')
-    const foot = isDictation ? th('letters.foot.dictation') : th('letters.foot.cloze')
     return `<div class="stage">
-      <div class="stage-head"><h3>${esc(modeLabel(mode))}</h3><span class="pill">${r.index + 1} / ${r.questions.length}</span><span class="pill teal">${pill}</span></div>
+      ${stageHead(esc(modeLabel(mode)), mode, `<span class="pill">${r.index + 1} / ${r.questions.length}</span>`)}
       ${prompt}
       <div class="slots" id="slots">${slots}</div>
       <div class="letter-keyboard-wrap">
-        <div class="tip keyboard-tip">${th('letters.special')}</div>
-        <div class="letter-keyboard" role="group" aria-label="${th('letters.special')}">
+        <div class="letter-keyboard" role="group" aria-label="${th('letters.keyboard.aria')}">
           ${letterPool(q, mode, r).map((c) => `<button class="btn letter-key" data-act="slot-letter" data-letter="${esc(c)}" aria-label="${th('letters.aria.pick', { ch: c })}">${esc(c)}</button>`).join('')}
         </div>
-        <div class="tip keyboard-paste">${th('letters.paste')}</div>
       </div>
       <div class="answer-row">
         <button class="btn sm" data-act="hint" ${fb || r.hintsUsed >= hintTexts.length ? 'disabled' : ''}>${th('letters.hintButton', { used: r.hintsUsed, total: hintTexts.length })}</button>
         <span class="spacer"></span>
-        ${fb ? `<button class="btn primary" data-act="next">${th('letters.next')}</button>` : `<button class="btn primary" data-act="submit">${th('letters.submit')}</button>`}
+        ${fb ? `<button class="btn primary" data-act="next">${th('letters.next')}</button>` : ''}
       </div>
-      <div class="hintbox">${hints || hintDefault}</div>
-      <div class="stage-foot"><span class="tip">${foot}</span><span class="spacer"></span><button class="btn sm ghost" data-act="pause">${th('common.pause')}</button></div>
+      ${hints ? `<div class="hintbox">${hints}</div>` : ''}
     </div>`
   }
 
@@ -2370,16 +2373,16 @@
       ? th('result.retry.dictation', { n: reviewIds.length })
       : th('result.retry.other', { n: reviewIds.length })
     return `<div class="stage">
-      <div class="stage-head"><h3>${th('result.title', { mode: modeLabel(r.mode) })}</h3><span class="pill ${r.perfect ? 'teal' : 'amber'}">${r.perfect ? th('result.perfect') : th('result.needWork', { n: reviewIds.length })}</span></div>
+      ${stageHead(th('result.title', { mode: modeLabel(r.mode) }), null, `<span class="pill ${r.perfect ? 'teal' : 'amber'}">${r.perfect ? th('result.perfect') : th('result.needWork', { n: reviewIds.length })}</span>`)}
       <div class="score">
         <div class="score-ring" style="--pct:${r.percent}%"><i>${r.percent}%</i></div>
-        <div class="score-txt"><h4>${th('result.score', { correct: r.correct, total: r.total })}${resultExtraText(r)}</h4><p>${th(r.perfect ? 'result.perfectTip' : 'result.imperfectTip')}${th('result.mistakeNote')}</p></div>
+        <div class="score-txt"><h4>${th('result.score', { correct: r.correct, total: r.total })}${resultExtraText(r)}</h4>${r.wrongIds.length ? `<p>${th('result.mistakeNote')}</p>` : ''}</div>
       </div>
       ${reviewIds.length ? `<p class="tip">${th('result.reviewTitle')}</p><div class="wrong-list">${listOf(reviewIds)}</div>` : ''}
       <div class="actions">
         <button class="btn primary" data-act="result-continue">${th('result.continue', { mode: nextModeLabel() })}</button>
         ${r.perfect ? '' : `<button class="btn" data-act="result-retry">${retryLabel}</button>`}
-        <button class="btn ghost" data-act="pause">${th('common.pause')}</button>
+        <button class="btn ghost" data-act="pause">${th('common.backToday')}</button>
       </div>
       ${session.retryCount >= 3 ? `<p class="tip" style="margin-top:12px">${th('result.afterThree')}</p>` : ''}
     </div>`
@@ -2463,7 +2466,7 @@
       `<div><span>${esc(modeShort(mode))}</span><b>${r.percent}%</b></div>`
     ).join('')
     return `<div class="stage">
-      <div class="stage-head"><h3>${session.review ? th('mistake.review.title') : th('complete.title')}</h3><span class="pill teal">${th(session.review ? 'mistake.review.pill' : 'complete.pill')}</span></div>
+      ${stageHead(session.review ? th('mistake.review.title') : th('complete.title'), null, `<span class="pill teal">${th(session.review ? 'mistake.review.pill' : 'complete.pill')}</span>`)}
       <div class="complete-grid">${grid || `<div><span>${th('complete.grid.group')}</span><b>${th('complete.grid.done')}</b></div>`}<div><span>${th('complete.grid.retries')}</span><b>${session.retryCount}</b></div></div>
       <p class="tip">${session.review
         ? th('mistake.resultTip', { n: session.resolvedCount ?? 0 })
@@ -2471,7 +2474,7 @@
       <div class="actions">
         ${next ? `<button class="btn primary" data-act="complete-next" data-id="${esc(next)}">${th('complete.next', { id: next })}</button>` : `<button class="btn primary" data-act="complete-pause">${th('complete.last')}</button>`}
         ${session.review ? '' : `<button class="btn ghost" data-act="share-card">${FI.icon('download')}${th('complete.share')}</button>`}
-        <button class="btn ghost" data-act="complete-pause">${th('common.pause')}</button>
+        <button class="btn ghost" data-act="complete-pause">${th('common.backToday')}</button>
       </div>
     </div>`
   }
@@ -2559,8 +2562,8 @@
     toast(t('toast.exported'))
     render()
   }
-  function showModal(html) {
-    modalRoot.innerHTML = `<div class="modal-mask"><div class="modal">${html}</div></div>`
+  function showModal(html, cls = '') {
+    modalRoot.innerHTML = `<div class="modal-mask"><div class="modal ${cls}">${html}</div></div>`
     ui.modal = true
   }
   function closeModal() {
@@ -2741,6 +2744,7 @@
       case 'match-left': matchPick('left', el.dataset.id); break
       case 'match-right': matchPick('right', el.dataset.id); break
       case 'hint': useHint(); break
+      case 'info': showInfo(el.dataset.mode); break
       case 'submit': submitAnswer(); break
       case 'next': nextQuestion(); break
       case 'slot-letter': insertLetter(el.dataset.letter); break

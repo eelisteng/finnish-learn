@@ -130,7 +130,13 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(24,95,165,.35);o
    Internal question boxes still carry their own light surfaces for hierarchy. */
 .stage{background:transparent;border:0;border-radius:0;padding:24px;box-shadow:none}
 .stage-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.stage-head h3{font-size:16px;font-weight:600;margin:0;flex:1}
+.stage-head h3{font-size:16px;font-weight:600;margin:0}
+.stage-head .spacer{flex:1}
+/* The mode guide is deliberately quiet: no fill, no border, low contrast. It
+   sits right next to the title and only becomes obvious on hover / focus. */
+.info-btn{flex:0 0 auto;width:26px;height:26px;margin-left:-6px;padding:0;border:0;background:none;color:var(--muted);opacity:.6;display:grid;place-items:center;border-radius:8px;cursor:pointer;transition:color .15s,opacity .15s}
+.info-btn:hover,.info-btn:focus-visible{color:var(--blue);opacity:1}
+.info-btn .ico{width:15px;height:15px}
 .pill{font-size:11px;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--blue)}
 .pill.teal{background:var(--teal-soft);color:var(--teal)}
 .pill.amber{background:var(--amber-soft);color:var(--amber)}
@@ -333,6 +339,7 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
 /* ── 单词匹配：两排卡片 ─────────────────────────────────────── */
 .match-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;min-height:52px}
+.match-row + .match-row{margin-top:14px}
 .mtile{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 10px;font-size:13px;min-height:48px;transition:.12s;word-break:break-word;width:100%}
 .mtile.fi{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:600}
 .mtile:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
@@ -477,6 +484,15 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .share-preview .actions{justify-content:center;flex-wrap:wrap}
 .modal h3{font-size:16px;font-weight:600;margin:0 0 6px}
 .modal p{font-size:13px;color:var(--muted);margin:0 0 9px}
+/* On-demand mode guide: short, quiet, dismissible. */
+.modal.info-modal{max-width:420px;padding:16px 18px}
+.info-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.info-head h3{margin:0;flex:1}
+.info-close{flex:0 0 auto;width:28px;height:28px;padding:0;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.info-close:hover{color:var(--text)}
+.info-close .ico{width:16px;height:16px}
+.info-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.55;color:var(--text)}
+.info-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .diff{background:var(--bg);border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.9;margin-bottom:14px}
 .hidden{display:none!important}
 

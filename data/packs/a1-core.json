@@ -379,7 +379,14 @@
         "en": "The man lifts several brown boxes out of the car onto the street.",
         "token": "kadulle",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/katu.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.16,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/katu.mp3",
@@ -5296,7 +5303,14 @@
         "en": "Mum goes shopping with Emma in the evening.",
         "token": "äiti",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-aiti.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.46,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-aiti.mp3",
@@ -5415,7 +5429,14 @@
         "en": "I am a Finnish man and a father.",
         "token": "isä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-isa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-isa.mp3",
@@ -5660,7 +5681,14 @@
         "en": "They have one child, Julia, who is four years old.",
         "token": "lapsi",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lapsi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 6.7,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lapsi.mp3",
@@ -5905,7 +5933,14 @@
         "en": "She is a cute four-year-old girl, and her name is Julia.",
         "token": "tyttö",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tytto.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.51,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tytto.mp3",
@@ -6276,7 +6311,14 @@
         "en": "I am a Finnish man and a father.",
         "token": "mies",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-mies.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-mies.mp3",
@@ -6395,7 +6437,14 @@
         "en": "Olga Uitto is a Russian woman.",
         "token": "nainen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-nainen.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.36,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-nainen.mp3",
@@ -6514,7 +6563,14 @@
         "en": "You are our new neighbour.",
         "token": "naapuri",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-naapuri.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.95,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-naapuri.mp3",
@@ -7515,7 +7571,14 @@
         "en": "The first name is Pedro and the surname is Ribeiro.",
         "token": "etunimi",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-etunimi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.6,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-etunimi.mp3",
@@ -7634,7 +7697,14 @@
         "en": "My first name is spelled P – Ä – I – V – I and my surname K – O – S – K – E – L – A.",
         "token": "sukunimi",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-sukunimi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 11.66,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-sukunimi.mp3",
@@ -9265,7 +9335,14 @@
         "en": "Three times a week!",
         "token": "viikossa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-viikko.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.54,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-viikko.mp3",
@@ -9510,7 +9587,14 @@
         "en": "We swim for two hours.",
         "token": "tuntia",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tunti.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.4,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tunti.mp3",
@@ -10259,7 +10343,14 @@
         "en": "Mum goes shopping with Emma in the evening.",
         "token": "illalla",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ilta.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ilta.mp3",
@@ -10378,7 +10469,14 @@
         "en": "At night it is so bright that it is hard to sleep.",
         "token": "yöllä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-yo.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.06,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-yo.mp3",
@@ -10497,7 +10595,14 @@
         "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "maanantai",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-maanantai.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.54,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-maanantai.mp3",
@@ -10742,7 +10847,14 @@
         "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "keskiviikko",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-keskiviikko.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.9,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-keskiviikko.mp3",
@@ -10861,7 +10973,14 @@
         "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "torstai",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-torstai.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.9,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-torstai.mp3",
@@ -11106,7 +11225,14 @@
         "en": "Today is Saturday, 3 September.",
         "token": "lauantai",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lauantai.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.61,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lauantai.mp3",
@@ -12359,7 +12485,14 @@
         "en": "Today is Saturday, 3 September.",
         "token": "syyskuuta",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-syyskuu.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.85,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-syyskuu.mp3",
@@ -12604,7 +12737,14 @@
         "en": "Enjoy it now; in November it will be dark.",
         "token": "marraskuussa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-marraskuu.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.42,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-marraskuu.mp3",
@@ -13227,7 +13367,14 @@
         "en": "We have three different dishes: chicken risotto, pumpkin soup and smoked salmon salad.",
         "token": "kolme",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kolme.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 7.51,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kolme.mp3",
@@ -13346,7 +13493,14 @@
         "en": "The building has four floors.",
         "token": "neljä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-nelja.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.62,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-nelja.mp3",
@@ -13717,7 +13871,14 @@
         "en": "Seven in total.",
         "token": "seitsemän",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-seitseman.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.45,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-seitseman.mp3",
@@ -14088,7 +14249,14 @@
         "en": "Wow, it's almost ten o'clock already!",
         "token": "kymmenen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kymmenen.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.15,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kymmenen.mp3",
@@ -15467,7 +15635,14 @@
         "en": "Today is Alex's first working day at Mix-Elektro Ltd.",
         "token": "ensimmäinen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ensimmainen.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.62,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ensimmainen.mp3",
@@ -16216,7 +16391,14 @@
         "en": "All the other slots are booked.",
         "token": "kaikki",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kaikki.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.81,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kaikki.mp3",
@@ -16839,7 +17021,14 @@
         "en": "We have a room at the Hotel Pirkka.",
         "token": "huone",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-huone.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.22,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-huone.mp3",
@@ -16958,7 +17147,14 @@
         "en": "The apartment has two rooms and a kitchen.",
         "token": "keittiö",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-keittio.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.65,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-keittio.mp3",
@@ -17077,7 +17273,14 @@
         "en": "Why don't you take this lamp to the table in the living room.",
         "token": "olohuoneeseen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-olohuone.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.46,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-olohuone.mp3",
@@ -17574,7 +17777,14 @@
         "en": "Is the door open?",
         "token": "ovi",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ovi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 1.94,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ovi.mp3",
@@ -17693,7 +17903,14 @@
         "en": "Kalle is looking out of the window.",
         "token": "ikkunasta",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ikkuna.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ikkuna.mp3",
@@ -17938,7 +18155,14 @@
         "en": "I vacuum and wash the floors meanwhile.",
         "token": "lattiat",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lattia.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.25,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lattia.mp3",
@@ -18183,7 +18407,14 @@
         "en": "Why don't you take this lamp to the table in the living room.",
         "token": "pöydälle",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-poyta.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.3,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-poyta.mp3",
@@ -18302,7 +18533,14 @@
         "en": "I'll carry these chairs.",
         "token": "tuolit",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tuoli.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.81,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tuoli.mp3",
@@ -18673,7 +18911,14 @@
         "en": "You can put your coat and other things in that cupboard.",
         "token": "kaappiin",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kaappi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.7,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kaappi.mp3",
@@ -18918,7 +19163,14 @@
         "en": "Why don't you take this lamp to the table in the living room.",
         "token": "lamppu",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lamppu.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.06,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lamppu.mp3",
@@ -19037,7 +19289,14 @@
         "en": "You don't need a key; there's a code lock.",
         "token": "avainta",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-avain.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.42,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-avain.mp3",
@@ -19534,7 +19793,14 @@
         "en": "And if you bring your own food, you can put it here in the fridge.",
         "token": "jääkaappiin",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-jaakaappi.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 6.31,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-jaakaappi.mp3",
@@ -19905,7 +20171,14 @@
         "en": "I take a shower first and then get dressed.",
         "token": "suihkussa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-suihku.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.15,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-suihku.mp3",
@@ -20024,7 +20297,14 @@
         "en": "How much is the rent?",
         "token": "vuokra",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-vuokra.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.35,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-vuokra.mp3",
@@ -21151,7 +21431,14 @@
         "en": "Well, it has pasta, corn, olives, garlic, chicken and chilli oil.",
         "token": "kanaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kana.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 10.46,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kana.mp3",
@@ -21522,7 +21809,14 @@
         "en": "Well, it has pasta, corn, olives, garlic, chicken and chilli oil.",
         "token": "pastaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-pasta.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 9.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-pasta.mp3",
@@ -21767,7 +22061,14 @@
         "en": "This salad is really good!",
         "token": "salaatti",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-salaatti.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-salaatti.mp3",
@@ -23776,7 +24077,14 @@
         "en": "Breakfast is from 7 to 10.",
         "token": "aamiainen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-aamiainen.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.96,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-aamiainen.mp3",
@@ -23895,7 +24203,14 @@
         "en": "The Mäkeläs are sitting in the kitchen eating lunch.",
         "token": "lounasta",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lounas.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.66,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lounas.mp3",
@@ -26786,7 +27101,14 @@
         "en": "She has blue eyes and glasses.",
         "token": "siniset",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-sininen.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.1,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-sininen.mp3",
@@ -26905,7 +27227,14 @@
         "en": "She has green eyes.",
         "token": "vihreät",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-vihrea.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.62,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-vihrea.mp3",
@@ -27150,7 +27479,14 @@
         "en": "I have black curly hair and dark eyes.",
         "token": "musta",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-musta.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.06,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-musta.mp3",
@@ -27395,7 +27731,14 @@
         "en": "Then keep going about 100 metres, and our house is the big grey one on the left.",
         "token": "harmaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-harmaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 8.16,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-harmaa.mp3",
@@ -27514,7 +27857,14 @@
         "en": "She has brown eyes.",
         "token": "ruskeat",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ruskea.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.62,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ruskea.mp3",
@@ -27885,7 +28235,14 @@
         "en": "She has long, fair, straight hair.",
         "token": "vaalea",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-vaalea.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.6,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-vaalea.mp3",
@@ -28004,7 +28361,14 @@
         "en": "She has short, dark, curly hair.",
         "token": "tumma",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tumma.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.6,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tumma.mp3",
@@ -28879,7 +29243,14 @@
         "en": "I have black curly hair and dark eyes.",
         "token": "silmät",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-silma.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.56,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-silma.mp3",
@@ -29376,7 +29747,14 @@
         "en": "At nine the children brush their teeth.",
         "token": "hampaat",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-hammas.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.36,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-hammas.mp3",
@@ -33245,7 +33623,14 @@
         "en": "I love him.",
         "token": "rakastan",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-rakastaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.71,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-rakastaa.mp3",
@@ -33309,7 +33694,14 @@
         "en": "They want to see what is happening in the yard.",
         "token": "nähdä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-nahda.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.56,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-nahda.mp3",
@@ -33373,7 +33765,14 @@
         "en": "After the meal, the children want to watch TV.",
         "token": "katsoa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-katsoa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.46,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-katsoa.mp3",
@@ -33579,7 +33978,14 @@
         "en": "After that I make breakfast in the kitchen and read the paper.",
         "token": "luen",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-lukea.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.85,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-lukea.mp3",
@@ -33643,7 +34049,14 @@
         "en": "Could you write your personal details here?",
         "token": "kirjoittaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kirjoittaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.36,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kirjoittaa.mp3",
@@ -33849,7 +34262,14 @@
         "en": "Today Pedro is calling Mikko on video.",
         "token": "soittaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-soittaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.7,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-soittaa.mp3",
@@ -34268,7 +34688,14 @@
         "en": "I'm looking for work, but it isn't easy.",
         "token": "etsin",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-etsia.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.7,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-etsia.mp3",
@@ -34758,7 +35185,14 @@
         "en": "At nine, Alex's boss Jari is waiting for him at the company's main door.",
         "token": "odottaa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-odottaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 6.5,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-odottaa.mp3",
@@ -35035,7 +35469,14 @@
         "en": "Good to know.",
         "token": "tietää",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tietaa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 1.75,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tietaa.mp3",
@@ -35525,7 +35966,14 @@
         "en": "Next to this is a kiosk, and across the street is a pizzeria.",
         "token": "tien",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tie.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.75,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tie.mp3",
@@ -36778,7 +37226,14 @@
         "en": "I go home first by bus and then by metro.",
         "token": "metrolla",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-metro.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.61,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-metro.mp3",
@@ -37401,7 +37856,14 @@
         "en": "We're going there in their new boat.",
         "token": "veneellä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-vene.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.65,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-vene.mp3",
@@ -37646,7 +38108,14 @@
         "en": "We had a pleasant trip, although the train was almost half an hour late.",
         "token": "matka",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-matka.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 6.1,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-matka.mp3",
@@ -38395,7 +38864,14 @@
         "en": "Well, walk that way and turn right at the first intersection onto Puistotie.",
         "token": "risteyksestä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-risteys.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 5.86,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-risteys.mp3",
@@ -39648,7 +40124,14 @@
         "en": "In Brazil we speak Portuguese.",
         "token": "me",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-me.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.55,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-me.mp3",
@@ -39893,7 +40376,14 @@
         "en": "They are the Mäkelä family's neighbours.",
         "token": "he",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-he.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.14,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-he.mp3",
@@ -40138,7 +40628,14 @@
         "en": "Well, take that small box and bring it to the kitchen.",
         "token": "tuo",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tuo.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.8,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tuo.mp3",
@@ -40509,7 +41006,14 @@
         "en": "Hi, who are you?",
         "token": "kuka",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kuka.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.76,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kuka.mp3",
@@ -41455,7 +41959,14 @@
         "en": "Yes, there is.",
         "token": "kyllä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kylla.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 1.8,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kylla.mp3",
@@ -41574,7 +42085,14 @@
         "en": "Yes, but we're moving in September.",
         "token": "joo",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-joo.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.2,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-joo.mp3",
@@ -41693,7 +42211,14 @@
         "en": "Olga and Alex are on the same course too.",
         "token": "myös",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-myos.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.06,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-myos.mp3",
@@ -41812,7 +42337,14 @@
         "en": "Excuse me, is there a Finnish course here?",
         "token": "täällä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-taalla.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.82,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-taalla.mp3",
@@ -41931,7 +42463,14 @@
         "en": "Over there is our IT department.",
         "token": "tuolla",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tuolla.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.22,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tuolla.mp3",
@@ -42050,7 +42589,14 @@
         "en": "When is the viewing there?",
         "token": "siellä",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-siella.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.54,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-siella.mp3",
@@ -42169,7 +42715,14 @@
         "en": "We're going upstairs now.",
         "token": "ylös",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-ylos.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 2.11,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-ylos.mp3",
@@ -42414,7 +42967,14 @@
         "en": "The woman carries the boxes from the street into the house.",
         "token": "sisään",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-sisaan.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 4.15,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-sisaan.mp3",
@@ -42911,7 +43471,14 @@
         "en": "She is married to Veijo.",
         "token": "kanssa",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-kanssa.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 3.14,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-kanssa.mp3",
@@ -43156,7 +43723,14 @@
         "en": "And if we have the energy, we might also visit the Wall Museum or the Särkänniemi amusement park.",
         "token": "tai",
         "source": "manual",
-        "reviewStatus": "human-reviewed"
+        "reviewStatus": "human-reviewed",
+        "audio": {
+          "path": "assets/audio/examples/xw-tai.mp3",
+          "source": "tts",
+          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
+          "durationSec": 7.15,
+          "reviewStatus": "pending"
+        }
       },
       "audio": {
         "path": "assets/audio/words/xw-tai.mp3",

@@ -374,19 +374,12 @@
         "note": "主格单复数；其他格另有复数形式，见完整变格表"
       },
       "example": {
-        "fi": "Tämä on katu.",
-        "zh": "这是「街道」。",
-        "en": "This is “street”.",
-        "token": "katu",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/katu.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.75,
-          "reviewStatus": "pending"
-        }
+        "fi": "Mies nostaa autosta monta ruskeaa laatikkoa kadulle.",
+        "zh": "男人从车里把好几个棕色箱子搬到街上。",
+        "en": "The man lifts several brown boxes out of the car onto the street.",
+        "token": "kadulle",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/katu.mp3",
@@ -5298,19 +5291,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on äiti.",
-        "zh": "这是「母亲」。",
-        "en": "This is “mother”.",
+        "fi": "Äiti menee Emman kanssa illalla ostoksille.",
+        "zh": "妈妈晚上和Emma一起去买东西。",
+        "en": "Mum goes shopping with Emma in the evening.",
         "token": "äiti",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-aiti.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-aiti.mp3",
@@ -5424,19 +5410,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on isä.",
-        "zh": "这是「父亲」。",
-        "en": "This is “father”.",
+        "fi": "Olen suomalainen mies ja isä.",
+        "zh": "我是芬兰人，是男人，也是父亲。",
+        "en": "I am a Finnish man and a father.",
         "token": "isä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-isa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-isa.mp3",
@@ -5676,19 +5655,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on lapsi.",
-        "zh": "这是「孩子」。",
-        "en": "This is “child”.",
+        "fi": "Heillä on yksi lapsi, Julia, joka on 4 vuotta.",
+        "zh": "他们有一个四岁的孩子Julia。",
+        "en": "They have one child, Julia, who is four years old.",
         "token": "lapsi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lapsi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lapsi.mp3",
@@ -5928,19 +5900,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on tyttö.",
-        "zh": "这是「女孩/女儿」。",
-        "en": "This is “girl / daughter”.",
+        "fi": "Hän on söpö 4-vuotias tyttö ja hänen nimi on Julia.",
+        "zh": "她是个可爱的四岁女孩，名叫Julia。",
+        "en": "She is a cute four-year-old girl, and her name is Julia.",
         "token": "tyttö",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tytto.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tytto.mp3",
@@ -6306,19 +6271,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on mies.",
-        "zh": "这是「男人/丈夫」。",
-        "en": "This is “man / husband”.",
+        "fi": "Olen suomalainen mies ja isä.",
+        "zh": "我是芬兰人，是男人，也是父亲。",
+        "en": "I am a Finnish man and a father.",
         "token": "mies",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-mies.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.7,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-mies.mp3",
@@ -6432,19 +6390,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on nainen.",
-        "zh": "这是「女人/妻子」。",
-        "en": "This is “woman / wife”.",
+        "fi": "Olga Uitto on venäläinen nainen.",
+        "zh": "Olga Uitto是一位俄罗斯女性。",
+        "en": "Olga Uitto is a Russian woman.",
         "token": "nainen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-nainen.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-nainen.mp3",
@@ -6558,19 +6509,12 @@
       },
       "topicId": "family",
       "example": {
-        "fi": "Tämä on naapuri.",
-        "zh": "这是「邻居」。",
-        "en": "This is “neighbor”.",
+        "fi": "Sinä olet meidän uusi naapuri.",
+        "zh": "你是我们的新邻居。",
+        "en": "You are our new neighbour.",
         "token": "naapuri",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-naapuri.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-naapuri.mp3",
@@ -7566,19 +7510,12 @@
       },
       "topicId": "personal-info",
       "example": {
-        "fi": "Tämä on etunimi.",
-        "zh": "这是「名」。",
-        "en": "This is “first name”.",
+        "fi": "Etunimi on Pedro ja sukunimi Ribeiro.",
+        "zh": "名是Pedro，姓是Ribeiro。",
+        "en": "The first name is Pedro and the surname is Ribeiro.",
         "token": "etunimi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-etunimi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-etunimi.mp3",
@@ -7692,19 +7629,12 @@
       },
       "topicId": "personal-info",
       "example": {
-        "fi": "Tämä on sukunimi.",
-        "zh": "这是「姓」。",
-        "en": "This is “last name”.",
+        "fi": "Minun nimi kirjoitetaan P – Ä – I – V – I ja sukunimi K – O – S – K – E – L – A.",
+        "zh": "我的名字拼作P–Ä–I–V–I，姓拼作K–O–S–K–E–L–A。",
+        "en": "My first name is spelled P – Ä – I – V – I and my surname K – O – S – K – E – L – A.",
         "token": "sukunimi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-sukunimi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-sukunimi.mp3",
@@ -9330,19 +9260,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on viikko.",
-        "zh": "这是「周」。",
-        "en": "This is “week”.",
-        "token": "viikko",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-viikko.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "fi": "Kolme kertaa viikossa!",
+        "zh": "每周三次！",
+        "en": "Three times a week!",
+        "token": "viikossa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-viikko.mp3",
@@ -9582,19 +9505,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on tunti.",
-        "zh": "这是「小时」。",
-        "en": "This is “hour”.",
-        "token": "tunti",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tunti.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Uimme kaksi tuntia.",
+        "zh": "我们游泳两个小时。",
+        "en": "We swim for two hours.",
+        "token": "tuntia",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tunti.mp3",
@@ -10338,19 +10254,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on ilta.",
-        "zh": "这是「晚上」。",
-        "en": "This is “evening”.",
-        "token": "ilta",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ilta.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Äiti menee Emman kanssa illalla ostoksille.",
+        "zh": "妈妈晚上和Emma一起去买东西。",
+        "en": "Mum goes shopping with Emma in the evening.",
+        "token": "illalla",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ilta.mp3",
@@ -10464,19 +10373,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on yö.",
-        "zh": "这是「夜晚」。",
-        "en": "This is “night”.",
-        "token": "yö",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-yo.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.85,
-          "reviewStatus": "pending"
-        }
+        "fi": "Yöllä on niin valoisaa, että on vaikea nukkua.",
+        "zh": "夜里太亮了，很难入睡。",
+        "en": "At night it is so bright that it is hard to sleep.",
+        "token": "yöllä",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-yo.mp3",
@@ -10590,19 +10492,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on maanantai.",
-        "zh": "这是「星期一」。",
-        "en": "This is “monday”.",
+        "fi": "Kurssipäivät ovat maanantai, keskiviikko ja torstai.",
+        "zh": "上课日是周一、周三和周四。",
+        "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "maanantai",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-maanantai.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.11,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-maanantai.mp3",
@@ -10842,19 +10737,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on keskiviikko.",
-        "zh": "这是「星期三」。",
-        "en": "This is “wednesday”.",
+        "fi": "Kurssipäivät ovat maanantai, keskiviikko ja torstai.",
+        "zh": "上课日是周一、周三和周四。",
+        "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "keskiviikko",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-keskiviikko.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-keskiviikko.mp3",
@@ -10968,19 +10856,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on torstai.",
-        "zh": "这是「星期四」。",
-        "en": "This is “thursday”.",
+        "fi": "Kurssipäivät ovat maanantai, keskiviikko ja torstai.",
+        "zh": "上课日是周一、周三和周四。",
+        "en": "The course days are Monday, Wednesday and Thursday.",
         "token": "torstai",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-torstai.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.11,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-torstai.mp3",
@@ -11220,19 +11101,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on lauantai.",
-        "zh": "这是「星期六」。",
-        "en": "This is “saturday”.",
+        "fi": "Tänään on lauantai 3. syyskuuta.",
+        "zh": "今天是9月3日，星期六。",
+        "en": "Today is Saturday, 3 September.",
         "token": "lauantai",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lauantai.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lauantai.mp3",
@@ -12480,19 +12354,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on syyskuu.",
-        "zh": "这是「九月」。",
-        "en": "This is “september”.",
-        "token": "syyskuu",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-syyskuu.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "fi": "Tänään on lauantai 3. syyskuuta.",
+        "zh": "今天是9月3日，星期六。",
+        "en": "Today is Saturday, 3 September.",
+        "token": "syyskuuta",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-syyskuu.mp3",
@@ -12732,19 +12599,12 @@
       },
       "topicId": "time",
       "example": {
-        "fi": "Tämä on marraskuu.",
-        "zh": "这是「十一月」。",
-        "en": "This is “november”.",
-        "token": "marraskuu",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-marraskuu.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.54,
-          "reviewStatus": "pending"
-        }
+        "fi": "Nauti nyt, marraskuussa on sitten pimeää.",
+        "zh": "现在好好享受吧，到十一月天就黑了。",
+        "en": "Enjoy it now; in November it will be dark.",
+        "token": "marraskuussa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-marraskuu.mp3",
@@ -13362,19 +13222,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on kolme.",
-        "zh": "这是「三」。",
-        "en": "This is “three”.",
+        "fi": "Meillä on kolme eri annosta: kanarisotto, kurpitsakeitto ja savulohisalaatti.",
+        "zh": "我们有三种不同的餐：鸡肉烩饭、南瓜汤和烟熏三文鱼沙拉。",
+        "en": "We have three different dishes: chicken risotto, pumpkin soup and smoked salmon salad.",
         "token": "kolme",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kolme.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kolme.mp3",
@@ -13488,19 +13341,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on neljä.",
-        "zh": "这是「四」。",
-        "en": "This is “four”.",
+        "fi": "Talossa on neljä kerrosta.",
+        "zh": "这栋楼有四层。",
+        "en": "The building has four floors.",
         "token": "neljä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-nelja.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.16,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-nelja.mp3",
@@ -13866,19 +13712,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on seitsemän.",
-        "zh": "这是「七」。",
-        "en": "This is “seven”.",
+        "fi": "Yhteensä seitsemän.",
+        "zh": "总共七个。",
+        "en": "Seven in total.",
         "token": "seitsemän",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-seitseman.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-seitseman.mp3",
@@ -14244,19 +14083,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on kymmenen.",
-        "zh": "这是「十」。",
-        "en": "This is “ten”.",
+        "fi": "Oho, kello on jo melkein kymmenen!",
+        "zh": "哎呀，都快十点了！",
+        "en": "Wow, it's almost ten o'clock already!",
         "token": "kymmenen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kymmenen.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.11,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kymmenen.mp3",
@@ -15630,19 +15462,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on ensimmäinen.",
-        "zh": "这是「第一」。",
-        "en": "This is “first”.",
+        "fi": "Tänään on Alexin ensimmäinen työpäivä Mix-Elektro Oy:ssä.",
+        "zh": "今天是Alex在Mix-Elektro公司的第一天上班。",
+        "en": "Today is Alex's first working day at Mix-Elektro Ltd.",
         "token": "ensimmäinen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ensimmainen.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ensimmainen.mp3",
@@ -16386,19 +16211,12 @@
       },
       "topicId": "numbers",
       "example": {
-        "fi": "Tämä on kaikki.",
-        "zh": "这是「所有」。",
-        "en": "This is “all”.",
+        "fi": "Kaikki muut vuorot on varattu.",
+        "zh": "其他所有时段都订满了。",
+        "en": "All the other slots are booked.",
         "token": "kaikki",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kaikki.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kaikki.mp3",
@@ -17016,19 +16834,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on huone.",
-        "zh": "这是「房间」。",
-        "en": "This is “room”.",
+        "fi": "Meillä on huone hotelli Pirkassa.",
+        "zh": "我们在Pirkka酒店订了一个房间。",
+        "en": "We have a room at the Hotel Pirkka.",
         "token": "huone",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-huone.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.85,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-huone.mp3",
@@ -17142,19 +16953,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on keittiö.",
-        "zh": "这是「厨房」。",
-        "en": "This is “kitchen”.",
+        "fi": "Asunnossa on kaksi huonetta ja keittiö.",
+        "zh": "这套公寓有两间房和一间厨房。",
+        "en": "The apartment has two rooms and a kitchen.",
         "token": "keittiö",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-keittio.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-keittio.mp3",
@@ -17268,19 +17072,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on olohuone.",
-        "zh": "这是「客厅」。",
-        "en": "This is “living room”.",
-        "token": "olohuone",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-olohuone.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "fi": "Vie vaikka tämä lamppu pöydälle olohuoneeseen.",
+        "zh": "你就把这盏灯放到客厅的桌子上吧。",
+        "en": "Why don't you take this lamp to the table in the living room.",
+        "token": "olohuoneeseen",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-olohuone.mp3",
@@ -17772,19 +17569,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on ovi.",
-        "zh": "这是「门」。",
-        "en": "This is “door”.",
+        "fi": "Onko ovi auki?",
+        "zh": "门开着吗？",
+        "en": "Is the door open?",
         "token": "ovi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ovi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.66,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ovi.mp3",
@@ -17898,19 +17688,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on ikkuna.",
-        "zh": "这是「窗户」。",
-        "en": "This is “window”.",
-        "token": "ikkuna",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ikkuna.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.02,
-          "reviewStatus": "pending"
-        }
+        "fi": "Kalle katsoo ulos ikkunasta.",
+        "zh": "Kalle从窗户往外看。",
+        "en": "Kalle is looking out of the window.",
+        "token": "ikkunasta",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ikkuna.mp3",
@@ -18150,19 +17933,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on lattia.",
-        "zh": "这是「地板」。",
-        "en": "This is “floor”.",
-        "token": "lattia",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lattia.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Minä imuroin ja pesen lattiat sillä aikaa.",
+        "zh": "在那段时间我吸尘并擦洗地板。",
+        "en": "I vacuum and wash the floors meanwhile.",
+        "token": "lattiat",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lattia.mp3",
@@ -18402,19 +18178,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on pöytä.",
-        "zh": "这是「桌子」。",
-        "en": "This is “table”.",
-        "token": "pöytä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-poyta.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.11,
-          "reviewStatus": "pending"
-        }
+        "fi": "Vie vaikka tämä lamppu pöydälle olohuoneeseen.",
+        "zh": "你就把这盏灯放到客厅的桌子上吧。",
+        "en": "Why don't you take this lamp to the table in the living room.",
+        "token": "pöydälle",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-poyta.mp3",
@@ -18528,19 +18297,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on tuoli.",
-        "zh": "这是「椅子」。",
-        "en": "This is “chair”.",
-        "token": "tuoli",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tuoli.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "fi": "Minä kannan nämä tuolit.",
+        "zh": "我来搬这些椅子。",
+        "en": "I'll carry these chairs.",
+        "token": "tuolit",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tuoli.mp3",
@@ -18906,19 +18668,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on kaappi.",
-        "zh": "这是「柜子」。",
-        "en": "This is “closet”.",
-        "token": "kaappi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kaappi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "fi": "Voit laittaa sinun takin ja muut tavarat tuohon kaappiin.",
+        "zh": "你可以把外套和其他东西放进那个柜子里。",
+        "en": "You can put your coat and other things in that cupboard.",
+        "token": "kaappiin",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kaappi.mp3",
@@ -19158,19 +18913,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on lamppu.",
-        "zh": "这是「灯」。",
-        "en": "This is “light”.",
+        "fi": "Vie vaikka tämä lamppu pöydälle olohuoneeseen.",
+        "zh": "你就把这盏灯放到客厅的桌子上吧。",
+        "en": "Why don't you take this lamp to the table in the living room.",
         "token": "lamppu",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lamppu.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lamppu.mp3",
@@ -19284,19 +19032,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on avain.",
-        "zh": "这是「钥匙」。",
-        "en": "This is “key”.",
-        "token": "avain",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-avain.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Et tarvitse avainta, siinä on koodilukko.",
+        "zh": "你不需要钥匙，那里有密码锁。",
+        "en": "You don't need a key; there's a code lock.",
+        "token": "avainta",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-avain.mp3",
@@ -19788,19 +19529,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on jääkaappi.",
-        "zh": "这是「冰箱」。",
-        "en": "This is “refrigerator”.",
-        "token": "jääkaappi",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-jaakaappi.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.4,
-          "reviewStatus": "pending"
-        }
+        "fi": "Ja jos sinulla on omat eväät, voit laittaa ne tänne jääkaappiin.",
+        "zh": "如果你自带食物，可以放在这里的冰箱里。",
+        "en": "And if you bring your own food, you can put it here in the fridge.",
+        "token": "jääkaappiin",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-jaakaappi.mp3",
@@ -20166,19 +19900,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on suihku.",
-        "zh": "这是「淋浴」。",
-        "en": "This is “shower”.",
-        "token": "suihku",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-suihku.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "fi": "Käyn ensin suihkussa ja puen sitten päälle.",
+        "zh": "我先洗澡，然后穿衣服。",
+        "en": "I take a shower first and then get dressed.",
+        "token": "suihkussa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-suihku.mp3",
@@ -20292,19 +20019,12 @@
       },
       "topicId": "housing",
       "example": {
-        "fi": "Tämä on vuokra.",
-        "zh": "这是「租金」。",
-        "en": "This is “rent”.",
+        "fi": "Paljonko sen vuokra on?",
+        "zh": "它的租金是多少？",
+        "en": "How much is the rent?",
         "token": "vuokra",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-vuokra.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-vuokra.mp3",
@@ -21426,19 +21146,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Tämä on kana.",
-        "zh": "这是「鸡肉」。",
-        "en": "This is “chicken”.",
-        "token": "kana",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kana.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "fi": "No siinä on pastaa, maissia, oliiveja, valkosipulia, kanaa ja chiliöljyä.",
+        "zh": "嗯，里面有意大利面、玉米、橄榄、大蒜、鸡肉和辣椒油。",
+        "en": "Well, it has pasta, corn, olives, garlic, chicken and chilli oil.",
+        "token": "kanaa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kana.mp3",
@@ -21804,19 +21517,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Tämä on pasta.",
-        "zh": "这是「意大利面」。",
-        "en": "This is “pasta”.",
-        "token": "pasta",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-pasta.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "fi": "No siinä on pastaa, maissia, oliiveja, valkosipulia, kanaa ja chiliöljyä.",
+        "zh": "嗯，里面有意大利面、玉米、橄榄、大蒜、鸡肉和辣椒油。",
+        "en": "Well, it has pasta, corn, olives, garlic, chicken and chilli oil.",
+        "token": "pastaa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-pasta.mp3",
@@ -22056,19 +21762,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Tämä on salaatti.",
-        "zh": "这是「沙拉」。",
-        "en": "This is “salad”.",
+        "fi": "Tämä salaatti on tosi hyvää!",
+        "zh": "这份沙拉真好吃！",
+        "en": "This salad is really good!",
         "token": "salaatti",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-salaatti.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-salaatti.mp3",
@@ -24072,19 +23771,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Tämä on aamiainen.",
-        "zh": "这是「早餐」。",
-        "en": "This is “breakfast”.",
+        "fi": "Aamiainen on kello 7–10.",
+        "zh": "早餐时间是7点到10点。",
+        "en": "Breakfast is from 7 to 10.",
         "token": "aamiainen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-aamiainen.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-aamiainen.mp3",
@@ -24198,19 +23890,12 @@
       },
       "topicId": "food-drink",
       "example": {
-        "fi": "Tämä on lounas.",
-        "zh": "这是「午餐」。",
-        "en": "This is “lunch”.",
-        "token": "lounas",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lounas.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "fi": "Mäkelät istuvat keittiössä ja syövät lounasta.",
+        "zh": "Mäkelä一家坐在厨房里吃午饭。",
+        "en": "The Mäkeläs are sitting in the kitchen eating lunch.",
+        "token": "lounasta",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lounas.mp3",
@@ -27096,19 +26781,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on sininen.",
-        "zh": "这是蓝色的。",
-        "en": "This is blue.",
-        "token": "sininen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-sininen.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Hänellä on siniset silmät ja silmälasit.",
+        "zh": "她有一双蓝色的眼睛，还戴着眼镜。",
+        "en": "She has blue eyes and glasses.",
+        "token": "siniset",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-sininen.mp3",
@@ -27222,19 +26900,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on vihreä.",
-        "zh": "这是绿色的。",
-        "en": "This is green.",
-        "token": "vihreä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-vihrea.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.16,
-          "reviewStatus": "pending"
-        }
+        "fi": "Hänellä on vihreät silmät.",
+        "zh": "她有一双绿色的眼睛。",
+        "en": "She has green eyes.",
+        "token": "vihreät",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-vihrea.mp3",
@@ -27474,19 +27145,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on musta.",
-        "zh": "这是黑色的。",
-        "en": "This is black.",
+        "fi": "Minulla on musta kihara tukka ja tummat silmät.",
+        "zh": "我有一头黑色卷发和一双深色眼睛。",
+        "en": "I have black curly hair and dark eyes.",
         "token": "musta",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-musta.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-musta.mp3",
@@ -27726,19 +27390,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on harmaa.",
-        "zh": "这是灰色的。",
-        "en": "This is gray.",
+        "fi": "Jatka sit vielä noin 100 metriä eteenpäin, ja meidän talo on se iso harmaa talo vasemmalla puolella.",
+        "zh": "再往前走大约100米，我们家就是左边那栋灰色的大房子。",
+        "en": "Then keep going about 100 metres, and our house is the big grey one on the left.",
         "token": "harmaa",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-harmaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.02,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-harmaa.mp3",
@@ -27852,19 +27509,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on ruskea.",
-        "zh": "这是棕色的。",
-        "en": "This is brown.",
-        "token": "ruskea",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ruskea.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "fi": "Hänellä on ruskeat silmät.",
+        "zh": "她有一双棕色的眼睛。",
+        "en": "She has brown eyes.",
+        "token": "ruskeat",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ruskea.mp3",
@@ -28230,19 +27880,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on vaalea.",
-        "zh": "这是浅色的的。",
-        "en": "This is light.",
+        "fi": "Hänellä on pitkä vaalea suora tukka.",
+        "zh": "她留着金色长直发。",
+        "en": "She has long, fair, straight hair.",
         "token": "vaalea",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-vaalea.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.16,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-vaalea.mp3",
@@ -28356,19 +27999,12 @@
       },
       "topicId": "clothing",
       "example": {
-        "fi": "Tämä on tumma.",
-        "zh": "这是深色的的。",
-        "en": "This is dark.",
+        "fi": "Hänellä on lyhyt ja tumma kihara tukka.",
+        "zh": "她留着深色短卷发。",
+        "en": "She has short, dark, curly hair.",
         "token": "tumma",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tumma.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.16,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tumma.mp3",
@@ -29238,19 +28874,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Tämä on silmä.",
-        "zh": "这是「眼睛」。",
-        "en": "This is “eyes”.",
-        "token": "silmä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-silma.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "fi": "Minulla on musta kihara tukka ja tummat silmät.",
+        "zh": "我有一头黑色卷发和一双深色眼睛。",
+        "en": "I have black curly hair and dark eyes.",
+        "token": "silmät",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-silma.mp3",
@@ -29742,19 +29371,12 @@
       },
       "topicId": "health",
       "example": {
-        "fi": "Tämä on hammas.",
-        "zh": "这是「牙齿」。",
-        "en": "This is “teeth”.",
-        "token": "hammas",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-hammas.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Yhdeksältä lapset pesevät hampaat.",
+        "zh": "九点时孩子们刷牙。",
+        "en": "At nine the children brush their teeth.",
+        "token": "hampaat",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-hammas.mp3",
@@ -33618,19 +33240,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä rakastan.",
-        "zh": "我爱。",
-        "en": "I love.",
+        "fi": "Minä rakastan häntä.",
+        "zh": "我爱他。",
+        "en": "I love him.",
         "token": "rakastan",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-rakastaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.85,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-rakastaa.mp3",
@@ -33689,19 +33304,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä näen.",
-        "zh": "我看见。",
-        "en": "I see.",
-        "token": "näen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-nahda.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.66,
-          "reviewStatus": "pending"
-        }
+        "fi": "He haluavat nähdä, mitä pihalla tapahtuu.",
+        "zh": "他们想看看院子里发生了什么。",
+        "en": "They want to see what is happening in the yard.",
+        "token": "nähdä",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-nahda.mp3",
@@ -33760,19 +33368,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä katson.",
-        "zh": "我看。",
-        "en": "I look at.",
-        "token": "katson",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-katsoa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Ruoan jälkeen lapset haluavat katsoa televisiota.",
+        "zh": "饭后孩子们想看电视。",
+        "en": "After the meal, the children want to watch TV.",
+        "token": "katsoa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-katsoa.mp3",
@@ -33973,19 +33574,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä luen.",
-        "zh": "我读。",
-        "en": "I read.",
+        "fi": "Sen jälkeen teen keittiössä aamupalan ja luen lehteä.",
+        "zh": "之后我在厨房做早餐并看报纸。",
+        "en": "After that I make breakfast in the kitchen and read the paper.",
         "token": "luen",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-lukea.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.75,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-lukea.mp3",
@@ -34044,19 +33638,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä kirjoitan.",
-        "zh": "我写。",
-        "en": "I write.",
-        "token": "kirjoitan",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kirjoittaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "fi": "Voisitteko kirjoittaa tähän henkilötiedot.",
+        "zh": "您能在这里填写个人信息吗？",
+        "en": "Could you write your personal details here?",
+        "token": "kirjoittaa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kirjoittaa.mp3",
@@ -34257,19 +33844,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä soitan.",
-        "zh": "我打电话/演奏。",
-        "en": "I call.",
-        "token": "soitan",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-soittaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.06,
-          "reviewStatus": "pending"
-        }
+        "fi": "Tänään Pedro soittaa Mikolle videopuhelun.",
+        "zh": "今天Pedro给Mikko打视频电话。",
+        "en": "Today Pedro is calling Mikko on video.",
+        "token": "soittaa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-soittaa.mp3",
@@ -34683,19 +34263,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä etsin.",
-        "zh": "我寻找。",
-        "en": "I look for.",
+        "fi": "Minä etsin töitä, mutta se ei ole helppoa.",
+        "zh": "我在找工作，但那并不容易。",
+        "en": "I'm looking for work, but it isn't easy.",
         "token": "etsin",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-etsia.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-etsia.mp3",
@@ -35180,19 +34753,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä odotan.",
-        "zh": "我等待。",
-        "en": "I wait.",
-        "token": "odotan",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-odottaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.21,
-          "reviewStatus": "pending"
-        }
+        "fi": "Yhdeksältä Alexin pomo Jari odottaa Alexia yrityksen pääovella.",
+        "zh": "九点时，Alex的老板Jari在公司正门口等他。",
+        "en": "At nine, Alex's boss Jari is waiting for him at the company's main door.",
+        "token": "odottaa",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-odottaa.mp3",
@@ -35464,19 +35030,12 @@
       },
       "topicId": "common-verbs",
       "example": {
-        "fi": "Minä tiedän.",
-        "zh": "我知道。",
-        "en": "I know.",
-        "token": "tiedän",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tietaa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.9,
-          "reviewStatus": "pending"
-        }
+        "fi": "Hyvä tietää.",
+        "zh": "知道了。",
+        "en": "Good to know.",
+        "token": "tietää",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tietaa.mp3",
@@ -35961,19 +35520,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Tämä on tie.",
-        "zh": "这是「道路」。",
-        "en": "This is “road”.",
-        "token": "tie",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tie.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "fi": "Tässä vieressä on kioski ja tien toisella puolella on pizzeria.",
+        "zh": "旁边有个小卖部，马路对面是一家披萨店。",
+        "en": "Next to this is a kiosk, and across the street is a pizzeria.",
+        "token": "tien",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tie.mp3",
@@ -37221,19 +36773,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Tämä on metro.",
-        "zh": "这是「地铁」。",
-        "en": "This is “subway”.",
-        "token": "metro",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-metro.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.11,
-          "reviewStatus": "pending"
-        }
+        "fi": "Menen kotiin ensin bussilla ja sitten metrolla.",
+        "zh": "我先坐公交，再坐地铁回家。",
+        "en": "I go home first by bus and then by metro.",
+        "token": "metrolla",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-metro.mp3",
@@ -37851,19 +37396,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Tämä on vene.",
-        "zh": "这是「小船」。",
-        "en": "This is “boat”.",
-        "token": "vene",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-vene.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.8,
-          "reviewStatus": "pending"
-        }
+        "fi": "Menemme sinne heidän uudella veneellä.",
+        "zh": "我们坐他们的新船去那里。",
+        "en": "We're going there in their new boat.",
+        "token": "veneellä",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-vene.mp3",
@@ -38103,19 +37641,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Tämä on matka.",
-        "zh": "这是「旅行/路程」。",
-        "en": "This is “trip/journey”.",
+        "fi": "Meillä oli mukava matka, vaikka juna oli melkein puoli tuntia myöhässä.",
+        "zh": "我们一路很愉快，虽然火车晚了将近半小时。",
+        "en": "We had a pleasant trip, although the train was almost half an hour late.",
         "token": "matka",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-matka.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 1.94,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-matka.mp3",
@@ -38859,19 +38390,12 @@
       },
       "topicId": "city-transport",
       "example": {
-        "fi": "Tämä on risteys.",
-        "zh": "这是「十字路口」。",
-        "en": "This is “intersection”.",
-        "token": "risteys",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-risteys.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.35,
-          "reviewStatus": "pending"
-        }
+        "fi": "No kävele sinne päin ja käänny ekasta risteyksestä oikealle Puistotielle.",
+        "zh": "那就朝那边走，在第一个十字路口右拐到Puistotie。",
+        "en": "Well, walk that way and turn right at the first intersection onto Puistotie.",
+        "token": "risteyksestä",
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-risteys.mp3",
@@ -40119,19 +39643,12 @@
       },
       "topicId": "pronouns",
       "example": {
-        "fi": "Sana “me” on tärkeä.",
-        "zh": "「me」这个词很重要。",
-        "en": "The word “me” is important.",
+        "fi": "Brasiliassa me puhumme portugalia.",
+        "zh": "在巴西我们说葡萄牙语。",
+        "en": "In Brazil we speak Portuguese.",
         "token": "me",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-me.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.86,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-me.mp3",
@@ -40371,19 +39888,12 @@
       },
       "topicId": "pronouns",
       "example": {
-        "fi": "Sana “he” on tärkeä.",
-        "zh": "「he」这个词很重要。",
-        "en": "The word “he” is important.",
+        "fi": "He ovat Mäkelän perheen naapurit.",
+        "zh": "他们是Mäkelä一家的邻居。",
+        "en": "They are the Mäkelä family's neighbours.",
         "token": "he",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-he.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 3.05,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-he.mp3",
@@ -40623,19 +40133,12 @@
       },
       "topicId": "demonstratives",
       "example": {
-        "fi": "Sana “tuo” on tärkeä.",
-        "zh": "「tuo」这个词很重要。",
-        "en": "The word “tuo” is important.",
+        "fi": "No, ota tuo pieni laatikko ja vie se keittiöön.",
+        "zh": "来，把那个小盒子拿起送到厨房。",
+        "en": "Well, take that small box and bring it to the kitchen.",
         "token": "tuo",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tuo.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.3,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tuo.mp3",
@@ -41001,19 +40504,12 @@
       },
       "topicId": "question-words",
       "example": {
-        "fi": "Sana “kuka” on tärkeä.",
-        "zh": "「kuka」这个词很重要。",
-        "en": "The word “kuka” is important.",
+        "fi": "Hei, kuka sinä olet?",
+        "zh": "嗨，你是谁？",
+        "en": "Hi, who are you?",
         "token": "kuka",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kuka.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.86,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kuka.mp3",
@@ -41954,19 +41450,12 @@
       },
       "topicId": "adverbs",
       "example": {
-        "fi": "Sana “kyllä” on tärkeä.",
-        "zh": "「kyllä」这个词很重要。",
-        "en": "The word “kyllä” is important.",
+        "fi": "Kyllä on.",
+        "zh": "是的，有。",
+        "en": "Yes, there is.",
         "token": "kyllä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kylla.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.86,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kylla.mp3",
@@ -42080,19 +41569,12 @@
       },
       "topicId": "colloquial",
       "example": {
-        "fi": "Sana “joo” on tärkeä.",
-        "zh": "「joo」这个词很重要。",
-        "en": "The word “joo” is important.",
+        "fi": "Joo, mutta me muutamme syyskuussa.",
+        "zh": "是的，不过我们九月要搬家。",
+        "en": "Yes, but we're moving in September.",
         "token": "joo",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-joo.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.54,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-joo.mp3",
@@ -42206,19 +41688,12 @@
       },
       "topicId": "adverbs",
       "example": {
-        "fi": "Sana “myös” on tärkeä.",
-        "zh": "「myös」这个词很重要。",
-        "en": "The word “myös” is important.",
+        "fi": "Samalla kurssilla ovat myös Olga ja Alex.",
+        "zh": "同一门课上还有Olga和Alex。",
+        "en": "Olga and Alex are on the same course too.",
         "token": "myös",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-myos.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.76,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-myos.mp3",
@@ -42332,19 +41807,12 @@
       },
       "topicId": "place-words",
       "example": {
-        "fi": "Sana “täällä” on tärkeä.",
-        "zh": "「täällä」这个词很重要。",
-        "en": "The word “täällä” is important.",
+        "fi": "Anteeksi, onko täällä suomen kurssi?",
+        "zh": "打扰一下，这里有芬兰语课吗？",
+        "en": "Excuse me, is there a Finnish course here?",
         "token": "täällä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-taalla.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 3.05,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-taalla.mp3",
@@ -42458,19 +41926,12 @@
       },
       "topicId": "place-words",
       "example": {
-        "fi": "Sana “tuolla” on tärkeä.",
-        "zh": "「tuolla」这个词很重要。",
-        "en": "The word “tuolla” is important.",
+        "fi": "Tuolla on meidän it-osasto.",
+        "zh": "那边是我们的IT部门。",
+        "en": "Over there is our IT department.",
         "token": "tuolla",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tuolla.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.45,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tuolla.mp3",
@@ -42584,19 +42045,12 @@
       },
       "topicId": "place-words",
       "example": {
-        "fi": "Sana “siellä” on tärkeä.",
-        "zh": "「siellä」这个词很重要。",
-        "en": "The word “siellä” is important.",
+        "fi": "Milloin siellä on näyttö?",
+        "zh": "那里什么时候有看房？",
+        "en": "When is the viewing there?",
         "token": "siellä",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-siella.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.45,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-siella.mp3",
@@ -42710,19 +42164,12 @@
       },
       "topicId": "direction",
       "example": {
-        "fi": "Sana “ylös” on tärkeä.",
-        "zh": "「ylös」这个词很重要。",
-        "en": "The word “ylös” is important.",
+        "fi": "Me menemme jo ylös.",
+        "zh": "我们这就上楼了。",
+        "en": "We're going upstairs now.",
         "token": "ylös",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-ylos.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.62,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-ylos.mp3",
@@ -42962,19 +42409,12 @@
       },
       "topicId": "direction",
       "example": {
-        "fi": "Sana “sisään” on tärkeä.",
-        "zh": "「sisään」这个词很重要。",
-        "en": "The word “sisään” is important.",
+        "fi": "Nainen kantaa laatikot kadulta sisään taloon.",
+        "zh": "女人把箱子从街上搬进屋子里。",
+        "en": "The woman carries the boxes from the street into the house.",
         "token": "sisään",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-sisaan.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.5,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-sisaan.mp3",
@@ -43466,19 +42906,12 @@
       },
       "topicId": "postpositions",
       "example": {
-        "fi": "Sana “kanssa” on tärkeä.",
-        "zh": "「kanssa」这个词很重要。",
-        "en": "The word “kanssa” is important.",
+        "fi": "Hän on naimisissa Veijon kanssa.",
+        "zh": "她和Veijo结婚了。",
+        "en": "She is married to Veijo.",
         "token": "kanssa",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-kanssa.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 2.62,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-kanssa.mp3",
@@ -43718,19 +43151,12 @@
       },
       "topicId": "conjunctions",
       "example": {
-        "fi": "Sana “tai” on tärkeä.",
-        "zh": "「tai」这个词很重要。",
-        "en": "The word “tai” is important.",
+        "fi": "Ja jos jaksamme, käymme ehkä myös Muurimuseossa tai Särkänniemen huvipuistossa.",
+        "zh": "如果还有精力，我们也许还会去城墙博物馆或Särkänniemi游乐园。",
+        "en": "And if we have the energy, we might also visit the Wall Museum or the Särkänniemi amusement park.",
         "token": "tai",
-        "source": "template",
-        "reviewStatus": "auto-derived",
-        "audio": {
-          "path": "assets/audio/examples/xw-tai.mp3",
-          "source": "tts",
-          "license": "Google Cloud TTS output (see https://cloud.google.com/text-to-speech/docs/overview)",
-          "durationSec": 3.46,
-          "reviewStatus": "pending"
-        }
+        "source": "manual",
+        "reviewStatus": "human-reviewed"
       },
       "audio": {
         "path": "assets/audio/words/xw-tai.mp3",

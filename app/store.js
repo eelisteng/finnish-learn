@@ -112,6 +112,9 @@
       // Groups finished on the current local day; reset when the day rolls over.
       todayLog: { day: null, groups: [] },
       groups: {},
+      // 文库 reading progress: { read: { [textId]: isoDate } }. Deliberately
+      // separate from groups so reading never touches practice progress.
+      library: { read: {} },
       games: {},
       mistakes: {},
       streak: { days: [], longest: 0, lastDay: null },
@@ -132,6 +135,7 @@
     const base = defaults()
     state = { ...base, ...state, preferences: { ...base.preferences, ...(state.preferences ?? {}) } }
     state.groups = state.groups ?? {}
+    state.library = { read: {}, ...(state.library ?? {}) }
     state.games = state.games ?? {}
     state.mistakes = state.mistakes ?? {}
     state.streak = normalizeStreak(state.streak)
@@ -368,6 +372,7 @@
       preferences: state.preferences,
       onboarded: state.onboarded === true,
       groups: state.groups,
+      library: state.library ?? { read: {} },
       games: state.games ?? {},
       mistakes: state.mistakes,
       streak: normalizeStreak(state.streak),
@@ -471,6 +476,9 @@
         ? { ...local, count: Math.max(Number(local.count ?? 0), Number(m.count ?? 0)), lastWrongAt: [local.lastWrongAt, m.lastWrongAt].filter(Boolean).sort().pop() ?? null }
         : { ...m }
     }
+    for (const id of Object.keys(data.library?.read ?? {})) {
+      if (!state.library.read[id]) state.library.read[id] = data.library.read[id]
+    }
     if (data.streak) mergeStreak(state, data.streak)
     const seen = new Set(state.eventLog.map((e) => e.id ?? `${e.anonId}:${e.clientSeq}`))
     for (const e of data.eventLog ?? []) {
@@ -484,6 +492,7 @@
   function overwrite(state, file) {
     const data = file.data
     state.groups = JSON.parse(JSON.stringify(data.groups ?? {}))
+    state.library = { read: {}, ...(data.library ?? {}) }
     state.games = JSON.parse(JSON.stringify(data.games ?? {}))
     state.mistakes = JSON.parse(JSON.stringify(data.mistakes ?? {}))
     state.streak = normalizeStreak(data.streak)

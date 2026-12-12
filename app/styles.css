@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(24,95,165,.35);o
 .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;letter-spacing:.5px}
 .brand h1{font-size:17px;font-weight:600;margin:0}
 .brand p{font-size:11px;color:var(--muted);margin:0}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:500;transition:.15s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:500;transition:.15s;white-space:nowrap}
 .btn:hover{border-color:var(--blue);transform:translateY(-1px)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:hover{background:var(--blue-hover)}
@@ -811,16 +811,6 @@ body.shell-focus{background:var(--focus-canvas)}
 .lvgrid.compact .lvcard b{font-size:16px}
 
 /* ── 短文 ──────────────────────────────────────────────────── */
-.soon{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:26px 22px 34px;text-align:center;box-shadow:var(--shadow)}
-/* The illustration carries its own flat light backdrop, so it sits on a fixed
-   plate instead of a theme colour: the art reads the same in all four palettes. */
-.soon-art{max-width:440px;margin:0 auto 18px;border-radius:16px;overflow:hidden;background:#E2F1F5;border:1px solid var(--line-soft)}
-.soon-art img{display:block;width:100%;height:auto}
-.soon h3{font-size:18px;font-weight:650;margin:0 0 6px}
-.soon p{max-width:520px;margin:0 auto 14px;font-size:13.5px;color:var(--muted)}
-.soon-list{list-style:none;padding:0;margin:0 auto 12px;max-width:420px;display:grid;gap:8px;text-align:left}
-.soon-list li{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:9px 12px;font-size:13px}
-.soon-list .ico{color:var(--teal);width:16px;height:16px}
 
 /* ── about / GitHub dialog ─────────────────────────────────── */
 .modal.about{max-width:560px}
@@ -953,4 +943,48 @@ body.intro-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .intro,.splash-body,.splash-aurora i,.splash-tap,.splash-scene{animation:none}
   .shell-search,.tab,.shell-ico{transition:none}
+}
+
+/* ── 文库 (library) ───────────────────────────────────────── */
+.lib-book{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.lib-book:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.lib-cover{flex:0 0 auto;width:74px;height:98px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.3;padding:6px}
+.lib-book-meta{flex:1;min-width:0;display:grid;gap:4px}
+.lib-book-meta b{font-size:16px}
+.lib-book-meta small{font-size:12px;color:var(--muted)}
+.lib-bar{display:block;height:5px;border-radius:3px;background:var(--muted);overflow:hidden;margin:4px 0 2px}
+.lib-bar i{display:block;height:100%;background:var(--blue)}
+.lib-chapter{margin:18px 0 0}
+.lib-chapter h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.lib-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.lib-item:hover{border-color:var(--blue)}
+.lib-item b{flex:1;min-width:0;font-weight:500}
+.lib-item.vocab{background:var(--bg)}
+.lib-item.read b{color:var(--muted)}
+.lib-tick{flex:0 0 auto;color:var(--teal);font-size:13px;min-width:14px;text-align:right}
+.lib-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lib-lines{display:grid;gap:2px}
+.lib-line{display:grid;grid-template-columns:minmax(0,118px) 1fr;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;cursor:pointer}
+.lib-line.prose{grid-template-columns:1fr}
+.lib-line:hover{background:var(--bg)}
+.lib-line.playing{background:var(--blue-soft)}
+.lib-who{font-size:12px;font-weight:600;color:var(--blue)}
+.lib-say{font-size:15px;line-height:1.6}
+.lib-w{background:none;color:inherit;border:0;border-bottom:1.5px dotted var(--blue);padding:0;cursor:pointer;font:inherit}
+.lib-w:hover{background:var(--blue-soft)}
+.lib-foot{display:flex;align-items:center;gap:10px;margin:16px 0 8px}
+.lib-chapter-vocab{margin-top:8px}
+.lib-vocab{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.lib-vocab li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.lib-vocab-fi{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.lib-vocab-fi b{font-weight:600}
+.lib-std{color:var(--muted);font-size:12px}
+.lib-vocab-zh{color:var(--muted)}
+.lib-card-link{background:none;border:0;padding:0;color:var(--blue);font-size:12px;cursor:pointer}
+.lib-pop-zh{font-size:15px;margin:0 0 6px}
+.lib-pop-std{font-size:13px;color:var(--muted);margin:0 0 10px}
+@media (max-width:560px){
+  .lib-line{grid-template-columns:1fr;gap:2px}
+  .lib-vocab li{grid-template-columns:1fr;gap:4px}
+  .lib-book{flex-wrap:wrap}
 }

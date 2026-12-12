@@ -1,0 +1,16 @@
+{
+  "kind": {
+    "Minkänäköinen hän on?": "pattern"
+  },
+  "speakers": {
+    "ch4-mina": {
+      "0": "Olga", "1": "Olga", "2": "Olga",
+      "3": "Alex", "4": "Alex", "5": "Alex", "6": "Alex",
+      "7": "Pedro", "8": "Pedro", "9": "Pedro"
+    },
+    "ch5-meidan-tavallinen-paiva": {
+      "0": "Lauri", "1": "Lauri", "2": "Lauri", "3": "Lauri", "4": "Lauri",
+      "5": "Lauri", "6": "Lauri", "7": "Lauri", "8": "Lauri", "9": "Lauri"
+    }
+  }
+}

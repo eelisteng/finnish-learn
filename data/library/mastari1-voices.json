@@ -1,0 +1,23 @@
+{
+  "narrator": "fi-FI-Chirp3-HD-Leda",
+  "speakers": {
+    "Pedro": "fi-FI-Chirp3-HD-Achird",
+    "Alex": "fi-FI-Chirp3-HD-Algenib",
+    "Mikko": "fi-FI-Chirp3-HD-Algieba",
+    "Jari": "fi-FI-Chirp3-HD-Alnilam",
+    "Lauri": "fi-FI-Chirp3-HD-Charon",
+    "Kalle": "fi-FI-Chirp3-HD-Enceladus",
+    "Huoltomies": "fi-FI-Chirp3-HD-Fenrir",
+    "Hotellivirkailija": "fi-FI-Chirp3-HD-Iapetus",
+    "Hanna": "fi-FI-Chirp3-HD-Achernar",
+    "Olga": "fi-FI-Chirp3-HD-Aoede",
+    "Kyllikki": "fi-FI-Chirp3-HD-Autonoe",
+    "Janita": "fi-FI-Chirp3-HD-Callirrhoe",
+    "Opettaja": "fi-FI-Chirp3-HD-Despina",
+    "Emma": "fi-FI-Chirp3-HD-Erinome",
+    "Kurssisihteeri": "fi-FI-Chirp3-HD-Gacrux",
+    "Myyjä": "fi-FI-Chirp3-HD-Kore",
+    "Tarjoilija": "fi-FI-Chirp3-HD-Laomedeia"
+  },
+  "guessed": ["Myyjä", "Tarjoilija", "Hotellivirkailija", "Kurssisihteeri"]
+}

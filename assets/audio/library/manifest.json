@@ -1,0 +1,3140 @@
+{
+  "languageCode": "fi-FI",
+  "speakingRate": 0.9,
+  "ssmlKinds": [
+    "library"
+  ],
+  "generatedAt": "2026-12-13T00:06:36+0800",
+  "clips": [
+    {
+      "kind": "library",
+      "id": "ch0-pedro-ribeiro-01",
+      "text": "Pedro on brasiliainen opiskelija. Hän asuu nyt Suomessa, koska hänellä on suomalainen tyttöystävä Hanna. Pedro on nyt suomen kurssilla. Samalla kurssilla ovat myös Olga ja Alex.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch0-pedro-ribeiro-01.mp3",
+      "durationSec": 16.34,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch0-hanna-lahtinen-01",
+      "text": "Hanna on suomalainen opiskelija. Hän opiskelee ammattikorkeakoulussa ja on myös töissä kaupassa. Hanna ja Pedro asuvat Puisototiellä Helsingissä. He ovat Mäkelän perheen naapurit.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch0-hanna-lahtinen-01.mp3",
+      "durationSec": 15.55,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch0-olga-julia-ja-veijo-uitto-01",
+      "text": "Olga Uitto on venäläinen nainen. Hän on naimisissa Veijon kanssa. Veijo on suomalainen. Heillä on yksi lapsi, Julia, joka on 4 vuotta. Olga opiskelee suomea kurssilla. Veijo on töissä. Hän on bussikuski.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch0-olga-julia-ja-veijo-uitto-01.mp3",
+      "durationSec": 19.61,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch0-alex-berger-01",
+      "text": "Alex on kotoisin Etelä-Afrikasta. Hän on töissä suomalaisessa yrityksessä ja hän opiskelee suomea kurssilla.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch0-alex-berger-01.mp3",
+      "durationSec": 8.76,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch0-makelan-perhe-01",
+      "text": "Mäkelät ovat tavallinen suomalainen perhe. He asuvat Puisototiellä Helsingissä. Lauri Mäkelä on kokki. Tuula Mäkelä on töissä apteekissa. Kalle on 12 vuotta ja hän on koulussa. Emma on 5-vuotias. Hän on päiväkodissa.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch0-makelan-perhe-01.mp3",
+      "durationSec": 20.76,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-01",
+      "text": "Anteeksi, onko täällä suomen kurssi?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-01.mp3",
+      "durationSec": 3.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-02",
+      "text": "Joo, on. Tämä on Suomi 1.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-02.mp3",
+      "durationSec": 4.75,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-03",
+      "text": "Hyvä. Onko tämä paikka vapaa?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-03.mp3",
+      "durationSec": 2.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-04",
+      "text": "On.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-04.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-05",
+      "text": "Kiva. Hei, minä olen Alex. Kuka sinä olet?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-05.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-06",
+      "text": "Minä olen Olga. Hauska tutustua!",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-06.mp3",
+      "durationSec": 3.65,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-07",
+      "text": "Kiitos samoin!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-07.mp3",
+      "durationSec": 1.75,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-08",
+      "text": "Moi Olga! Mitä kuuluu?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-08.mp3",
+      "durationSec": 2.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-09",
+      "text": "Terve Pedro! Kiitos, minulle kuuluu hyvää. Entä sinulle?",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-09.mp3",
+      "durationSec": 5.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-10",
+      "text": "Ihan hyvää, kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-10.mp3",
+      "durationSec": 2.02,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-11",
+      "text": "Alex, tässä on Pedro.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-11.mp3",
+      "durationSec": 2.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-12",
+      "text": "Hei Pedro. Minun nimi on Alex. Hauska tutustua!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-12.mp3",
+      "durationSec": 4.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-13",
+      "text": "Hauska tutustua!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-13.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-14",
+      "text": "Hei ja tervetuloa suomen kurssille! Tämä kurssi on Suomi 1 ja minä olen opettaja. Minun nimi on Päivi Koskela.",
+      "speaker": "Opettaja",
+      "voice": "fi-FI-Chirp3-HD-Despina",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-14.mp3",
+      "durationSec": 9.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-15",
+      "text": "Anteeksi, miten se kirjoitetaan?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-15.mp3",
+      "durationSec": 2.62,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-16",
+      "text": "Minun nimi kirjoitetaan P – Ä – I – V – I ja sukunimi K – O – S – K – E – L – A.",
+      "speaker": "Opettaja",
+      "voice": "fi-FI-Chirp3-HD-Despina",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-16.mp3",
+      "durationSec": 11.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-17",
+      "text": "Okei, kiitos.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-17.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch1-hei-ja-tervetuloa-18",
+      "text": "Kurssipäivät ovat maanantai, keskiviikko ja torstai. Kurssi on kello 18–20.",
+      "speaker": "Opettaja",
+      "voice": "fi-FI-Chirp3-HD-Despina",
+      "path": "assets/audio/library/ch1-hei-ja-tervetuloa-18.mp3",
+      "durationSec": 9.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-01",
+      "text": "Kurssi loppuu kello 20. Muut opiskelijat menevät kotiin, mutta Alex, Olga ja Pedro menevät kioskille. Alex ja Pedro ostavat jäätelöä. Jäätelö maksaa 3 euroa. Olga ei osta jäätelöä, koska hän säästää rahaa. Sitten he istuvat puistossa ja puhuvat ja nauravat.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-01.mp3",
+      "durationSec": 25.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-02",
+      "text": "Pedro, minkämaalainen sinä olet?",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-02.mp3",
+      "durationSec": 3.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-03",
+      "text": "Minä olen brasilialainen. Entä sinä?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-03.mp3",
+      "durationSec": 4.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-04",
+      "text": "Minä olen venäläinen. Entä Alex, mistä sinä olet kotoisin?",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-04.mp3",
+      "durationSec": 5.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-05",
+      "text": "Minä olen kotoisin Johannesburgista, Etelä-Afrikasta.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-05.mp3",
+      "durationSec": 4.61,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-06",
+      "text": "Ai jaa, mitä kieltä sinä puhut?",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-06.mp3",
+      "durationSec": 4.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-07",
+      "text": "Minun äidinkieli on englanti, mutta puhun myös vähän espanjaa. Pedro, onko sinun äidinkieli espanja?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-07.mp3",
+      "durationSec": 8.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-08",
+      "text": "Ei, minä en puhu espanjaa. Brasiliassa me puhumme portugalia.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-08.mp3",
+      "durationSec": 5.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-09",
+      "text": "Ai niin, totta!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-09.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-10",
+      "text": "Sitten Alex ajaa autolla kotiin. Pedro ja Olga menevät bussipysäkille.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-10.mp3",
+      "durationSec": 7.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-11",
+      "text": "Missä sinä asut?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-11.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-12",
+      "text": "Asun Puistolassa. Se on Pohjois-Helsingissä. Menen kotiin bussilla 75.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-12.mp3",
+      "durationSec": 6.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-13",
+      "text": "Minä en asu Helsingissä vaan Espoossa. Menen kotiin ensin bussilla ja sitten metrolla.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-13.mp3",
+      "durationSec": 6.96,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-14",
+      "text": "Hei, nyt minun bussi tulee! Moi moi, nähdään huomenna!",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-14.mp3",
+      "durationSec": 4.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-minkamaalainen-sina-olet-15",
+      "text": "Nähdään, moikka!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-minkamaalainen-sina-olet-15.mp3",
+      "durationSec": 2.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-01",
+      "text": "Hei.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-01.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-02",
+      "text": "Hei. Mitä jätski maksaa?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-jatskikiskalla-02.mp3",
+      "durationSec": 3.55,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-03",
+      "text": "Yks pallo maksaa 3 euroo ja kaks palloo 5 euroo.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-03.mp3",
+      "durationSec": 6.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-04",
+      "text": "Okei. No mä otan sit kaks palloo suklaata.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-jatskikiskalla-04.mp3",
+      "durationSec": 4.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-05",
+      "text": "Okei. Entä sulle?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-05.mp3",
+      "durationSec": 2.54,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-06",
+      "text": "Mäkin otan kaks palloo: vaniljaa ja mansikkaa.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-jatskikiskalla-06.mp3",
+      "durationSec": 4.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-07",
+      "text": "Selvä. Tuleeks muuta?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-07.mp3",
+      "durationSec": 2.21,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-08",
+      "text": "Ei kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch2-jatskikiskalla-08.mp3",
+      "durationSec": 1.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-09",
+      "text": "Tässä. 10 euroa yhteensä. Tuleeks nää samasta?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-09.mp3",
+      "durationSec": 5.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-10",
+      "text": "Joo tulee. Mä maksan nää. Kortilla, kiitos.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-jatskikiskalla-10.mp3",
+      "durationSec": 5.76,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-11",
+      "text": "Kiitos. Tarviitko kuitia?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-11.mp3",
+      "durationSec": 3.74,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-12",
+      "text": "Ei kiitti.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-jatskikiskalla-12.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-13",
+      "text": "Selvä.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-13.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-14",
+      "text": "Kiitti, moi!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch2-jatskikiskalla-14.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch2-jatskikiskalla-15",
+      "text": "Kiitos, moi moi!",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch2-jatskikiskalla-15.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-01",
+      "text": "Mikko on Pedron hyvä ystävä. Mikko on suomalainen, mutta hän asuu nyt São Paolossa, Brasiliassa. Tänään Pedro soittaa Mikolle videopuhelun.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-01.mp3",
+      "durationSec": 10.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-02",
+      "text": "Moi Mikko! Oletko jo töissä?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-02.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-03",
+      "text": "No moi! Ei vielä. Kello on täällä vasta puoli kahdeksan.",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-03.mp3",
+      "durationSec": 5.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-04",
+      "text": "Ai niin, totta. No, mitä kuuluu?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-04.mp3",
+      "durationSec": 4.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-05",
+      "text": "Ihan hyvää, mutta sää on nyt huono. Tänäänkin sataa kaatamalla ja on tuulista.",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-05.mp3",
+      "durationSec": 8.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-06",
+      "text": "Aijaa! Täällä aurinko paistaa ja on tosi lämmin, +25 astetta. Yöllä on niin valoisaa, että on vaikea nukkua.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-06.mp3",
+      "durationSec": 13.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-07",
+      "text": "Heh heh, Suomen valoisat kesäyöt! Nauti nyt, marraskuussa on sitten pimeää.",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-07.mp3",
+      "durationSec": 6.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-08",
+      "text": "No joo, niin kuulemma!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-08.mp3",
+      "durationSec": 2.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-09",
+      "text": "Mitä muuta kuuluu? Onko sinulla jo työpaikka?",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-09.mp3",
+      "durationSec": 5.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-10",
+      "text": "Ei vielä. Minä etsin töitä, mutta se ei ole helppoa. Olen nyt suomen kurssilla.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-10.mp3",
+      "durationSec": 7.01,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-11",
+      "text": "Hienoa juttu! Millainen kurssi on?",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-11.mp3",
+      "durationSec": 3.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-12",
+      "text": "Se on tosi hyvä! Opettaja on mukava ja minun ystävät Olga ja Alex ovat samalla kurssilla. Kurssi on maanantaisin, keskiviikkoisin ja torstaisin. Kolme kertaa viikossa! Ohhoh! Kohta sinä puhut suomea yhtä hyvin kuin minä!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-12.mp3",
+      "durationSec": 18.65,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-13",
+      "text": "Heh heh. Niin varmaan.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-13.mp3",
+      "durationSec": 3.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-14",
+      "text": "Asutteko te vielä Hannan opiskelija-asunnossa Espoossa?",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-14.mp3",
+      "durationSec": 4.2,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-15",
+      "text": "Joo, mutta me muutamme syyskuussa. Meidän uusi koti on Helsingissä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-15.mp3",
+      "durationSec": 5.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-16",
+      "text": "Kuulostaa hyvältä! Mutta hei, nyt minun täytyy lähteä töihin. Terveisiä Hannalle!",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-16.mp3",
+      "durationSec": 8.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-17",
+      "text": "Kiitos, minä kerron! Moikka!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-17.mp3",
+      "durationSec": 3.65,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-soittaa-mikolle-18",
+      "text": "Moi moi!",
+      "speaker": "Mikko",
+      "voice": "fi-FI-Chirp3-HD-Algieba",
+      "path": "assets/audio/library/ch3-pedro-soittaa-mikolle-18.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-01",
+      "text": "Pedro haluaa ilmoittautua suomen kurssille. Hän menee aikuisopiston toimistoon.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-01.mp3",
+      "durationSec": 6.36,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-02",
+      "text": "Hei!",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-02.mp3",
+      "durationSec": 0.6,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-03",
+      "text": "Hei! Mä haluaisin ilmoittautua suomen kurssille, tasolle kaks.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-03.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-04",
+      "text": "Joo-o. Seuraava Suomi 2 -kurssi alkaa jo huomenna.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-04.mp3",
+      "durationSec": 6.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-05",
+      "text": "Ai huomenna jo! Ei, se ei käy.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-05.mp3",
+      "durationSec": 3.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-06",
+      "text": "No sitten on toinen kurssi syyskuussa.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-06.mp3",
+      "durationSec": 2.62,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-07",
+      "text": "Joo, se kuulostaa hyvältä. Onks kurssilla vielä tilaa?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-07.mp3",
+      "durationSec": 5.02,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-08",
+      "text": "Hetkinen, mä tarkistan. Joo, siellä on vielä pari paikkaa vapaana.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-08.mp3",
+      "durationSec": 6.14,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-09",
+      "text": "Okei, kiva.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-09.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-10",
+      "text": "Sanotko vielä, mikä sun nimi on.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-10.mp3",
+      "durationSec": 2.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-11",
+      "text": "Pedro Ribeiro.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-11.mp3",
+      "durationSec": 2.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-12",
+      "text": "Anteeks, sanotko uudelleen!",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-12.mp3",
+      "durationSec": 2.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-13",
+      "text": "Etunimi on Pedro ja sukunimi Ribeiro.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-13.mp3",
+      "durationSec": 4.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-14",
+      "text": "Okei, kiitos. Saanko vielä sun henkilötiedot. Tässä on lomake.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-14.mp3",
+      "durationSec": 5.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-15",
+      "text": "Okei, kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-15.mp3",
+      "durationSec": 2.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-16",
+      "text": "Anteeksi, voitteko auttaa vähän? Mitä tarkoittaa postitoimipaikka?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-16.mp3",
+      "durationSec": 5.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-17",
+      "text": "Se on kaupunki, jossa sinä asut.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-17.mp3",
+      "durationSec": 2.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-18",
+      "text": "Okei, Espoo siis. Hyvä. Tää on nyt valmis. Kiitos avusta!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-18.mp3",
+      "durationSec": 6.41,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-19",
+      "text": "Kiitos. Ilmoittautuminen on nyt tehty. Lasku tulee sähköpostitse ensi viikolla.",
+      "speaker": "Kurssisihteeri",
+      "voice": "fi-FI-Chirp3-HD-Gacrux",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-19.mp3",
+      "durationSec": 5.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch3-pedro-ilmoittautuu-kurssille-20",
+      "text": "Okei, kiitti hei.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch3-pedro-ilmoittautuu-kurssille-20.mp3",
+      "durationSec": 2.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-01",
+      "text": "Minä olen Olga. Minä olen naimisissa Veijon kanssa. Veijo on suomalainen. Minä rakastan häntä. Meillä on yksi lapsi. Hän on söpö 4-vuotias tyttö ja hänen nimi on Julia.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch4-mina-01.mp3",
+      "durationSec": 16.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-02",
+      "text": "Me asumme Helsingissä, mutta Veijo on töissä Espoossa. Hän on bussikuski.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch4-mina-02.mp3",
+      "durationSec": 6.36,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-03",
+      "text": "Minulla ei ole töitä Suomessa vielä, mutta minä etsin työpaikkaa. Nyt olen opiskelija. Olen samalla suomen kurssilla Pedron ja Alexin kanssa.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch4-mina-03.mp3",
+      "durationSec": 11.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-04",
+      "text": "Minun nimi on Alex ja olen 31 vuotta vanha. Olen pitkä ja hoikka ja pidän urheilusta. Olen rauhallinen ja ehkä myös vähän ujo. Minä olen eronnut ja nyt olen sinkku.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch4-mina-04.mp3",
+      "durationSec": 14.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-05",
+      "text": "Minulla ei ole perhettä Suomessa, mutta Etelä-Afrikassa minulla on iso suku: kaksi pikkusiskoa, isoveli, neljä tätiä, kolme setää ja 18 serkkua.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch4-mina-05.mp3",
+      "durationSec": 12.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-06",
+      "text": "Olen nyt helsinkiläinen. Minulla on kiva asunto Itä-Helsingissä. Asunnossa on kaksi huonetta ja keittiö. Minä pidän minun asunnosta, koska se on valoisa ja viihtyisä.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch4-mina-06.mp3",
+      "durationSec": 15.36,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-07",
+      "text": "Talossa on neljä kerrosta.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch4-mina-07.mp3",
+      "durationSec": 2.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-08",
+      "text": "Minun nimi on Pedro. Olen puhelia ja iloinen brasilialainen. Minulla on musta kihara tukka ja tummat silmät. Olen 178 cm pitkä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-mina-08.mp3",
+      "durationSec": 14.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-09",
+      "text": "Minun tyttöystävä Hanna on suomalainen. Hän on opiskelija, mutta hän on myös töissä kaupassa. Meillä ei ole autoa. Ajamme paljon pyörällä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-mina-09.mp3",
+      "durationSec": 10.94,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-mina-10",
+      "text": "Minulla on myös suomalainen ystävä Mikko, mutta hän ei asu nyt Suomessa. Hän on töissä Brasiliassa.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-mina-10.mp3",
+      "durationSec": 7.15,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-01",
+      "text": "Hänellä on pitkä vaalea suora tukka.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-01.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-02",
+      "text": "Hänellä on siniset silmät ja silmälasit.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-02.mp3",
+      "durationSec": 3.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-03",
+      "text": "Hän on kaunis/nätti/hyvännäköinen.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-03.mp3",
+      "durationSec": 3.55,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-04",
+      "text": "Hän on pitkä ja hoikka.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-04.mp3",
+      "durationSec": 2.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-05",
+      "text": "Hän on kalju.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-05.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-06",
+      "text": "Hänellä on vihreät silmät.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-06.mp3",
+      "durationSec": 2.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-07",
+      "text": "Hänellä on parta ja viikset.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-07.mp3",
+      "durationSec": 2.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-08",
+      "text": "Hän on komea/hyvännäköinen.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-08.mp3",
+      "durationSec": 2.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-09",
+      "text": "Hän on lyhyt ja tukeva.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-09.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-10",
+      "text": "Hänellä on lyhyt ja tumma kihara tukka.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-10.mp3",
+      "durationSec": 3.0,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-11",
+      "text": "Hänellä on ruskeat silmät.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-11.mp3",
+      "durationSec": 2.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-minkanakoinen-han-on-12",
+      "text": "Hän on söpö/suloinen.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-minkanakoinen-han-on-12.mp3",
+      "durationSec": 2.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-01",
+      "text": "Pedro menee vaatekauppaan. Hän etsii farkkutakkia.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-vaatekaupassa-01.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-02",
+      "text": "Hei, voinko auttaa?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-02.mp3",
+      "durationSec": 2.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-03",
+      "text": "Kiitos, mä vaan katselen.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-03.mp3",
+      "durationSec": 2.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-04",
+      "text": "Pedro haluaa ensin katseella rauhassa. Myöhemmin hän puhuu myyjän kanssa.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch4-vaatekaupassa-04.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-05",
+      "text": "Anteeksi, onks tästä ällää?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-05.mp3",
+      "durationSec": 2.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-06",
+      "text": "Hetki, mä tarkistan... Joo, on. Tässä, ole hyvä.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-06.mp3",
+      "durationSec": 3.96,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-07",
+      "text": "Okei, kiitti. Entä onks tätä myös mustana?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-07.mp3",
+      "durationSec": 3.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-08",
+      "text": "Ei valitettavasti.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-08.mp3",
+      "durationSec": 2.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-09",
+      "text": "Okei. Tota, missä sovituskoppi on?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-09.mp3",
+      "durationSec": 5.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-10",
+      "text": "Se on tuolla takana.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-10.mp3",
+      "durationSec": 2.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-11",
+      "text": "Mä ottaisin tän takin.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-11.mp3",
+      "durationSec": 2.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-12",
+      "text": "Okei. Onks sulla meian klubikortti? Sillä saa tänään 10 prosenttia alennusta.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-12.mp3",
+      "durationSec": 8.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-13",
+      "text": "Aijaa? Joo, on mulla. Tässä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-13.mp3",
+      "durationSec": 3.55,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-14",
+      "text": "Kiitos. Tarvitsetko muovipussia?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-14.mp3",
+      "durationSec": 3.6,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-15",
+      "text": "Ei kiitos, mulla on oma kassi.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-15.mp3",
+      "durationSec": 2.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-16",
+      "text": "Se on sit 60,10 €.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-16.mp3",
+      "durationSec": 3.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-17",
+      "text": "Kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-17.mp3",
+      "durationSec": 1.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-18",
+      "text": "Kuittaa?",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-18.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-19",
+      "text": "Joo kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-19.mp3",
+      "durationSec": 1.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-20",
+      "text": "Näin ole hyvä. Hyvää viikonloppua!",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-20.mp3",
+      "durationSec": 3.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-21",
+      "text": "Kiitos, hei!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch4-vaatekaupassa-21.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch4-vaatekaupassa-22",
+      "text": "Hei hei.",
+      "speaker": "Myyjä",
+      "voice": "fi-FI-Chirp3-HD-Kore",
+      "path": "assets/audio/library/ch4-vaatekaupassa-22.mp3",
+      "durationSec": 1.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-01",
+      "text": "Minä olen Lauri Mäkelä. Olen suomalainen mies ja isä. Minulla on vaimo ja kaksi lasta.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-01.mp3",
+      "durationSec": 7.34,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-02",
+      "text": "Minä herään kello 6, kun herätyskello soi. Käyn ensin suihkussa ja puen sitten päälle.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-02.mp3",
+      "durationSec": 7.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-03",
+      "text": "Sen jälkeen teen keittiössä aamupalan ja luen lehteä. Kun Tuula ja lapset heräävät, syömme yhdessä aamupalan. Lapset syövät yleensä muroja ja minä syön leipää. Tuula ei syö aamulla mitään. Hän juo vain kahvia.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-03.mp3",
+      "durationSec": 18.6,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-04",
+      "text": "Lähden töihin kello 7.15. Olen töissä lounasravintolassa. Olen kokki. Töissä teen ruokaa kolmen työkaverin kanssa.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-04.mp3",
+      "durationSec": 11.21,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-05",
+      "text": "Aamulla Tuula kävelee Emman kanssa päiväkotiin. Sitten hän ajaa bussilla töihin. Hän on töissä apteekissa.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-05.mp3",
+      "durationSec": 9.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-06",
+      "text": "Kalle menee kouluun pyörällä. Tänään koulu loppuu kahdelta. Koulun jälkeen Kalle pelaa kaverin kanssa jalkapalloa.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-06.mp3",
+      "durationSec": 10.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-07",
+      "text": "Iltaisin teemme usein jotain yhdessä. Tänään minä ja Kalle menemme uimahalliin. Uimme kaksi tuntia.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-07.mp3",
+      "durationSec": 10.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-08",
+      "text": "Emma ja Tuula eivät tule uimahalliin. He menevät kenkäkauppaan, koska Emma tarvitsee kesäkengät. Hän valitsee pinkit sandaalit.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-08.mp3",
+      "durationSec": 10.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-09",
+      "text": "Kotona Tuula tekee ruokaa. Ruoan jälkeen lapset haluavat katsoa televisiota.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-09.mp3",
+      "durationSec": 6.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-meidan-tavallinen-paiva-10",
+      "text": "Minä olen jo väsynyt, mutta lapset eivät ole. Tuula ja lapset lukevat kirjaa. Yhdeksältä lapset pesevät hampaat. Sitten sanomme ”hyvää yötä” ja lapset menevät nukkumaan.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-meidan-tavallinen-paiva-10.mp3",
+      "durationSec": 16.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-01",
+      "text": "Huomenta Kalle, nukuiksä hyvin?",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-01.mp3",
+      "durationSec": 2.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-02",
+      "text": "Mhmmm...",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-02.mp3",
+      "durationSec": 4.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-03",
+      "text": "Otaks sä muroja?",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-03.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-04",
+      "text": "Joo.",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-04.mp3",
+      "durationSec": 1.51,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-05",
+      "text": "Äiti menee Emman kanssa illalla ostoksille. Tuuk sä mun kanssa uimaan?",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-05.mp3",
+      "durationSec": 6.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-06",
+      "text": "Ai tänään? Monelta?",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-06.mp3",
+      "durationSec": 3.55,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-07",
+      "text": "No, käyks vaikka puol viideltä? Mä tuun suoraan töistä.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-07.mp3",
+      "durationSec": 4.75,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-08",
+      "text": "Öö tota, en mä ehdi puol viideks. Mä meen Jussin kanssa koulun jälkeen pelaamaan futista. Ja sit mun täytyy syödäkin.",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-08.mp3",
+      "durationSec": 10.2,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-09",
+      "text": "No sopiiks viideltä?",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-09.mp3",
+      "durationSec": 2.21,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-10",
+      "text": "Joo, sopii. Missä me nähään?",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-10.mp3",
+      "durationSec": 3.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-11",
+      "text": "Nähään suoraan uimahallilla.",
+      "speaker": "Lauri",
+      "voice": "fi-FI-Chirp3-HD-Charon",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-11.mp3",
+      "durationSec": 2.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch5-aamupalapoydassa-12",
+      "text": "Okei.",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch5-aamupalapoydassa-12.mp3",
+      "durationSec": 1.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-01",
+      "text": "ASUNTOILMOITUS  kotitalo.com",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-01.mp3",
+      "durationSec": 3.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-02",
+      "text": "VUOKRALLE ANNETAAN",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-02.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-03",
+      "text": "45 m²",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-03.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-04",
+      "text": "vuokra 870 e/kk + vesimaksu 14 e/hlö/kk",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-04.mp3",
+      "durationSec": 9.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-05",
+      "text": "2 h + k + p",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-05.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-06",
+      "text": "Puistotie 20, Helsinki",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-06.mp3",
+      "durationSec": 3.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-07",
+      "text": "Hyväkuntoinen valoisa kaksio kerrostalossa Lehtelässä. Rauhallinen sijainti Puistotiellä viihtyisällä alueella. 3. kerros, ei hissiä. Asunnossa on pieni parveke. Isossa keittiössä on tilaa ruokapöydälle. Sauna ja pesutupa ovat kellarissa. Parkkipaikat etupihalla. Vapaa 1.9. Vuokrakausi 2 kk vuokra. Yhteydenotot sähköpostitse.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-07.mp3",
+      "durationSec": 35.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-08",
+      "text": "Vuokranantaja Heikki Jussila, hpjussila@netbox.fi",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-08.mp3",
+      "durationSec": 5.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-09",
+      "text": "Hanna, katso, tämä näyttää hyvältä!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-09.mp3",
+      "durationSec": 3.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-10",
+      "text": "Onko se kaksio?",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-10.mp3",
+      "durationSec": 2.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-11",
+      "text": "Joo, on. 45 neliötä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-11.mp3",
+      "durationSec": 3.91,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-12",
+      "text": "Missä päin se on?",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-12.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-13",
+      "text": "Öö, odota, minä katson... Tämä on Lehtelässä, Puistotiellä. Eikö se ole ihan kiva alue?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-13.mp3",
+      "durationSec": 7.94,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-14",
+      "text": "Joo, on! Lehtelästä menee juna keskustaan. Paljonko sen vuokra on?",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-14.mp3",
+      "durationSec": 7.56,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-15",
+      "text": "870 euroa plus vesimaksut.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-15.mp3",
+      "durationSec": 4.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-16",
+      "text": "Ohhoh, hirveän kallis!",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-16.mp3",
+      "durationSec": 2.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-17",
+      "text": "Niin on, mutta mennäänkö silti katsomaan?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-17.mp3",
+      "durationSec": 3.65,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-18",
+      "text": "Mennään vaan. Milloin siellä on näyttö?",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-18.mp3",
+      "durationSec": 3.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-19",
+      "text": "En minä tiedä. Tässä on vain sähköpostiosoite.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-19.mp3",
+      "durationSec": 4.94,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-ja-hanna-etsivat-asuntoa-20",
+      "text": "Okei, no täytyy sitten kirjoittaa ja kysyä.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch6-pedro-ja-hanna-etsivat-asuntoa-20.mp3",
+      "durationSec": 4.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-01",
+      "text": "On iltapäivä. Mäkelät istuvat keittiössä ja syövät lounasta. Kalle katsoo ulos ikkunasta. Pihalle ajaa iso pakettiauto. Mies nostaa autosta monta ruskeaa laatikkoa kadulle. Nainen kantaa laatikot kadulta sisään taloon. Emma ja Kalle menevät ulos. He haluavat nähdä, mitä pihalla tapahtuu.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch6-muutto-01.mp3",
+      "durationSec": 23.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-02",
+      "text": "Hei, kuka sinä olet?",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch6-muutto-02.mp3",
+      "durationSec": 2.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-03",
+      "text": "Hei, minä olen Pedro. Muutan tänään asuntoon numero 5.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-03.mp3",
+      "durationSec": 5.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-04",
+      "text": "Minä olen Kalle ja tässä on Emma. Me asumme numerossa 6. Sinä olet meidän uusi naapuri.",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch6-muutto-04.mp3",
+      "durationSec": 8.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-05",
+      "text": "Hauska tavata!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-05.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-06",
+      "text": "Tarvitsetko apua?",
+      "speaker": "Emma",
+      "voice": "fi-FI-Chirp3-HD-Erinome",
+      "path": "assets/audio/library/ch6-muutto-06.mp3",
+      "durationSec": 1.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-07",
+      "text": "Joo, kiitos.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-07.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-08",
+      "text": "Mitä minä voin tehdä?",
+      "speaker": "Emma",
+      "voice": "fi-FI-Chirp3-HD-Erinome",
+      "path": "assets/audio/library/ch6-muutto-08.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-09",
+      "text": "Vie vaikka tämä lamppu pöydälle olohuoneeseen.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-09.mp3",
+      "durationSec": 4.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-10",
+      "text": "Entä minä?",
+      "speaker": "Kalle",
+      "voice": "fi-FI-Chirp3-HD-Enceladus",
+      "path": "assets/audio/library/ch6-muutto-10.mp3",
+      "durationSec": 1.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-11",
+      "text": "No, ota tuo pieni laatikko ja vie se keittiöön. Minä kannan nämä tuolit. Käyn ensin kellarissa ja tulen sitten.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-11.mp3",
+      "durationSec": 9.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-12",
+      "text": "Okei. Me menemme jo ylös. Onko ovi auki?",
+      "speaker": "Emma",
+      "voice": "fi-FI-Chirp3-HD-Erinome",
+      "path": "assets/audio/library/ch6-muutto-12.mp3",
+      "durationSec": 6.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-muutto-13",
+      "text": "Ei, mutta minun tyttöystävä Hanna on kotona.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-muutto-13.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-01",
+      "text": "Huoltoyhtiö Jokinen.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-01.mp3",
+      "durationSec": 2.54,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-02",
+      "text": "Huomenta. Täällä on Pedro Ribeiro. Mä oon uusi asukas Puistotie 4:ssä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-02.mp3",
+      "durationSec": 7.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-03",
+      "text": "Hei.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-03.mp3",
+      "durationSec": 1.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-04",
+      "text": "Tota... Mä haluaisin varata saunavuoron.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-04.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-05",
+      "text": "Selvä. Mikä teiän asunnon numero on?",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-05.mp3",
+      "durationSec": 4.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-06",
+      "text": "C 32.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-06.mp3",
+      "durationSec": 2.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-07",
+      "text": "Okei, joo, Lahtinen ja Ribeiro?",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-07.mp3",
+      "durationSec": 2.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-08",
+      "text": "Joo.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-08.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-09",
+      "text": "Hetkinen.. Joo, teiän talon saunassa on vapaata vielä tiistaina kello 17 ja perjantaina kello 21. Kaikki muut vuorot on varattu.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-09.mp3",
+      "durationSec": 13.61,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-10",
+      "text": "Ahaa... No, mä luulen, että me otetaan perjantai. Onks se tunnin vuoro?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-10.mp3",
+      "durationSec": 6.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-11",
+      "text": "Joo, kello 21–22. Se on sit 12 euroa kuussa.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-11.mp3",
+      "durationSec": 6.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-12",
+      "text": "Okei. Miten se maksetaan?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-12.mp3",
+      "durationSec": 3.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-13",
+      "text": "Lasku tulee postissa. Ja vuoro alkaa jo tällä viikolla.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-13.mp3",
+      "durationSec": 6.36,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-14",
+      "text": "Hienoa, kiitos paljon!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-14.mp3",
+      "durationSec": 2.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch6-pedro-soittaa-huoltoyhtioon-15",
+      "text": "Kiitos ja hei.",
+      "speaker": "Huoltomies",
+      "voice": "fi-FI-Chirp3-HD-Fenrir",
+      "path": "assets/audio/library/ch6-pedro-soittaa-huoltoyhtioon-15.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-01",
+      "text": "Viikonloppuna Pedro ja Hanna lähtevät Tampereelle. Ensin he käyvät kylässä Hannan Kyllikki-tädillä.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch7-kylassa-01.mp3",
+      "durationSec": 7.51,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-02",
+      "text": "Hei, kiva nähdä pitkästä aikaa!",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-02.mp3",
+      "durationSec": 3.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-03",
+      "text": "Niin sinuakin!",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-03.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-04",
+      "text": "Tässä kassissa on sinulle pieni tulainen. Ole hyvä!",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch7-kylassa-04.mp3",
+      "durationSec": 5.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-05",
+      "text": "Oi, kiitos paljon! Otatteko kahvia? Minulla on tuoretta pullaakin.",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-05.mp3",
+      "durationSec": 7.01,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-06",
+      "text": "Joo, kiitos mielellämme.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch7-kylassa-06.mp3",
+      "durationSec": 2.54,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-07",
+      "text": "Tulkaa pöytään. Mitä matka meni? Tulitteko autolla vai junalla?",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-07.mp3",
+      "durationSec": 5.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-08",
+      "text": "Junalla. Meillä oli mukava matka, vaikka juna oli melkein puoli tuntia myöhässä.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-08.mp3",
+      "durationSec": 7.51,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-09",
+      "text": "No mitä te aiotte tehdä täällä?",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-09.mp3",
+      "durationSec": 2.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-10",
+      "text": "Hanna haluaa näyttää minulle kaikki tärkeät paikat, koska olen täällä ensimmäistä kertaa.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch7-kylassa-10.mp3",
+      "durationSec": 7.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-11",
+      "text": "Joo, käymme ainakin Tamm erkoskella ja museokeskus Vapriikissa. Syömme lounasta kauppahallissa ja sen jälkeen käymme Pyynikin näkötornissa.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-11.mp3",
+      "durationSec": 11.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-12",
+      "text": "Hyvä idea. Sieltä on upeat näköalat ja sen kahvilassa on herkulliset munkit.",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-12.mp3",
+      "durationSec": 7.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-13",
+      "text": "Niin onkin! Ja jos jaksamme, käymme ehkä myös Muurimuseossa tai Särkänniemen huvipuistossa.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-13.mp3",
+      "durationSec": 8.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-14",
+      "text": "Ja minä haluan maistaa mustamakkaraa. Minun kaveri Alex sanoi, että se on tamperelainen erikoisuus.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch7-kylassa-14.mp3",
+      "durationSec": 7.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-15",
+      "text": "Joo, niin onkin. Me syömme sitä yleensä puolukkahillon kanssa. Missä muuten yövytte täällä?",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-15.mp3",
+      "durationSec": 8.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-16",
+      "text": "Meillä on huone hotelli Pirkassa. Siellä oli hyvä viikonloppurajous.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-16.mp3",
+      "durationSec": 6.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-17",
+      "text": "Aijaa, sehän on kiva!",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-17.mp3",
+      "durationSec": 2.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-18",
+      "text": "Joo, ja huomenna nämme minun tamperelaiset ystävät Paolan ja Ilkan. Heillä on mökki pienessä saaressa Näsijärvellä. Menemme sinne heidän uudella veneellä.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-18.mp3",
+      "durationSec": 12.82,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-19",
+      "text": "On tosi kiva lähteä mökille. Minä tykkään saunasta ja uida järvessä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch7-kylassa-19.mp3",
+      "durationSec": 5.11,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-20",
+      "text": "Niin ja vaikka tapaamme vain pari kertaa vuodessa, meillä on aina tosi hauskaa yhdessä.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-kylassa-20.mp3",
+      "durationSec": 5.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-kylassa-21",
+      "text": "No varmasti!",
+      "speaker": "Kyllikki",
+      "voice": "fi-FI-Chirp3-HD-Autonoe",
+      "path": "assets/audio/library/ch7-kylassa-21.mp3",
+      "durationSec": 1.34,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-01",
+      "text": "Hanna ja Pedro saapuvat hotelli Pirkkaan. Hanna menee hotellin vastaanottoon.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch7-hotellissa-01.mp3",
+      "durationSec": 7.01,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-02",
+      "text": "Hei! Meillä on varaus nimellä Lahtinen.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-02.mp3",
+      "durationSec": 3.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-03",
+      "text": "Joo, hetkinen. Mä tarkistan koneelta. Tässä se on: kahden hengen huone yhdeksi yöksi.",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-03.mp3",
+      "durationSec": 8.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-04",
+      "text": "Joo, just niin.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-04.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-05",
+      "text": "Voisitteko kirjoittaa tähän henkilötiedot.",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-05.mp3",
+      "durationSec": 3.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-06",
+      "text": "Joo, tietysti.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-06.mp3",
+      "durationSec": 2.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-07",
+      "text": "Maksatteko nyt vai huomenna?",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-07.mp3",
+      "durationSec": 2.62,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-08",
+      "text": "Mä voin maksaa nyt.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-08.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-09",
+      "text": "Hyvä, se on siis yhteensä 100 euroa ja aamiainen kuuluu hintaan.",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-09.mp3",
+      "durationSec": 5.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-10",
+      "text": "Selvä.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-10.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-11",
+      "text": "Huone on 4. kerroksessa, numero 418. Tässä ovat avainkortit, olkaa hyvä. Aamiainen on kello 7–10. Ja huone täytyy luovuttaa kello 12.",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-11.mp3",
+      "durationSec": 16.75,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-12",
+      "text": "Onks tällä myös sauna?",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-12.mp3",
+      "durationSec": 2.21,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-13",
+      "text": "Kyllä on. Saunaosasto on P1-kerroksessa.",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-13.mp3",
+      "durationSec": 9.82,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-14",
+      "text": "Okei, kiitti paljon.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch7-hotellissa-14.mp3",
+      "durationSec": 2.3,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch7-hotellissa-15",
+      "text": "Kiitos ja hauskaa päivää!",
+      "speaker": "Hotellivirkailija",
+      "voice": "fi-FI-Chirp3-HD-Iapetus",
+      "path": "assets/audio/library/ch7-hotellissa-15.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-01",
+      "text": "Tänään on lauantai 3. syyskuuta. Illalla on Hannan ja Pedron tupaantuliaiset heidän uudessa kodissa.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-01.mp3",
+      "durationSec": 8.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-02",
+      "text": "Pedro, voitko sinä käydä kaupassa? Minä imuroin ja pesen lattiat sillä aikaa.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-02.mp3",
+      "durationSec": 7.51,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-03",
+      "text": "Okei. Kirjoitan ensin ostoslistan. Tehdäänkö pastasalaattia ja lihapullia?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-03.mp3",
+      "durationSec": 6.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-04",
+      "text": "Joo, tehdään vaan. Ja voitko sinä leipoa sitä teidän äidin ihanaa sitruunakakkua? Se on niin hyvää!",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-04.mp3",
+      "durationSec": 9.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-05",
+      "text": "Voin tietysti.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-05.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-06",
+      "text": "Hyvä! Osta myös jotain hyvää leipää.",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-06.mp3",
+      "durationSec": 3.41,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-07",
+      "text": "Joo. Ja juotavaa tietysti.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-07.mp3",
+      "durationSec": 3.14,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-08",
+      "text": "Vieraat saapuvat kello 19. Janita ja Pedro katselavat asuntoa.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-08.mp3",
+      "durationSec": 6.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-09",
+      "text": "Teillä on ihana koti!",
+      "speaker": "Janita",
+      "voice": "fi-FI-Chirp3-HD-Callirrhoe",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-09.mp3",
+      "durationSec": 1.8,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-10",
+      "text": "Kiitos! Meistäkin tämä on tosi kiva.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-10.mp3",
+      "durationSec": 3.82,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-11",
+      "text": "Täällä on tosi avaraa ja valoisaa. Kuinka monta neliötä tässä asunnossa on?",
+      "speaker": "Janita",
+      "voice": "fi-FI-Chirp3-HD-Callirrhoe",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-11.mp3",
+      "durationSec": 6.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-12",
+      "text": "45.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-12.mp3",
+      "durationSec": 2.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-13",
+      "text": "Ahaa. Kiva, että keittiö on niin iso, että siellä on tilaa ruokapöydälle.",
+      "speaker": "Janita",
+      "voice": "fi-FI-Chirp3-HD-Callirrhoe",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-13.mp3",
+      "durationSec": 6.6,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-14",
+      "text": "Joo, se on tosi hyvä, koska keittiö on myös meidän työhuone. Tässä pöydän ääressä minä teen aina kotitehtävät.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-14.mp3",
+      "durationSec": 8.02,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-15",
+      "text": "Sama juttu meilläkin. Läppärit ja opiskelupaperit ovat aina ruokapöydällä.",
+      "speaker": "Janita",
+      "voice": "fi-FI-Chirp3-HD-Callirrhoe",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-15.mp3",
+      "durationSec": 6.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-16",
+      "text": "Olga, Alex ja Pedro seisovat ruokapöydän vieressä ja keskustelevat.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-16.mp3",
+      "durationSec": 5.35,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-17",
+      "text": "Tämä salaatti on tosi hyvää!",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-17.mp3",
+      "durationSec": 2.4,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-18",
+      "text": "Niin minustakin!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-18.mp3",
+      "durationSec": 2.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-19",
+      "text": "Pedro, mitä kaikkea tässä on?",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-19.mp3",
+      "durationSec": 3.22,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-20",
+      "text": "No siinä on pastaa, maissia, oliiveja, valkosipulia, kanaa ja chiliöljyä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-20.mp3",
+      "durationSec": 7.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-21",
+      "text": "Ahaa, siksi se maistuu vähän tuliselta.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-21.mp3",
+      "durationSec": 3.41,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-22",
+      "text": "Joo, ei kai se ole liian tulista?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-22.mp3",
+      "durationSec": 2.71,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-23",
+      "text": "Ei ei, se on juuri sopivaa.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-23.mp3",
+      "durationSec": 2.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-24",
+      "text": "Niin on. Ja tuo sitruunakakku näyttää herkulliselta.",
+      "speaker": "Olga",
+      "voice": "fi-FI-Chirp3-HD-Aoede",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-24.mp3",
+      "durationSec": 5.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-25",
+      "text": "Toivottavasti se myös maistuu hyvältä! Hei Hanna, onko kahvi jo valmista?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-25.mp3",
+      "durationSec": 7.1,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-onnea-uuteen-kotiin-26",
+      "text": "Joo, on. Tulkaa ottamaan kahvia ja kakkua!",
+      "speaker": "Hanna",
+      "voice": "fi-FI-Chirp3-HD-Achernar",
+      "path": "assets/audio/library/ch8-onnea-uuteen-kotiin-26.mp3",
+      "durationSec": 4.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-01",
+      "text": "Alex tulee tupaantuliaisissa bussilla. Hän ei löydä Pedron ja Hannan taloa ja siksi hän soittaa Pedrolle.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-01.mp3",
+      "durationSec": 8.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-02",
+      "text": "Terve Pedro. Mulla on ongelma. Mä en löydä perille.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-02.mp3",
+      "durationSec": 3.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-03",
+      "text": "Aa, okei. Missä sä oot nyt? Ooks sä vielä bussissa?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-03.mp3",
+      "durationSec": 5.95,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-04",
+      "text": "En. Mä seison bussipysäkillä. Tässä vieressä on kioski ja tien toisella puolella on pizzeria.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-04.mp3",
+      "durationSec": 8.16,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-05",
+      "text": "Ahaa. Sä oot ihan lähellä.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-05.mp3",
+      "durationSec": 3.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-06",
+      "text": "No hyvä! Mihin suuntaan mä lähen tästä?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-06.mp3",
+      "durationSec": 3.0,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-07",
+      "text": "Näeks sä X-markettin?",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-07.mp3",
+      "durationSec": 2.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-08",
+      "text": "Joo, näen.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-08.mp3",
+      "durationSec": 1.42,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-09",
+      "text": "No kävele sinne päin ja käänny ekasta risteyksestä oikealle Puistotielle. Jatka sit vielä noin 100 metriä eteenpäin, ja meidän talo on se iso harmaa talo vasemmalla puolella.",
+      "speaker": "Pedro",
+      "voice": "fi-FI-Chirp3-HD-Achird",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-09.mp3",
+      "durationSec": 14.26,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch8-alex-ei-loyda-perille-10",
+      "text": "Selvä, kiitti. Nähdään kohta!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch8-alex-ei-loyda-perille-10.mp3",
+      "durationSec": 2.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-01",
+      "text": "Tänään on Alexin ensimmäinen työpäivä Mix-Elektro Oy:ssä. Aamulla hän on niin hermostunut, että hän ei voi syödä aamupalaa.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-01.mp3",
+      "durationSec": 9.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-02",
+      "text": "Yhdeksältä Alexin pomo Jari odottaa Alexia yrityksen pääovella. Ensin Alex saa Jarilta työpaikan kulkukortin. Sitten he menevät hissillä toiseen kerrokseen Mix-Elektron toimistoon.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-02.mp3",
+      "durationSec": 16.25,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-03",
+      "text": "No niin Alex, näytän sinulle ensin sinun työpisteen. Se on tässä.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-03.mp3",
+      "durationSec": 5.54,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-04",
+      "text": "Okei.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-04.mp3",
+      "durationSec": 0.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-05",
+      "text": "Voit laittaa sinun takin ja muut tavarat tuohon kaappiin. Et tarvitse avainta, siinä on koodilukko.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-05.mp3",
+      "durationSec": 7.9,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-06",
+      "text": "Hyvä juttu!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-06.mp3",
+      "durationSec": 1.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-07",
+      "text": "Esittelen sinulle ensin tilat ja vähän myöhemmin tapaat meidän tiimin muut työntekijät.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-07.mp3",
+      "durationSec": 7.06,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-08",
+      "text": "Joo, kiva. Kuinka monta henkilöä meidän tiimiin kuuluu?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-08.mp3",
+      "durationSec": 5.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-09",
+      "text": "Yhteensä seitsemän. Kaikki muut paitsi Rantasen Veli-Matti ovat tänään täällä. Meidän viikkopalaveri alkaa kymmeneltä. Tapaat heidät kaikki siellä.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-09.mp3",
+      "durationSec": 12.14,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-10",
+      "text": "Hienoa.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-10.mp3",
+      "durationSec": 1.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-11",
+      "text": "Minä kerron kokouksessa myös tiimin uudesta projektista.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-11.mp3",
+      "durationSec": 4.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-12",
+      "text": "Selvä.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-12.mp3",
+      "durationSec": 0.82,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-13",
+      "text": "No niin, jatketaan kierrosta. Tuolla on meidän it-osasto. Siellä istuvat Jarno ja Viivi. Voit aina kysyä heiltä neuvoa, jos sinulla on jokin ongelma tietokoneen kanssa.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-13.mp3",
+      "durationSec": 12.96,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-14",
+      "text": "Saanko heiltä myös käyttäjätunnuksen ja salasanan?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-14.mp3",
+      "durationSec": 3.74,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-15",
+      "text": "Joo, saat. Tässä oikealla on keittiö, ja tuolla käytävän päässä on pari neuvotteluhuonetta.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-15.mp3",
+      "durationSec": 7.56,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-16",
+      "text": "Okei.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-16.mp3",
+      "durationSec": 0.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-17",
+      "text": "Tästä kahviautomaatista voit hakea kahvia tai teetä aina kun haluat. Ja jos sinulla on omat eväät, voit laittaa ne tänne jääkaappiin.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-17.mp3",
+      "durationSec": 11.21,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-18",
+      "text": "Onko kaikilla yleensä eväät mukana?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-18.mp3",
+      "durationSec": 2.86,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-19",
+      "text": "Ei, aika usein syömme alakerran lounaspaikassa.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-19.mp3",
+      "durationSec": 5.81,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-20",
+      "text": "Hyvä tietää.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-20.mp3",
+      "durationSec": 1.2,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-21",
+      "text": "Oho, kello on jo melkein kymmenen! Mennään suoraan neukkariin.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-21.mp3",
+      "durationSec": 5.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-ensimmainen-tyopaiva-22",
+      "text": "Ok, haen vain nopeasti läppärin!",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-ensimmainen-tyopaiva-22.mp3",
+      "durationSec": 3.05,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-01",
+      "text": "Puoli yhdeltä Alex ja Jari menevät lounaalle pieneen lounasravintolaan.",
+      "speaker": null,
+      "voice": "fi-FI-Chirp3-HD-Leda",
+      "path": "assets/audio/library/ch9-lounaalla-01.mp3",
+      "durationSec": 5.45,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-02",
+      "text": "Hei!",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-02.mp3",
+      "durationSec": 0.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-03",
+      "text": "Hei! Mitä teillä on tänään lounaslistalla?",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-lounaalla-03.mp3",
+      "durationSec": 4.15,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-04",
+      "text": "Meillä on kolme eri annosta: kanarisotto, kurpitsakeitto ja savulohisalaatti. Kaikki on 10,50 €.",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-04.mp3",
+      "durationSec": 9.6,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-05",
+      "text": "Okei, mä luulen, että mä otan kurpitsakeittoa.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-lounaalla-05.mp3",
+      "durationSec": 3.31,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-06",
+      "text": "Ja mulle kanarisottoa, kiitos.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-lounaalla-06.mp3",
+      "durationSec": 2.5,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-07",
+      "text": "Syöttekö täällä vai tuleeks nää mukaan?",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-07.mp3",
+      "durationSec": 3.0,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-08",
+      "text": "Me syödään täällä.",
+      "speaker": "Jari",
+      "voice": "fi-FI-Chirp3-HD-Alnilam",
+      "path": "assets/audio/library/ch9-lounaalla-08.mp3",
+      "durationSec": 2.35,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-09",
+      "text": "Tuleeks nää samasta vai erikseen?",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-09.mp3",
+      "durationSec": 3.46,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-10",
+      "text": "Erikseen, kiitos.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-lounaalla-10.mp3",
+      "durationSec": 1.66,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-11",
+      "text": "Okei. Tässä on teidän tilausnumero. Ruoka tulee pöytään kohta. Tuolta voitte ottaa salaattia.",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-11.mp3",
+      "durationSec": 9.7,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-12",
+      "text": "Kuuluuks kahvi lounaan hintaan?",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-lounaalla-12.mp3",
+      "durationSec": 2.62,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-13",
+      "text": "Joo, kuuluu.",
+      "speaker": "Tarjoilija",
+      "voice": "fi-FI-Chirp3-HD-Laomedeia",
+      "path": "assets/audio/library/ch9-lounaalla-13.mp3",
+      "durationSec": 1.85,
+      "status": "pending"
+    },
+    {
+      "kind": "library",
+      "id": "ch9-lounaalla-14",
+      "text": "Kiitos.",
+      "speaker": "Alex",
+      "voice": "fi-FI-Chirp3-HD-Algenib",
+      "path": "assets/audio/library/ch9-lounaalla-14.mp3",
+      "durationSec": 0.91,
+      "status": "pending"
+    }
+  ]
+}

@@ -38,6 +38,7 @@
   }
 </script>
 <script src="../app/data.js"></script>
+<script src="../app/library.js"></script>
 <script src="../app/card-thumbs.js"></script>
 <script src="../app/grouping.js"></script>
 <script src="../app/i18n.js"></script>
@@ -320,12 +321,32 @@
       return ids.some((x) => x === 'B1-S-01') && ids.some((x) => x?.startsWith('B1-W-')) && kept
     })())
 
-    /* ── 短文: a placeholder until the texts ship ───────────── */
+    /* ── 文库: shelf → contents → reading ───────────────────── */
     tab('articles')
-    ok('articles: the tab shows a coming-soon card', Boolean($('.soon')) &&
-      $('.page-head .pill')?.textContent.includes('即将上线'))
-    ok('articles: three planned features are listed', $$('.soon-list li').length === 3)
-    ok('articles: nothing can be started here', !$('[data-act="start-group"]') && !$('[data-act="start-game"]'))
+    ok('library: the tab is labelled 文库', $('.shell-tabs .tab.active')?.textContent.trim() === '文库')
+    ok('library: the shelf shows the coursebook card', Boolean($('.lib-book')) &&
+      $('.lib-book-meta b')?.textContent === 'Suomen Mastari 1')
+    ok('library: nothing can be started here', !$('[data-act="start-group"]') && !$('[data-act="start-game"]'))
+    click('.lib-book')
+    ok('library: contents list every chapter with its texts',
+      $$('.lib-chapter').length === 10 && $$('.lib-item[data-act="lib-text"]').length === 24)
+    click('.lib-item[data-id="ch1-hei-ja-tervetuloa"]')
+    ok('library: the reading view renders the dialogue line by line',
+      $$('.lib-line').length === 18 && $$('.lib-line .lib-who').length === 18)
+    ok('library: chapter vocabulary is highlighted in the text', $$('.lib-line .lib-w').length > 0)
+    click('.lib-line .lib-w')
+    ok('library: tapping a highlighted word opens its gloss', Boolean($('.lib-pop')) &&
+      ($('.lib-pop-zh')?.textContent ?? '').length > 0)
+    click('.lib-pop [data-modal="cancel"]')
+    ok('library: the gloss closes again', $('.lib-pop') === null)
+    click('[data-act="lib-vocab"]')
+    ok('library: the chapter word list expands', $$('.lib-vocab li').length === 38)
+    click('[data-act="lib-back"]')
+    ok('library: back returns to the contents', $$('.lib-chapter').length === 10)
+    click('[data-act="lib-back"]')
+    ok('library: back again returns to the shelf', Boolean($('.lib-book')))
+    ok('library: reading never writes practice progress',
+      Object.keys(window.FI.Store.load().groups).length === 0)
 
     /* ── 我的: the old settings dialog, now a page ──────────── */
     tab('me')
@@ -988,7 +1009,7 @@
     ok('uiLang: html lang attribute follows', document.documentElement.lang === 'en')
     ok('uiLang: document title translated', document.title.includes('One word, one picture'))
     ok('uiLang: the shell tabs are English',
-      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === 'Today,Codex,Articles,Games,Me',
+      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === 'Today,Codex,Library,Games,Me',
       $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(','))
     ok('uiLang: group titles are English', $('.gcard h4')?.textContent.includes('Places & objects'))
     tab('me')
@@ -1008,7 +1029,7 @@
     setPref('uiLang', 'zh')
     ok('uiLang: switching back returns the tabs to Chinese',
       window.FI.Store.load().preferences.uiLang === 'zh' &&
-      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === '今日,图鉴,短文,游戏,我的')
+      $$('.shell-tabs .tab').map((b) => b.textContent.trim()).join(',') === '今日,图鉴,文库,游戏,我的')
     click('[data-act="start-group"][data-id="A1-W-01"]')
     click('[data-act="focus-close"]')
     const playsBeforeResume = window.__audioCalls.length + window.__ttsCalls.length

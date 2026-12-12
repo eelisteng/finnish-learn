@@ -53,6 +53,9 @@
     transition: FAST ? 6 : 1000,
     matchWrong: FAST ? 6 : 640,
     matchClear: FAST ? 6 : 1050,
+    // The hint is a peek, not a fill: the whole word shows for three seconds
+    // and then disappears, so the learner still spells it from memory.
+    peek: FAST ? 6 : 3000,
   }
 
   let state = FI.Store.load()
@@ -278,7 +281,15 @@
     const token = ++ui.token
     ui.timer = setTimeout(() => { if (token === ui.token) fn() }, ms)
   }
-  function stopTimers() { clearTimeout(ui.timer); ui.token++; stopSpeech() }
+  /* The hint peek owns its own timer: the shared ui.timer is cancelled by any
+     other delayed action, which would otherwise leave the answer on screen. */
+  let peek = null
+  let peekTimer = null
+  function clearPeek() {
+    if (peekTimer) { clearTimeout(peekTimer); peekTimer = null }
+    peek = null
+  }
+  function stopTimers() { clearTimeout(ui.timer); ui.token++; clearPeek(); stopSpeech() }
 
   /* ── image rendering ──────────────────────────────────────── */
   function imageAlt(image) {
@@ -748,6 +759,7 @@
   function nextQuestion() {
     const r = session.round
     if (!r) return
+    clearPeek()
     // Only a question that is showing feedback may advance. Auto-playback now
     // holds the screen longer than the old fixed delay, so the "next" button
     // and the pending timer can both fire; without this guard the second call
@@ -813,6 +825,7 @@
     if (!session || !LETTER_MODES.includes(session.phase)) return
     const r = session.round
     if (r.feedback) return
+    clearPeek()
     const q = r.questions[r.index]
     const outstanding = q.letters.some((_, i) => !q.reveal[i] && !r.hintRevealed.includes(i) && !r.slots[i])
     if (outstanding) { toast(t('toast.slotsIncomplete')); return }
@@ -837,19 +850,18 @@
     later(nextQuestion, hold)
   }
 
+  /** One tap shows the whole word for three seconds. The slots are never
+      filled by a hint, so the learner still spells the answer themselves and
+      the round can never end up with no blank and no way to submit. */
   function useHint() {
     const r = session?.round
-    if (!r || r.feedback) return
+    if (!r || r.feedback || peek) return
     const q = r.questions[r.index]
-    if (!q?.hints || r.hintsUsed >= q.hints.length) return
-    if (LETTER_MODES.includes(r.mode)) {
-      const at = q.hintOrder[r.hintsUsed]
-      if (at !== undefined) {
-        r.slots[at] = q.letters[at]
-        r.hintRevealed.push(at)
-      }
-    }
+    if (!q) return
     r.hintsUsed++
+    peek = { itemId: q.itemId, answer: q.answer }
+    clearTimeout(peekTimer)
+    peekTimer = setTimeout(() => { peek = null; peekTimer = null; render() }, DELAY.peek)
     persist()
     render()
   }
@@ -2311,14 +2323,6 @@
       // Physical keyboards are handled globally (see the keydown listener).
       return `<input class="slot ${cls}" data-slot="${i}" maxlength="1" value="${esc(shown)}" aria-label="${th('letters.aria.slot', { n: i + 1 })}" autocomplete="off" autocapitalize="off" spellcheck="false" readonly inputmode="none" ${fb ? 'disabled' : ''}>`
     }).join('')
-    // Hints are rebuilt on every render so a language or meaning switch
-    // applies to the current question rather than only to the next group.
-    const hintTexts = [
-      t('letters.hintFirst', { ch: q.letters[0] }),
-      t('letters.hintCount', { n: q.letters.length, syllables: FI.countSyllables(q.answer) }),
-      t('letters.hintMeaning', { text: FI.formatMeaning(q.promptZh, q.promptEn, pref().meaningLang) }),
-    ]
-    const hints = hintTexts.slice(0, r.hintsUsed).map((h) => `<div>· ${esc(h)}</div>`).join('')
     const audio = `<div class="audio-row">
         <button class="btn primary" data-act="speak" data-text="${esc(q.audioText)}" data-audio="${esc(q.audioFile ?? '')}" data-speed="normal" data-rate="${FI.SPEECH_RATE.normal}">${th('audio.normal')}</button>
         <button class="btn" data-act="speak" data-text="${esc(q.audioText)}" data-audio="${esc(q.audioFile ?? '')}" data-speed="slow" data-rate="${FI.SPEECH_RATE.slow}">${th('audio.slow')}</button>
@@ -2334,9 +2338,11 @@
           ${audio}
         </div>`
       : clozePrompt
+    const peeking = !fb && peek && peek.itemId === q.itemId
     return `<div class="stage">
       ${stageHead(esc(modeLabel(mode)), mode, `<span class="pill">${r.index + 1} / ${r.questions.length}</span>`)}
       ${prompt}
+      ${peeking ? `<div class="peek" role="status">${esc(peek.answer)}</div>` : ''}
       <div class="slots" id="slots">${slots}</div>
       <div class="letter-keyboard-wrap">
         <div class="letter-keyboard" role="group" aria-label="${th('letters.keyboard.aria')}">
@@ -2344,11 +2350,10 @@
         </div>
       </div>
       <div class="answer-row">
-        <button class="btn sm" data-act="hint" ${fb || r.hintsUsed >= hintTexts.length ? 'disabled' : ''}>${th('letters.hintButton', { used: r.hintsUsed, total: hintTexts.length })}</button>
+        <button class="btn sm" data-act="hint" ${fb || peeking ? 'disabled' : ''}>${th('letters.hint')}</button>
         <span class="spacer"></span>
         ${fb ? `<button class="btn primary" data-act="next">${th('letters.next')}</button>` : ''}
       </div>
-      ${hints ? `<div class="hintbox">${hints}</div>` : ''}
     </div>`
   }
 
@@ -2369,9 +2374,9 @@
       return `<div class="wrong-item"><b>${esc(FI.itemLabel(item, session.kind))}</b><span>${meaningInline(m.zh, m.en)}</span><small>${th(r.wrongIds.includes(id) ? 'result.wrongTag' : 'result.hintTag')}</small></div>`
     }).join('')
     const reviewIds = r.retryIds
-    const retryLabel = r.mode === 'dictation'
-      ? th('result.retry.dictation', { n: reviewIds.length })
-      : th('result.retry.other', { n: reviewIds.length })
+    // A retry always runs at least two questions — padRetryScope pulls one more
+    // item from the group — so the button has to count the real scope.
+    const retryLabel = th('result.retry.other', { n: padRetryScope(reviewIds).length })
     return `<div class="stage">
       ${stageHead(th('result.title', { mode: modeLabel(r.mode) }), null, `<span class="pill ${r.perfect ? 'teal' : 'amber'}">${r.perfect ? th('result.perfect') : th('result.needWork', { n: reviewIds.length })}</span>`)}
       <div class="score">

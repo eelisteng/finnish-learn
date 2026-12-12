@@ -650,8 +650,8 @@
     ok('choice result: 4/5 with one wrong', $('.score-txt h4')?.textContent.includes('4 / 5'))
     ok('encouragement: one miss uses the near tier', $('.celebrate')?.classList.contains('tier-near'))
     ok('choice result: both continue and retry available', $('[data-act="result-continue"]') && $('[data-act="result-retry"]'))
-    ok('result: retry is short and the way back says 返回今日',
-      /重练 1 个词/.test($('[data-act="result-retry"]')?.textContent ?? '') &&
+    ok('result: retry counts the real scope and the way back says 返回今日',
+      /重练 2 个词/.test($('[data-act="result-retry"]')?.textContent ?? '') &&
       ($('[data-act="pause"]')?.textContent ?? '').includes('返回今日') &&
       $('.score-txt p')?.textContent.includes('错词本'))
 
@@ -830,6 +830,21 @@
     ok('cloze: underlines plus some revealed letters', $$('input.slot').length > 0 && $$('.slot.fixed').length > 0)
     ok('cloze: not every letter is revealed', $$('input.slot').length < Array.from(zhToLemma($('.cloze-q .zh')?.textContent) ?? '').length)
     ok('cloze: illustration added beside the meaning', $('.cloze-with-pic .cloze-pic') !== null)
+    // The hint is a three-second peek: it shows the word and fills nothing.
+    {
+      const s = window.FI.Store.load().session
+      const peekAnswer = s.round.questions[s.round.index].answer
+      const fixedBefore = $$('.slot.fixed').length
+      click('[data-act="hint"]')
+      ok('hint: the whole word appears above the slots', $('.peek')?.textContent === peekAnswer)
+      ok('hint: the button is locked while the word is showing', $('[data-act="hint"]')?.disabled === true)
+      ok('hint: no slot was filled',
+        $$('input.slot').every((el) => el.value === '') && $$('.slot.fixed').length === fixedBefore)
+      await wait(TICK * 2)
+      ok('hint: the word disappears and the button unlocks',
+        $('.peek') === null && $('[data-act="hint"]')?.disabled === false)
+      ok('hint: the use is counted', window.FI.Store.load().session.round.hintsUsed === 1)
+    }
     checkLetterKeyboard('cloze', zhToLemma($('.cloze-q .zh')?.textContent) ?? '')
     ok('cloze: zh/en meaning shown', $('.cloze-q .zh')?.textContent.length > 0)
     // Every submitted answer is read back before the screen moves on.

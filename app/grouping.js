@@ -575,14 +575,12 @@
       // 12 clickable letters can always complete every remaining blank.
       const reveal = letters.map((ch, i) =>
         !FI.isFinnishLetter(ch) || (isDictation ? false : randomReveal[i]))
-      const blanks = letters.map((_, i) => i).filter((i) => !reveal[i])
       return {
         itemId: id,
         answer,
         letters,
         reveal,
         keyboard: FI.buildLetterPool(letters, reveal, seed),
-        hintOrder: isDictation ? blanks : FI.shuffle(blanks, seed + 7919),
         promptZh: meaning.zh,
         promptEn: meaning.en,
         fiLine,
@@ -590,11 +588,6 @@
         audioText: group.kind === 'word' ? item.lemma : item.fiText,
         audioFile: FI.itemAudio(item),
         audioSec: FI.itemAudioSec(item),
-        hints: [
-          `首字母：${letters[0]}`,
-          `共 ${letters.length} 个字母 · ${FI.countSyllables(answer)} 个音节`,
-          `释义：${FI.formatMeaning(meaning.zh, meaning.en, meaningLang)}`,
-        ],
       }
     })
   }

@@ -225,7 +225,6 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .answer-row input{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:11px 13px;font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface)}
 .answer-row input.ok{border-color:var(--ok-line);background:var(--ok-bg)}
 .answer-row input.no{border-color:var(--no-line);background:var(--no-bg)}
-.hintbox{font-size:12px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 11px;margin-top:10px;min-height:34px}
 .stage.correct-flash{background:linear-gradient(180deg,var(--ok-bg),transparent 42%)}
 .stage.wrong-flash{background:linear-gradient(180deg,var(--no-bg),transparent 42%)}
 
@@ -349,6 +348,8 @@ table.cases td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 /* ── 拼写 / 听写：逐字母下划线 ─────────────────────────────── */
 .dictation-prompt{text-align:center;background:var(--bg);border-radius:11px;padding:12px 16px 16px;margin-bottom:16px}
 .dictation-prompt .quiz-pic{width:140px;height:140px}
+/* The hint peek: the whole word for three seconds, then it is gone again. */
+.peek{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;font-weight:600;letter-spacing:.1em;color:var(--blue);margin:14px 0 0}
 .slots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:18px 0 12px}
 .slot{width:30px;height:40px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;font-weight:600;border:0;border-bottom:2.5px solid var(--blue);background:transparent;color:var(--text);border-radius:0;padding:0 0 3px}
 .slot.fixed{display:grid;place-items:center;border-bottom-color:var(--muted);color:var(--blue)}

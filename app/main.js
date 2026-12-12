@@ -3015,6 +3015,11 @@
   }
 
   applyPrefs()
+  const contentMigration = FI.Store.takeContentMigration()
+  if (contentMigration) {
+    FI.Store.save(state)
+    toast(t('toast.contentMigrated', contentMigration))
+  }
   render()
   SHELL?.maybeIntro()
 })()

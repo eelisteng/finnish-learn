@@ -7,6 +7,7 @@
   const MAX_STREAK_DAYS = 400
 
   let memoryFallback = null
+  let contentMigrationNotice = null
   /* Study days use LOCAL dates. toISOString() would shift GMT+8 learners to
      the previous day during 00:00-08:00 and silently break a streak. */
   function localDay(d = new Date()) {
@@ -89,6 +90,7 @@
       schema: 1,
       anonId: uuid(),
       contentVersion: window.FI_DATA?.pack?.version ?? 'unknown',
+      previousContentVersion: null,
       preferences: {
         targetLevel: 'A1',
         enabledModes: ['choice', 'listen', 'findImage', 'match', 'cloze', 'dictation'],
@@ -186,7 +188,17 @@
       state.session = null
       state.paused = false
     }
-    state.contentMismatch = Boolean(window.FI_DATA && state.contentVersion !== window.FI_DATA.pack.version)
+    // A content-pack upgrade used to leave a permanent banner: the version
+    // was stamped once at first run and never written back. Adopt the current
+    // version on load, keep the old one for audit, and expose a one-shot
+    // notice so the UI can tell the learner exactly once.
+    const packVersion = window.FI_DATA?.pack?.version
+    if (packVersion && state.contentVersion !== packVersion) {
+      contentMigrationNotice = { from: state.contentVersion ?? 'unknown', to: packVersion }
+      state.previousContentVersion = state.contentVersion ?? null
+      state.contentVersion = packVersion
+    }
+    state.contentMismatch = Boolean(packVersion && state.contentVersion !== packVersion)
     return state
   }
 
@@ -488,5 +500,5 @@
     return state
   }
 
-  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, resolveMistakes, clearMistakes, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite }
+  FI.Store = { KEY, load, save, reset, event, touchGroup, recordChoice, recordRound, recordGame, resolveMistakes, clearMistakes, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite, takeContentMigration: () => { const n = contentMigrationNotice; contentMigrationNotice = null; return n } }
 })()

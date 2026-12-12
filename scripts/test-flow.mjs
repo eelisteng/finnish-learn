@@ -655,5 +655,23 @@ ok('clear empties the book and logs the removal',
   Object.keys(clearState.mistakes).length === 0 &&
   clearState.eventLog.at(-1).type === 'mistake_cleared')
 
+// An old saved content version is adopted on load; every learner record stays.
+const oldPackState = FI.Store.load()
+oldPackState.contentVersion = 'fi-core-2026.11-demo'
+oldPackState.groups = { 'A1-W-01': { status: 'completed', bestScore: 100 } }
+storage.set(FI.Store.KEY, JSON.stringify(oldPackState))
+const autoMigrated = FI.Store.load()
+ok('old content version auto-migrates without losing records',
+  autoMigrated.contentVersion === pack.version &&
+  autoMigrated.previousContentVersion === 'fi-core-2026.11-demo' &&
+  autoMigrated.contentMismatch === false &&
+  autoMigrated.groups['A1-W-01']?.bestScore === 100,
+  JSON.stringify({ version: autoMigrated.contentVersion, prev: autoMigrated.previousContentVersion }))
+const migrationNotice = FI.Store.takeContentMigration()
+ok('content migration notice is shown only once',
+  migrationNotice?.from === 'fi-core-2026.11-demo' &&
+  migrationNotice?.to === pack.version &&
+  FI.Store.takeContentMigration() === null)
+
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exitCode = 1

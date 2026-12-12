@@ -61,7 +61,7 @@ ok('every word carries an example sentence', pack.words.every((w) =>
 ok('example token appears in its Finnish sentence', pack.words.every((w) =>
   w.example.fi.toLocaleLowerCase('fi').includes(w.example.token.toLocaleLowerCase('fi'))))
 ok('all example sources are accounted for',
-  ['workbook', 'sentence', 'template'].every((s) => exBySource(s) > 0) &&
+  ['workbook', 'sentence', 'manual'].every((s) => exBySource(s) > 0) &&
   pack.words.every((w) => ['workbook', 'sentence', 'template', 'manual'].includes(w.example.source)))
 ok('workbook and sentence examples are marked human-reviewed', pack.words
   .filter((w) => w.example.source !== 'template')
